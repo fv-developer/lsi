@@ -22,6 +22,10 @@ export * from "./ProgramIndustryPlacementSection";
 export * from "./ProgramCareersSection";
 export * from "./ProgramAdmissionsFeesSection";
 export * from "./ProgramRecruitersSection";
+export * from "./student-life";
+export * from "./NewsEventsSection";
+export * from "./industry-placement/ScrollTriggeredStatsSection";
+export * from "./industry-placement/StudentPlacementCardsSection";
 
 
 

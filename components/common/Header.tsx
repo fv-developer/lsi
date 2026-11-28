@@ -63,7 +63,7 @@ export const navItems: NavItem[] = [
     href: "/student-life",
     subItems: [
       { label: "Experiential Learning", href: "/student-life#experiential-learning" },
-      { label: "Industry Placement", href: "/student-life#industry-placement" },
+      { label: "Industry Placement", href: "/industry-placement" },
     ],
   },
   { label: "Admissions", href: "/admissions" },
@@ -125,7 +125,7 @@ const searchableItems = [
   {
     title: "Industry Placement & Careers",
     category: "Career Support",
-    href: "/student-life#industry-placement",
+    href: "/industry-placement",
     description: "Top healthcare & wellness organization partnerships",
   },
   {
