@@ -9,27 +9,53 @@ export const AdmissionModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    // Check if user has already dismissed or submitted the modal in this session
-    const isDismissed = sessionStorage.getItem("lsi_admission_popup_dismissed");
-    if (!isDismissed) {
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, 2500);
-      return () => clearTimeout(timer);
+    // Check if user has already dismissed or submitted the modal previously
+    try {
+      const isDismissed =
+        localStorage.getItem("lsi_admission_popup_dismissed") ||
+        sessionStorage.getItem("lsi_admission_popup_dismissed");
+      if (!isDismissed) {
+        const timer = setTimeout(() => {
+          setIsOpen(true);
+        }, 2500);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // ignore storage access errors in private/restricted mode
     }
   }, []);
 
   const handleClose = () => {
-    sessionStorage.setItem("lsi_admission_popup_dismissed", "true");
+    try {
+      localStorage.setItem("lsi_admission_popup_dismissed", "true");
+      sessionStorage.setItem("lsi_admission_popup_dismissed", "true");
+    } catch {
+      // ignore
+    }
     setIsOpen(false);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Static submission logic - store dismissed state and close modal
-    sessionStorage.setItem("lsi_admission_popup_dismissed", "true");
+    // Static submission logic - store dismissed state permanently and close modal
+    try {
+      localStorage.setItem("lsi_admission_popup_dismissed", "true");
+      sessionStorage.setItem("lsi_admission_popup_dismissed", "true");
+    } catch {
+      // ignore
+    }
     setIsOpen(false);
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) {
+        handleClose();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen]);
 
   return (
     <AnimatePresence>

@@ -30,18 +30,20 @@ interface SlideTrack {
   affiliationsTag: string;
   featurePills: { label: string; icon: React.ElementType }[];
   trackName: string;
+  backgroundImage: string;
+  imageAlt: string;
 }
 
 const slides: SlideTrack[] = [
   {
     id: "track-1",
     intakeBadge: "AUGUST 2026 INTAKE CLOSES 15 AUG 2026 . Only 42 seats left",
-    line1: "Integrative Nutrition &",
+    line1: "Best Integrative Nutrition &",
     line2: "Dietetics",
-    highlightText: "expert.",
+    highlightText: "Institute.",
     description:
-      "India's premier specialist institute for Integrative Nutrition & Dietetics, co-founded with Luke Coutinho. University of Mumbai affiliated degrees with 100% clinical placement.",
-    primaryCta: { label: "Book Free Counselling", href: "/apply" },
+      "University of Mumbai-recognised degree and diploma programmes in Integrative Nutrition & Dietetics, built for real careers in health and wellness.",
+    primaryCta: { label: "Apply Now", href: "/apply" },
     secondaryCta: { label: "Explore Programmes", href: "/programs" },
     affiliationsTag:
       "✦ UNIVERSITY OF MUMBAI · NAAC-ACCREDITED PARTNERS · CO-FOUNDED WITH LUKE COUTINHO",
@@ -52,18 +54,20 @@ const slides: SlideTrack[] = [
       { label: "Integrative Care", icon: HeartPulse },
       { label: "Metabolic Health", icon: Flame },
     ],
-    trackName: "B.Sc. Cellular Nutrition & Food Science",
+    trackName: "Best Integrative Nutrition & Dietetics Institute",
+    backgroundImage: "/images/hero/banner-bg-2.webp",
+    imageAlt: "Best Integrative Nutrition & Dietetics Institute",
   },
   {
     id: "track-2",
     intakeBadge: "ADMISSIONS OPEN FOR AY 2026-27 · Merit Scholarships Available",
-    line1: "Clinical Research &",
-    line2: "Functional",
-    highlightText: "Medicine.",
+    line1: "Become a Qualified",
+    line2: "Nutrition and Dietetics",
+    highlightText: "Expert.",
     description:
-      "Master evidence-based functional medicine, gut microbiome therapeutics, and lifestyle oncology under world-class clinical research faculty.",
-    primaryCta: { label: "Apply Online Now", href: "/apply" },
-    secondaryCta: { label: "View MSc Curriculum", href: "/programs/msc-nutrition" },
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+    primaryCta: { label: "Enrol Now", href: "/apply" },
+    secondaryCta: { label: "View Curriculum", href: "/programs" },
     affiliationsTag:
       "✦ CLINICAL INTERNSHIPS · 100% PLACEMENT SUPPORT · GLOBAL FACULTY DIRECTORY",
     featurePills: [
@@ -73,18 +77,20 @@ const slides: SlideTrack[] = [
       { label: "Nutraceuticals R&D", icon: Microscope },
       { label: "Lifestyle Oncology", icon: Stethoscope },
     ],
-    trackName: "M.Sc. Integrative Nutrition & Dietetics",
+    trackName: "Become a Qualified Nutrition and Dietetics Expert",
+    backgroundImage: "/images/hero/banner-bg.webp",
+    imageAlt: "Qualified Nutrition and Dietetics Expert",
   },
   {
     id: "track-3",
     intakeBadge: "POST GRADUATE DIPLOMA · Rolling Intake AY 2026-27",
-    line1: "Holistic Lifestyle &",
-    line2: "Wellness",
-    highlightText: "Coaching.",
+    line1: "Turn Your Passion for Nutrition",
+    line2: "into a Thriving",
+    highlightText: "Career.",
     description:
-      "A 1-year intensive program equipping you with evidence-based coaching protocols and clinical consultation skills for modern wellness practice.",
-    primaryCta: { label: "Download Brochure", href: "/admissions" },
-    secondaryCta: { label: "Schedule Counselling", href: "/contact" },
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+    primaryCta: { label: "Explore", href: "/programs" },
+    secondaryCta: { label: "View Courses", href: "/programs" },
     affiliationsTag:
       "✦ 4 MUMBAI CAMPUSES · PRACTICAL WORKSHOPS · CLINICAL MENTORSHIP",
     featurePills: [
@@ -94,18 +100,20 @@ const slides: SlideTrack[] = [
       { label: "Patient Counselling", icon: Stethoscope },
       { label: "Functional Diets", icon: Utensils },
     ],
-    trackName: "PG Diploma in Holistic Lifestyle & Wellness Coaching",
+    trackName: "Turn Your Passion for Nutrition into a Thriving Career",
+    backgroundImage: "/images/about-us/yoga-banner.webp",
+    imageAlt: "Turn Your Passion for Nutrition into a Thriving Career",
   },
   {
     id: "track-4",
     intakeBadge: "DIPLOMA IN HEALTH & INTEGRATIVE LIFESTYLE · Quarterly Intakes",
-    line1: "Empowering Healthcare",
-    line2: "Leaders of",
-    highlightText: "Tomorrow.",
+    line1: "The Future of Healthcare",
+    line2: "Is Rooted in",
+    highlightText: "Nutrition.",
     description:
-      "Flexible diploma programs bridging traditional wisdom and clinical nutrition for healthcare professionals, coaches, and wellness leaders.",
-    primaryCta: { label: "Explore Diploma", href: "/programs/diploma-health" },
-    secondaryCta: { label: "Book Campus Visit", href: "/about#campus-tour" },
+      "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
+    primaryCta: { label: "Learn More", href: "/student-life#experiential-learning" },
+    secondaryCta: { label: "Experiential Learning", href: "/student-life#experiential-learning" },
     affiliationsTag:
       "✦ FLEXIBLE BATCHES · EXPERIENTIAL LEARNING · HOSPITAL ROTATIONS",
     featurePills: [
@@ -114,7 +122,9 @@ const slides: SlideTrack[] = [
       { label: "Functional Foods", icon: Utensils },
       { label: "Clinical Rotations", icon: Microscope },
     ],
-    trackName: "DHIL — Diploma in Health & Integrative Lifestyle",
+    trackName: "The Future of Healthcare Is Rooted in Nutrition",
+    backgroundImage: "/images/about-us/why-choose-bg.webp",
+    imageAlt: "The Future of Healthcare Is Rooted in Nutrition",
   },
 ];
 
@@ -263,16 +273,28 @@ export const HeroSliderSection: React.FC = () => {
             "linear-gradient(93deg, rgba(5, 92, 2, 1) 0%, rgba(54, 73, 158, 1) 100%)",
         }}
       >
-        {/* Background Banner Image */}
+        {/* Background Banner Images with Cross-Fade Transition */}
         <div className="absolute inset-0 z-0">
-          <Image
-            src="/images/hero/banner-bg-2.webp"
-            alt="Integrative Nutrition Hero Background"
-            fill
-            priority
-            className="object-cover object-center opacity-45 brightness-95 contrast-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10 z-[1]" />
+          {slides.map((slide, idx) => (
+            <div
+              key={slide.id}
+              className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                activeSlideIndex === idx
+                  ? "opacity-45 z-[1]"
+                  : "opacity-0 z-0 pointer-events-none"
+              }`}
+            >
+              <Image
+                src={slide.backgroundImage}
+                alt={slide.imageAlt}
+                fill
+                priority={idx === 0}
+                sizes="100vw"
+                className="object-cover object-center brightness-95 contrast-105"
+              />
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-black/10 z-[2]" />
         </div>
 
         {/* Center Bottom Subject Image (Hero Girl/Student) - Hidden for now */}
@@ -287,19 +309,6 @@ export const HeroSliderSection: React.FC = () => {
           />
         </div>
 
-        {/* Giant Background Watermark Text */}
-        <SplitText
-          text="INTEGRATIVE"
-          tag="div"
-          className="absolute top-[32%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-[90px] sm:text-[120px] lg:text-[147px] font-normal text-white/15 tracking-wider uppercase select-none pointer-events-none z-[2] whitespace-nowrap font-heading"
-          delay={60}
-          duration={1.25}
-          ease="power3.out"
-          splitType="chars"
-          from={{ opacity: 0, y: 40 }}
-          to={{ opacity: 0.15, y: 0 }}
-          textAlign="center"
-        />
 
         {/* Background Subtle Radial Lighting Gradients */}
         <div className="absolute top-1/3 left-10 w-[600px] h-[600px] bg-[#334180]/20 rounded-full blur-[140px] pointer-events-none z-[2]" />

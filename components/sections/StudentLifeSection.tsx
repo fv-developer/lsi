@@ -159,7 +159,7 @@ export function StudentLifeSection() {
                 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight uppercase font-heading leading-tight whitespace-nowrap mb-3"
               />
               <p className="text-white/90 text-sm sm:text-base lg:text-lg font-light leading-relaxed">
-                Students exploring NEET alternatives or careers beyond MBBS gain practical skills at LSI through workshops, live projects, internships, industry visits, and expert sessions.
+                We believe in learning by doing. From food labs and industry visits (Amul, National Food Laboratory, Nashik Wine Park) to masterclasses, breastfeeding-awareness workshops, and hands-on clinical nutrition practicums, LSI students spend as much time applying nutrition science as they do studying it.
               </p>
             </div>
 
@@ -169,12 +169,12 @@ export function StudentLifeSection() {
                 href="/programs"
                 className="bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-medium text-sm sm:text-base px-6 py-2.5 sm:px-7 sm:py-3 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
               >
-                View All
+                Explore All
               </Link>
 
               <Link
                 href="/programs"
-                aria-label="View all"
+                aria-label="Explore all"
                 className="w-10 h-10 sm:w-12 sm:h-12 bg-white text-[#0b1428] rounded-[10px] flex items-center justify-center shadow-lg hover:bg-zinc-100 transition-colors shrink-0"
               >
                 <span className="icon-3d-container">
