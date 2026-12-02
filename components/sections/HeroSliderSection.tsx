@@ -312,7 +312,7 @@ export const HeroSliderSection: React.FC = () => {
 
         {/* Background Subtle Radial Lighting Gradients */}
         <div className="absolute top-1/3 left-10 w-[600px] h-[600px] bg-[#334180]/20 rounded-full blur-[140px] pointer-events-none z-[2]" />
-        <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-[#f9d868]/10 rounded-full blur-[160px] pointer-events-none z-[2]" />
+        <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-[#f78924]/10 rounded-full blur-[160px] pointer-events-none z-[2]" />
 
         {/* Spacer to push content to bottom */}
         <div className="flex-1" />
@@ -357,7 +357,7 @@ export const HeroSliderSection: React.FC = () => {
                     key={`highlight-${activeSlideIndex}`}
                     text={currentSlide.highlightText}
                     tag="span"
-                    className="text-[#f9d868] inline-block font-normal text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] ml-2.5 sm:ml-3"
+                    className="text-[#f78924] inline-block font-normal text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] ml-2.5 sm:ml-3"
                     delay={40}
                     duration={0.8}
                     ease="power3.out"
@@ -390,7 +390,7 @@ export const HeroSliderSection: React.FC = () => {
                 {/* Yellow Pill Button */}
                 <Link
                   href={currentSlide.primaryCta.href}
-                  className="bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-medium text-sm sm:text-base px-7 py-3.5 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
+                  className="bg-[#f78924] hover:bg-[#f69740] text-white font-medium text-sm sm:text-base px-7 py-3.5 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
                 >
                   {currentSlide.primaryCta.label}
                 </Link>
@@ -421,7 +421,7 @@ export const HeroSliderSection: React.FC = () => {
                     onClick={() => setActiveSlideIndex(idx)}
                     className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                       activeSlideIndex === idx
-                        ? "w-7 bg-[#f9d868]"
+                        ? "w-7 bg-[#f78924]"
                         : "w-2 bg-white/30 hover:bg-white/60"
                     }`}
                     aria-label={`Go to slide ${idx + 1}`}

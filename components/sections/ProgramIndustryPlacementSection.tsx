@@ -238,7 +238,7 @@ export function ProgramIndustryPlacementSection() {
 
       {/* Ambient background glows */}
       <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-blue-600/10 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[600px] h-[400px] bg-[#f9d868]/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[600px] h-[400px] bg-[#f78924]/10 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
         {/* Section Header: Industry Placement */}
@@ -310,7 +310,7 @@ export function ProgramIndustryPlacementSection() {
               onClick={handlePrev}
               aria-label="Previous Placements"
               style={{ borderRadius: "10px" }}
-              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-[#f9d868] hover:text-[#0b1428] border border-white/20 text-white transition-all duration-300 active:scale-95 shadow-md"
+              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-[#f89031] hover:text-[#0b1428] border border-white/20 text-white transition-all duration-300 active:scale-95 shadow-md"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -318,7 +318,7 @@ export function ProgramIndustryPlacementSection() {
               onClick={handleNext}
               aria-label="Next Placements"
               style={{ borderRadius: "10px" }}
-              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-[#f9d868] hover:text-[#0b1428] border border-white/20 text-white transition-all duration-300 active:scale-95 shadow-md"
+              className="w-11 h-11 flex items-center justify-center bg-white/10 hover:bg-[#f89031] hover:text-[#0b1428] border border-white/20 text-white transition-all duration-300 active:scale-95 shadow-md"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -356,7 +356,7 @@ export function ProgramIndustryPlacementSection() {
                 style={{ width: `${itemWidthPercent}%` }}
               >
                 {/* Placement Card: LIGHT BG (bg-white) on Dark Section Background */}
-                <div className="placement-card bg-white border border-slate-200 hover:border-[#f9d868] rounded-[16px] p-3.5 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-3.5 w-full h-full group text-slate-900">
+                <div className="placement-card bg-white border border-slate-200 hover:border-[#f89031] rounded-[16px] p-3.5 shadow-xl hover:shadow-2xl transition-all duration-300 flex items-center gap-3.5 w-full h-full group text-slate-900">
                   {/* Left Side: Student Photo */}
                   <div className="relative w-16 sm:w-[72px] h-20 sm:h-[110px] rounded-lg overflow-hidden border border-slate-200 shrink-0 bg-slate-100 shadow-inner">
                     <img
@@ -417,7 +417,7 @@ export function ProgramIndustryPlacementSection() {
 
           <Link
             href="/apply"
-            className="shrink-0 bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-semibold text-sm sm:text-base px-7 py-3.5 rounded-[12px] transition-colors shadow-lg capitalize inline-flex items-center gap-2 group"
+            className="shrink-0 bg-[#f78924] hover:bg-[#f69740] text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-[12px] transition-colors shadow-lg capitalize inline-flex items-center gap-2 group"
           >
             Apply for Admissions
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

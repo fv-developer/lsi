@@ -38,7 +38,7 @@ export function ProgramCareersSection({
 
       {/* Ambient background glows */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[250px] bg-blue-600/15 rounded-full blur-[130px] pointer-events-none" />
-      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[200px] bg-[#f9d868]/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[400px] h-[200px] bg-[#f78924]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-[87rem] mx-auto px-4 sm:px-6 lg:px-12 relative z-10 text-center">
         {/* Career Opportunities Sub-Section (20px font heading as requested) */}

@@ -47,7 +47,7 @@ export default function NewsEventsPage() {
                 <li>
                   <Link
                     href="/"
-                    className="hover:text-[#f9d868] transition-colors flex items-center gap-1"
+                    className="hover:text-[#f89031] transition-colors flex items-center gap-1"
                   >
                     Home
                   </Link>
@@ -55,7 +55,7 @@ export default function NewsEventsPage() {
                 <li>
                   <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
                 </li>
-                <li className="text-[#f9d868] font-semibold" aria-current="page">
+                <li className="text-[#f78924] font-semibold" aria-current="page">
                   News &amp; Events
                 </li>
               </ol>
@@ -65,7 +65,7 @@ export default function NewsEventsPage() {
             <div className="max-w-4xl space-y-3.5">
               <h1 className="breadcrumb-heading font-heading !text-[48px] !leading-[48px] tracking-tight font-normal text-white">
                 News &amp;{" "}
-                <span className="block text-[#f9d868] mt-1 font-normal">
+                <span className="block text-[#f78924] mt-1 font-normal">
                   Events
                 </span>
               </h1>

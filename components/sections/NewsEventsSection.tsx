@@ -219,7 +219,7 @@ export function NewsEventsSection() {
               >
                 <Filter
                   className={`w-3.5 h-3.5 ${
-                    selectedCategory !== "all" ? "text-[#f9d868]" : "text-neutral-500"
+                    selectedCategory !== "all" ? "text-[#f78924]" : "text-neutral-500"
                   }`}
                 />
                 <span className="max-w-[170px] truncate">
@@ -412,7 +412,7 @@ export function NewsEventsSection() {
             </p>
             <button
               onClick={handleResetFilters}
-              className="mt-5 bg-[#f9d868] text-[#03401e] font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-[#e6c452] transition shadow-md cursor-pointer"
+              className="mt-5 bg-[#f78924] text-white font-semibold px-6 py-2.5 rounded-full text-xs hover:bg-[#f69740] transition shadow-md cursor-pointer"
             >
               View All Articles
             </button>
@@ -441,7 +441,7 @@ export function NewsEventsSection() {
                     className="object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 bg-[#03401e]/85 backdrop-blur-md text-white text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 border border-white/15">
-                    <Clock className="w-3 h-3 text-[#f9d868]" />
+                    <Clock className="w-3 h-3 text-[#f78924]" />
                     {item.readTime}
                   </div>
                 </Link>
@@ -457,7 +457,7 @@ export function NewsEventsSection() {
                     </div>
 
                     {/* Card Heading H2 with exact H4 proportioned typography */}
-                    <h2 className="!text-[22px] sm:!text-[24px] lg:!text-[26px] !leading-[1.25] font-bold font-heading text-white tracking-tight line-clamp-2 group-hover:text-[#f9d868] transition-colors">
+                    <h2 className="!text-[22px] sm:!text-[24px] lg:!text-[26px] !leading-[1.25] font-bold font-heading text-white tracking-tight line-clamp-2 group-hover:text-[#f89031] transition-colors">
                       <Link href={`/news-events/${item.slug}`}>
                         {item.title}
                       </Link>
@@ -499,7 +499,7 @@ export function NewsEventsSection() {
                     <div className="group/btn flex items-center gap-2 cursor-pointer shrink-0 self-end sm:self-center">
                       <Link
                         href={`/news-events/${item.slug}`}
-                        className="bg-[#f9d868] hover:bg-[#e6c452] text-[#03401e] font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-[10px] transition-colors shadow-sm capitalize inline-flex items-center justify-center"
+                        className="bg-[#f78924] hover:bg-[#f69740] text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-[10px] transition-colors shadow-sm capitalize inline-flex items-center justify-center"
                       >
                         Know More
                       </Link>

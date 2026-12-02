@@ -112,7 +112,7 @@ export function OurCampusesSection() {
   return (
     <section
       style={{
-        background: "linear-gradient(145deg, rgb(119 28 89) 0%, rgb(25 32 72) 100%)",
+        background: "linear-gradient(145deg, rgb(87 104 168) 0%, rgb(25 32 72) 100%)",
       }}
       className="w-full relative py-16 sm:py-24 text-white overflow-hidden border-t border-white/10"
     >

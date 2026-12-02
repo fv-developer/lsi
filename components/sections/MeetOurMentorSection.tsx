@@ -82,7 +82,7 @@ export function MeetOurMentorSection() {
     >
       {/* Background Decorative Gradient Light Spheres */}
       <div className="absolute top-1/4 left-10 w-[600px] h-[600px] bg-[#36499e]/20 rounded-full blur-[160px] pointer-events-none z-[1]" />
-      <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-[#f9d868]/10 rounded-full blur-[160px] pointer-events-none z-[1]" />
+      <div className="absolute bottom-10 right-10 w-[600px] h-[600px] bg-[#f78924]/10 rounded-full blur-[160px] pointer-events-none z-[1]" />
 
       {/* Subtle Grid Pattern Overlay with Radial Mask */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff0f_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0f_1px,transparent_1px)] bg-[size:2rem_2rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_60%,transparent_100%)] pointer-events-none z-[2]" />

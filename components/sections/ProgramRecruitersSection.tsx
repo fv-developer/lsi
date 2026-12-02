@@ -36,7 +36,7 @@ export function ProgramRecruitersSection() {
       />
 
       {/* Background ambient soft glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-[#314b83]/5 via-[#055c02]/5 to-[#f9d868]/5 blur-3xl pointer-events-none rounded-full z-0" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-r from-[#314b83]/5 via-[#055c02]/5 to-[#f78924]/5 blur-3xl pointer-events-none rounded-full z-0" />
 
       {/* Decorative Pixel / Soft Mosaic Accents matching reference */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden opacity-60">

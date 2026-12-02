@@ -129,7 +129,7 @@ export function AboutSection({
               <div className="flex items-center gap-1.5 group/btn cursor-pointer">
                 <Link
                   href={yellowCardButtonLink}
-                  className="bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-medium text-sm sm:text-base px-6 py-3.5 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
+                  className="bg-[#f78924] hover:bg-[#f69740] text-white font-medium text-sm sm:text-base px-6 py-3.5 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
                 >
                   {yellowCardButtonText}
                 </Link>

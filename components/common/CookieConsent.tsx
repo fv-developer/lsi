@@ -43,7 +43,7 @@ export const CookieConsent: React.FC = () => {
             {/* Top Row: Icon, Title & Close X */}
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#0b1428] text-[#f9d868] shrink-0">
+                <div className="p-2 rounded-xl bg-[#0b1428] text-[#f78924] shrink-0">
                   <Cookie className="w-4 h-4" />
                 </div>
                 <h5 className="font-heading font-bold text-base text-[#0b1428] tracking-tight">

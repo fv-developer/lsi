@@ -361,7 +361,7 @@ export function ProgramCurriculumSection({
                 onClick={() => scrollToTerm(idx)}
                 className={`w-full text-left p-3 rounded-lg text-sm transition-colors flex items-center justify-between ${
                   idx === activeTermIndex
-                    ? "bg-[#f9d868] text-zinc-950 font-bold"
+                    ? "bg-[#f78924] text-white font-bold"
                     : "text-slate-300 hover:bg-white/5"
                 }`}
               >
@@ -397,13 +397,13 @@ export function ProgramCurriculumSection({
                     type="button"
                     onClick={() => scrollToTerm(idx)}
                     className={`w-full text-left py-1.5 sm:py-2 pl-4 sm:pl-5 pr-4 rounded-r-xl transition-all duration-300 relative cursor-pointer group ${
-                      isActive ? "text-zinc-950 font-semibold" : "text-slate-300 hover:text-white"
+                      isActive ? "text-white font-semibold" : "text-slate-300 hover:text-white"
                     }`}
                   >
                     {/* Full-bleed background layer: ONLY for active tab */}
                     {isActive && (
                       <div
-                        className="absolute top-0 bottom-0 right-0 rounded-r-xl -z-10 transition-all duration-300 pointer-events-none bg-[#f9d868] shadow-2xl shadow-amber-500/20"
+                        className="absolute top-0 bottom-0 right-0 rounded-r-xl -z-10 transition-all duration-300 pointer-events-none bg-[#f78924] shadow-2xl shadow-amber-500/20"
                         style={{
                           left: "-100vw", // Stretches seamlessly to the left browser edge
                         }}
@@ -412,7 +412,7 @@ export function ProgramCurriculumSection({
 
                     <span
                       className={`text-[10px] font-semibold tracking-wider uppercase block ${
-                        isActive ? "text-amber-950/80 font-bold" : "text-slate-400 group-hover:text-slate-200"
+                        isActive ? "text-white/90 font-bold" : "text-slate-400 group-hover:text-slate-200"
                       }`}
                     >
                       {term.termNumber}

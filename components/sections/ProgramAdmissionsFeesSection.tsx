@@ -77,7 +77,7 @@ export function ProgramAdmissionsFeesSection() {
           />
 
           {/* Ambient Glows */}
-          <div className="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-[#f9d868]/10 blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-1/4 w-80 h-80 rounded-full bg-[#f78924]/10 blur-[100px] pointer-events-none" />
           <div className="absolute bottom-0 left-10 w-96 h-96 rounded-full bg-emerald-500/10 blur-[110px] pointer-events-none" />
 
           {/* Card Top Row: Title and Dot Matrices */}
@@ -111,7 +111,7 @@ export function ProgramAdmissionsFeesSection() {
               {Array.from({ length: 12 }).map((_, i) => (
                 <span
                   key={`dot-right-${i}`}
-                  className="w-1.5 h-1.5 rounded-full bg-[#f9d868]/85 shadow-[0_0_6px_rgba(249,216,104,0.6)]"
+                  className="w-1.5 h-1.5 rounded-full bg-[#f78924]/85 shadow-[0_0_6px_rgba(249,216,104,0.6)]"
                 />
               ))}
             </div>
@@ -169,7 +169,7 @@ export function ProgramAdmissionsFeesSection() {
                     Fill out the
                   </p>
                   <p className="text-white text-sm sm:text-base font-bold tracking-tight">
-                    <span className="italic font-bold text-[#f9d868]">
+                    <span className="italic font-bold text-[#f78924]">
                       Application form
                     </span>
                   </p>
@@ -237,7 +237,7 @@ export function ProgramAdmissionsFeesSection() {
             <div className="flex items-center gap-3 self-end sm:self-center">
               <Link
                 href="/admissions"
-                className="text-slate-300 hover:text-[#f9d868] text-xs font-medium transition-colors underline underline-offset-4"
+                className="text-slate-300 hover:text-[#f89031] text-xs font-medium transition-colors underline underline-offset-4"
               >
                 View Detailed Admission Guidelines →
               </Link>
@@ -297,12 +297,12 @@ export function ProgramAdmissionsFeesSection() {
                 <div className="max-w-xl text-white">
                   <h4 className="text-xl sm:text-2xl lg:text-3xl font-heading font-normal leading-snug tracking-tight">
                     Apply for{" "}
-                    <span className="italic font-bold text-[#f9d868]">
+                    <span className="italic font-bold text-[#f78924]">
                       LSI Scholarships
                     </span>
                   </h4>
 
-                  <p className="text-[#f9d868] font-semibold text-sm sm:text-base mt-2">
+                  <p className="text-[#f78924] font-semibold text-sm sm:text-base mt-2">
                     Early Bird Admission Offers &bull; Based on Merit Scholarships
                   </p>
 
@@ -315,7 +315,7 @@ export function ProgramAdmissionsFeesSection() {
                   href="/apply"
                   className="group flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0"
                 >
-                  <span className="bg-[#f9d868] group-hover:bg-[#e6c452] text-[#0b1428] font-medium text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 rounded-[10px] transition-colors shadow-lg inline-flex items-center justify-center">
+                  <span className="bg-[#f78924] group-hover:bg-[#f69740] text-white font-medium text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3 rounded-[10px] transition-colors shadow-lg inline-flex items-center justify-center">
                     Apply Now
                   </span>
 
@@ -446,7 +446,7 @@ export function ProgramAdmissionsFeesSection() {
               {/* Financing & Payment Options (5 cols) */}
               <div className="lg:col-span-5 bg-gradient-to-br from-[#0c1830] to-[#192b4f] text-white rounded-[22px] p-6 sm:p-8 flex flex-col justify-between shadow-lg">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f9d868]/15 text-[#f9d868] text-xs font-semibold mb-4">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f78924]/15 text-[#f78924] text-xs font-semibold mb-4">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Flexible Financing
                   </div>
@@ -463,7 +463,7 @@ export function ProgramAdmissionsFeesSection() {
                     <div className="p-4 rounded-[14px] bg-white/5 border border-white/10">
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white text-sm">Monthly Installment Plan</span>
-                        <span className="text-[#f9d868] text-xs font-mono font-bold">0% Interest</span>
+                        <span className="text-[#f78924] text-xs font-mono font-bold">0% Interest</span>
                       </div>
                       <p className="text-slate-300 mt-1 leading-normal" style={{ fontSize: "15px" }}>
                         Split semester fee into 6 or 10 easy monthly installments with zero processing markup.
@@ -485,7 +485,7 @@ export function ProgramAdmissionsFeesSection() {
                 <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
                   <Link
                     href="/contact"
-                    className="w-full text-center py-3.5 px-4 rounded-[12px] bg-[#f9d868] text-[#0b1428] font-bold text-sm hover:bg-[#ebd056] transition-colors shadow-md flex items-center justify-center gap-2"
+                    className="w-full text-center py-3.5 px-4 rounded-[12px] bg-[#f78924] text-white font-bold text-sm hover:bg-[#f69740] transition-colors shadow-md flex items-center justify-center gap-2"
                   >
                     <Phone className="w-4 h-4" />
                     <span>Speak with Fee Counselor</span>

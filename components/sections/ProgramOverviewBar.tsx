@@ -53,7 +53,7 @@ export const ProgramKeyMetricsCard: React.FC<{
       className="w-full rounded-[20px] sm:rounded-[22px] border border-white/15 p-6 sm:p-7 lg:p-8 shadow-2xl text-white overflow-hidden"
       style={{
         background:
-          "linear-gradient(145deg, rgb(119, 28, 89) 0%, rgb(25, 32, 72) 100%)",
+          "linear-gradient(145deg, rgb(87 104 168) 0%, rgb(25, 32, 72) 100%)",
       }}
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 lg:gap-0">
@@ -169,7 +169,7 @@ export const ProgramNavPati: React.FC<{
               >
                 <span>{tab.label}</span>
                 {isActive && (
-                  <span className="absolute -bottom-2 sm:-bottom-2.5 left-0 right-0 h-[2px] bg-[#f9d868] rounded-full" />
+                  <span className="absolute -bottom-2 sm:-bottom-2.5 left-0 right-0 h-[2px] bg-[#f78924] rounded-full" />
                 )}
               </button>
             );

@@ -100,15 +100,15 @@ export function FaqSection({
                   >
                     <span 
                       style={{ letterSpacing: "0px" }}
-                      className={`text-lg sm:text-xl font-medium font-heading transition-colors duration-200 ${isOpen ? "text-emerald-600 font-bold" : "text-[#0b1428] group-hover:text-emerald-600"}`}
+                      className={`text-lg sm:text-xl font-medium font-heading transition-colors duration-200 ${isOpen ? "text-black font-bold" : "text-[#0b1428] group-hover:text-black"}`}
                     >
                       {faq.question}
                     </span>
                     <span className="shrink-0 text-slate-500 transition-transform duration-300">
                       {isOpen ? (
-                        <ArrowUp className="w-5 h-5 text-emerald-600" />
+                        <ArrowUp className="w-5 h-5 text-black" />
                       ) : (
-                        <ArrowDown className="w-5 h-5 group-hover:text-emerald-600" />
+                        <ArrowDown className="w-5 h-5 group-hover:text-black" />
                       )}
                     </span>
                   </button>

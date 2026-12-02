@@ -78,7 +78,7 @@ function ParallaxItemCard({
         </h4>
 
         {section.subtitle && (
-          <p className="text-[#f9d868] text-sm sm:text-base font-medium mb-3">
+          <p className="text-[#f78924] text-sm sm:text-base font-medium mb-3">
             {section.subtitle}
           </p>
         )}
@@ -91,7 +91,7 @@ function ParallaxItemCard({
           <div className="space-y-1.5">
             {section.highlights.map((point, idx) => (
               <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-slate-200">
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#f9d868] shrink-0" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#f78924] shrink-0" />
                 <span>{point}</span>
               </div>
             ))}

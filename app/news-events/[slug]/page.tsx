@@ -111,7 +111,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
           {/* Back Navigation Link */}
           <Link
             href="/news-events"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 hover:text-[#f9d868] transition-colors mb-5 group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-300 hover:text-[#f89031] transition-colors mb-5 group"
           >
             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
             <span>Back to All News &amp; Events</span>
@@ -119,7 +119,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
 
           {/* Category Badge & Read Time */}
           <div className="flex flex-wrap items-center gap-3 mb-3.5">
-            <span className="bg-[#f9d868] text-[#03401e] font-semibold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
+            <span className="bg-[#f78924] text-white font-semibold text-xs px-3.5 py-1 rounded-full uppercase tracking-wider">
               {currentItem.category}
             </span>
             <span className="text-slate-400 text-xs flex items-center gap-1.5">
@@ -206,7 +206,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
             {/* Author Attribution Card */}
             <div className="bg-white rounded-[20px] p-6 border border-neutral-200/90 shadow-sm flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left mt-10">
               <div className="w-14 h-14 rounded-full bg-[#03401e] text-white flex items-center justify-center font-bold text-lg shrink-0">
-                <User className="w-7 h-7 text-[#f9d868]" />
+                <User className="w-7 h-7 text-[#f78924]" />
               </div>
               <div className="space-y-1">
                 <span className="text-xs uppercase tracking-wider text-neutral-400 font-semibold">
@@ -225,7 +225,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
             <div className="pt-6 border-t border-neutral-200 flex items-center justify-between">
               <Link
                 href="/news-events"
-                className="inline-flex items-center gap-2 bg-[#f9d868] hover:bg-[#e6c452] text-[#03401e] font-semibold text-xs sm:text-sm px-6 py-3 rounded-[10px] transition shadow-md"
+                className="inline-flex items-center gap-2 bg-[#f78924] hover:bg-[#f69740] text-white font-semibold text-xs sm:text-sm px-6 py-3 rounded-[10px] transition shadow-md"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>All Articles &amp; Events</span>
@@ -308,7 +308,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
                   "linear-gradient(135deg, #03401e 0%, #06622f 100%)",
               }}
             >
-              <span className="bg-[#f9d868] text-[#03401e] font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full inline-block mb-3">
+              <span className="bg-[#f78924] text-white font-bold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full inline-block mb-3">
                 Admissions Open 2026-27
               </span>
               <h4 className="!text-[20px] font-bold leading-snug mb-2 font-heading">
@@ -319,7 +319,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
               </p>
               <Link
                 href="/admissions"
-                className="bg-[#f9d868] hover:bg-[#e6c452] text-[#03401e] font-semibold text-xs px-5 py-2.5 rounded-[10px] transition shadow inline-flex items-center gap-1.5"
+                className="bg-[#f78924] hover:bg-[#f69740] text-white font-semibold text-xs px-5 py-2.5 rounded-[10px] transition shadow inline-flex items-center gap-1.5"
               >
                 <span>Apply Online</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

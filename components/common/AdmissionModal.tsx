@@ -193,7 +193,7 @@ export const AdmissionModal: React.FC = () => {
                     <button
                       type="submit"
                       style={{ fontWeight: 500 }}
-                      className="flex-1 bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-medium text-base px-6 py-3 rounded-[12px] transition-colors shadow-md flex items-center justify-center cursor-pointer"
+                      className="flex-1 bg-[#f78924] hover:bg-[#f69740] text-white font-medium text-base px-6 py-3 rounded-[12px] transition-colors shadow-md flex items-center justify-center cursor-pointer"
                     >
                       Submit Application
                     </button>

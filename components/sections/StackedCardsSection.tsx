@@ -202,8 +202,8 @@ export function StackedCardsSection() {
                   >
                     {/* Top Header */}
                     <div>
-                      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#f9d868] uppercase tracking-widest mb-4">
-                        <BookOpen className="w-3.5 h-3.5 text-[#f9d868]" />
+                      <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-[#f78924] uppercase tracking-widest mb-4">
+                        <BookOpen className="w-3.5 h-3.5 text-[#f78924]" />
                         {prog.badge}
                       </div>
 
@@ -224,7 +224,7 @@ export function StackedCardsSection() {
                       {/* Format */}
                       <div className="flex items-start gap-3.5">
                         <div className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                          <GraduationCap className="w-5 h-5 text-[#f9d868]" />
+                          <GraduationCap className="w-5 h-5 text-[#f78924]" />
                         </div>
                         <div>
                           <span className="block text-xs uppercase tracking-wider text-white/50 font-medium">
@@ -242,7 +242,7 @@ export function StackedCardsSection() {
                       {/* Eligibility */}
                       <div className="flex items-start gap-3.5">
                         <div className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                          <UserCheck className="w-5 h-5 text-[#f9d868]" />
+                          <UserCheck className="w-5 h-5 text-[#f78924]" />
                         </div>
                         <div>
                           <span className="block text-xs uppercase tracking-wider text-white/50 font-medium">
@@ -260,7 +260,7 @@ export function StackedCardsSection() {
                       {/* Duration */}
                       <div className="flex items-start gap-3.5">
                         <div className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                          <Clock className="w-5 h-5 text-[#f9d868]" />
+                          <Clock className="w-5 h-5 text-[#f78924]" />
                         </div>
                         <div>
                           <span className="block text-xs uppercase tracking-wider text-white/50 font-medium">
@@ -278,7 +278,7 @@ export function StackedCardsSection() {
                       {/* Accreditation */}
                       <div className="flex items-start gap-3.5">
                         <div className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
-                          <Award className="w-5 h-5 text-[#f9d868]" />
+                          <Award className="w-5 h-5 text-[#f78924]" />
                         </div>
                         <div>
                           <span className="block text-xs uppercase tracking-wider text-white/50 font-medium">
@@ -298,7 +298,7 @@ export function StackedCardsSection() {
                     <div className="group flex items-center gap-2.5 cursor-pointer">
                       <Link
                         href={prog.link}
-                        className="bg-[#f9d868] hover:bg-[#e6c452] text-[#0b1428] font-medium text-sm sm:text-base px-7 py-3 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
+                        className="bg-[#f78924] hover:bg-[#f69740] text-white font-medium text-sm sm:text-base px-7 py-3 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
                       >
                         Explore Programme
                       </Link>

@@ -592,13 +592,13 @@ export function CalendlyCarousel({
 
                       <div className="flex min-w-0 w-full max-w-full overflow-hidden items-center md:items-start justify-center md:justify-start">
                         <div className="flex flex-col items-center md:items-start min-w-0 max-w-full">
-                          <span className="w-fit inline-flex items-center justify-center rounded-[4px] font-medium py-1 px-2.5 text-[11px] sm:text-xs bg-[#f9d868] text-[#0b1428] shrink-0 select-none">
+                          <span className="w-fit inline-flex items-center justify-center rounded-[4px] font-medium py-1 px-2.5 text-[11px] sm:text-xs bg-[#f78924] text-white shrink-0 select-none">
                             <span className="whitespace-nowrap font-bold">
                               {item.author}
                             </span>
                           </span>
 
-                          <div className="shrink-0 flex items-center justify-center md:justify-start px-3 h-[6px] -my-[1px] text-[#f9d868] relative z-10">
+                          <div className="shrink-0 flex items-center justify-center md:justify-start px-3 h-[6px] -my-[1px] text-[#f78924] relative z-10">
                             <svg
                               className="block shrink-0 fill-current overflow-visible"
                               preserveAspectRatio="none"
@@ -670,7 +670,7 @@ export function CalendlyCarousel({
             >
               {isSelected && (
                 <div
-                  className="h-full rounded-[3px] bg-[#f9d868]"
+                  className="h-full rounded-[3px] bg-[#f78924]"
                   style={{
                     transformOrigin: "0% 50%",
                     transform: `scaleX(${progress / 100})`,

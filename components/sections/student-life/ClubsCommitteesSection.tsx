@@ -298,7 +298,7 @@ export function ClubsCommitteesSection() {
             ease="power3.out"
             from={{ opacity: 0, y: 25 }}
             to={{ opacity: 1, y: 0, delay: 0.2 }}
-            className="text-[32px] sm:text-[46px] md:text-[56px] font-display font-normal text-[#f9d868] tracking-tight -mt-1 sm:-mt-2 uppercase"
+            className="text-[32px] sm:text-[46px] md:text-[56px] font-display font-normal text-[#f78924] tracking-tight -mt-1 sm:-mt-2 uppercase"
           />
         </div>
 

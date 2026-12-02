@@ -167,7 +167,7 @@ export function AboutBentoSection() {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ duration: 0.5, delay: 0.1, ease: "easeOut" }}
                 className="text-white p-6 sm:p-7 rounded-[22px] flex flex-col justify-between shadow-md relative overflow-hidden group min-h-[340px] h-full"
-                style={{ background: "linear-gradient(145deg, rgb(119, 28, 89) 0%, rgb(25, 32, 72) 100%)" }}
+                style={{ background: "linear-gradient(145deg, rgb(87 104 168) 0%, rgb(25, 32, 72) 100%)" }}
               >
                 <div className="absolute top-0 right-0 w-44 h-44 bg-blue-500/10 rounded-full blur-2xl pointer-events-none" />
 

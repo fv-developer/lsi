@@ -14,7 +14,7 @@ const brandColors = [
   { name: "Primary Hover", hex: "#273368", token: "--primary-hover", textLight: true, usage: "Button hover state" },
   { name: "Heading Blue", hex: "#314b83", token: "Section H2", textLight: true, usage: "Section titles (Overview, etc.)" },
   { name: "Dark Heading", hex: "#0b1428", token: "FAQ / Dark Text", textLight: true, usage: "High-contrast headings" },
-  { name: "Accent Gold", hex: "#f9d868", token: "Highlight / Active", textLight: false, usage: "Hero highlights, active tabs" },
+  { name: "Accent Gold", hex: "#f78924", token: "Highlight / Active", textLight: false, usage: "Hero highlights, active tabs" },
   { name: "Amber Accent", hex: "#f59e0b", token: "Bullets / Icons", textLight: false, usage: "Diamond bullets, badges" },
   { name: "Foreground", hex: "#171717", token: "--foreground", textLight: true, usage: "Default body text" },
   { name: "Background", hex: "#ffffff", token: "--background", textLight: false, usage: "Page canvas" },
@@ -39,7 +39,7 @@ const gradients = [
   {
     name: "Plum-to-Navy Gradient",
     usedIn: "OurCampusesSection, ProgramOverviewBar, AboutBentoSection",
-    css: "linear-gradient(145deg, rgb(119, 28, 89) 0%, rgb(25, 32, 72) 100%)",
+    css: "linear-gradient(145deg, rgb(87 104 168) 0%, rgb(25, 32, 72) 100%)",
   },
   {
     name: "Teal-to-Plum Gradient",
@@ -136,14 +136,14 @@ export default function StyleGuidePage() {
             <nav aria-label="Breadcrumb" className="mb-4">
               <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200">
                 <li>
-                  <Link href="/" className="hover:text-[#f9d868] transition-colors">
+                  <Link href="/" className="hover:text-[#f89031] transition-colors">
                     Home
                   </Link>
                 </li>
                 <li>
                   <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
                 </li>
-                <li className="text-[#f9d868] font-semibold" aria-current="page">
+                <li className="text-[#f78924] font-semibold" aria-current="page">
                   Style Guide Prototype
                 </li>
               </ol>
@@ -151,7 +151,7 @@ export default function StyleGuidePage() {
 
             <h1 className="breadcrumb-heading font-heading text-white font-normal">
               LSI Design System{" "}
-              <span className="block text-[#f9d868] mt-1">
+              <span className="block text-[#f78924] mt-1">
                 &amp; Visual Prototype
               </span>
             </h1>
@@ -307,7 +307,7 @@ export default function StyleGuidePage() {
 
                 <Link
                   href="#typography"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f9d868] text-zinc-950 text-sm font-semibold hover:bg-amber-300 transition-all shadow-md"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f78924] text-white text-sm font-semibold hover:bg-[#f69740] transition-all shadow-md"
                 >
                   <span>Gold Accent Pill</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -324,7 +324,7 @@ export default function StyleGuidePage() {
               }}
             >
               <div>
-                <div className="text-sm font-semibold text-[#f9d868] uppercase tracking-wider">
+                <div className="text-sm font-semibold text-[#f78924] uppercase tracking-wider">
                   Dark / Gradient Surface Variants
                 </div>
                 <div className="text-xs text-slate-300 mt-1">
@@ -333,7 +333,7 @@ export default function StyleGuidePage() {
               </div>
 
               <div className="flex flex-wrap items-center gap-4">
-                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f9d868] text-zinc-950 text-sm font-bold shadow-lg">
+                <span className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#f78924] text-white text-sm font-bold shadow-lg">
                   Apply Now
                   <ArrowUpRight className="w-4 h-4" />
                 </span>
@@ -344,8 +344,8 @@ export default function StyleGuidePage() {
               </div>
 
               <div className="pt-2 border-t border-white/15 flex flex-wrap items-center gap-3">
-                <div className="px-4 py-2 rounded-r-xl bg-[#f9d868] text-zinc-950 text-[14px] leading-[20px] font-semibold shadow-lg">
-                  Active Sem Tab (`#f9d868`)
+                <div className="px-4 py-2 rounded-r-xl bg-[#f78924] text-white text-[14px] leading-[20px] font-semibold shadow-lg">
+                  Active Sem Tab (`#f78924`)
                 </div>
                 <div className="px-4 py-2 rounded-r-xl text-slate-200 text-[14px] leading-[20px] font-semibold border border-white/15">
                   Inactive Sem Tab

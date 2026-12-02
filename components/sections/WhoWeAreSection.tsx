@@ -92,7 +92,7 @@ export function WhoWeAreSection() {
                   {isMuted ? (
                     <VolumeX className="w-4 h-4 text-white" />
                   ) : (
-                    <Volume2 className="w-4 h-4 text-[#f9d868]" />
+                    <Volume2 className="w-4 h-4 text-[#f78924]" />
                   )}
                 </button>
               </div>
@@ -127,7 +127,7 @@ export function WhoWeAreSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent pointer-events-none" />
 
             {/* Floating Yellow Highlight Card Overlay */}
-            <div className="relative z-10 bg-[#f9d868] text-[#0b1428] rounded-[18px] p-5 sm:p-6 shadow-2xl w-full border border-white/20">
+            <div className="relative z-10 bg-[#f78924] text-white rounded-[18px] p-5 sm:p-6 shadow-2xl w-full border border-white/20">
               {/* Text formatted as paragraph <p> */}
               <p className="font-body text-sm sm:text-base font-medium leading-snug text-[#0b1428]">
                 Creating future-ready leaders in integrative health, nutrition, and clinical excellence.
