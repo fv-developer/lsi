@@ -12,6 +12,8 @@ import {
   ProgramAdmissionsFeesSection,
   FaqSection,
 } from "@/components/sections";
+import { diplomaHealthCurriculumData } from "@/data/programCurriculumData";
+import { diplomaHealthFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "Diploma in Health & Integrative Lifestyle (DHIL) | LSI",
@@ -120,10 +122,12 @@ export default function DiplomaHealthPage() {
       <ProgramOverviewBar metrics={diplomaMetrics} />
 
       {/* Program Overview Section */}
-      <ProgramOverviewSection />
+      <ProgramOverviewSection
+        leadHeadline="This 6-month health and wellness diploma provides a comprehensive foundation in nutrition, healthy cooking, food safety, and integrative lifestyle practices - covering exercise, sleep science, stress, fasting techniques, and nutrition for immunity and mental well-being. It’s open to students, health & fitness enthusiasts, homemakers, and healthcare professionals alike."
+      />
 
       {/* Program Curriculum Section */}
-      <ProgramCurriculumSection />
+      <ProgramCurriculumSection terms={diplomaHealthCurriculumData} />
 
       {/* Program Experience Learning Section */}
       <ProgramExperienceLearningSection />
@@ -138,7 +142,7 @@ export default function DiplomaHealthPage() {
       <ProgramAdmissionsFeesSection />
 
       {/* FAQ's Section */}
-      <FaqSection />
+      <FaqSection items={diplomaHealthFaqs} />
     </div>
   );
 }

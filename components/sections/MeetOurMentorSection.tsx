@@ -89,8 +89,8 @@ export function MeetOurMentorSection() {
 
       <div className="w-full max-w-[96rem] mx-auto px-4 sm:px-8 lg:px-12 relative z-10">
         {/* Section Header Row - Centered Full Width */}
-        <div className="text-center w-full max-w-full mb-4 sm:mb-8 flex flex-col items-center justify-center">
-          <h2 className="lsi-section-badge text-white mb-0 text-center">
+        <div className="text-center w-full max-w-full mb-8 sm:mb-12 flex flex-col items-center justify-center">
+          <h2 className="lsi-section-badge text-white mb-4 sm:mb-6 text-center whitespace-nowrap">
             <SplitText
               text="MEET OUR MENTORS"
               tag="span"
@@ -99,9 +99,12 @@ export function MeetOurMentorSection() {
               useScrollTrigger={true}
               delay={35}
               duration={0.8}
-              className="text-white"
+              className="text-white whitespace-nowrap"
             />
           </h2>
+          <p className="font-body text-slate-200 text-sm sm:text-base lg:text-lg font-light leading-relaxed text-center max-w-3xl sm:max-w-4xl px-4">
+            India stands at a turning point. We&apos;re on a path to becoming the world&apos;s diabetes capital, and yet awareness around prediabetes &mdash; the stage where real prevention is still possible &mdash; remains dangerously low. This is exactly why nutrition and dietetics education cannot stay theoretical. It has to be lived, practised, and tested against real patients, real hospitals, and real outcomes.
+          </p>
         </div>
 
         {/* Connected Carousel Component */}

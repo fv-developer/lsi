@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
-import { NewsEventsSection } from "@/components/sections";
+import { NewsEventsSection, FaqSection } from "@/components/sections";
+import { blogNewsFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "News & Events | LSI - Leadership & Sustainability Institute",
@@ -79,6 +80,9 @@ export default function NewsEventsPage() {
 
       {/* Main Events & News Directory Section */}
       <NewsEventsSection />
+
+      {/* FAQ's Section */}
+      <FaqSection items={blogNewsFaqs} />
     </div>
   );
 }

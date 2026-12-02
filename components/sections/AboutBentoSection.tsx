@@ -191,8 +191,8 @@ export function AboutBentoSection() {
                 </div>
 
                 {/* Paragraph text below heading */}
-                <p className="font-body text-slate-200 text-[16px] font-light leading-relaxed relative z-10 text-left mt-auto">
-                  We are committed to delivering industry-focused education, practical learning, and meaningful experiences that prepare students for the future of business.
+                <p className="font-body text-slate-200 text-[15px] sm:text-[16px] font-light leading-relaxed relative z-10 text-left mt-auto">
+                  LSI&apos;s degree programmes are offered through four University of Mumbai-affiliated autonomous colleges: MKES NK College (Malad), B.K. Birla College (Kalyan), LCG College (Ghatkopar) and BCP (Santacruz).
                 </p>
               </motion.div>
 

@@ -20,13 +20,13 @@ const CARDS_DATA: {
       id: "vision",
       title: "Vision",
       description:
-        "To be India's premier global institute for Integrative Nutrition, empowering health leadership through evidence-based wellness.",
+        "To promote an integrated approach to nutrition, dietetics, and lifestyle in achieving holistic health within the complex and constantly evolving global community.",
     },
     {
       id: "mission",
       title: "Mission",
       description:
-        "Delivering academic excellence, clinical hospital rotations, and research that equips future leaders with holistic expertise.",
+        "To equip nutrition and dietetics professionals with integrated training that promotes healthier lifestyles and enhances community well-being, both nationally and globally.",
     },
   ],
   bottomRow: [
@@ -115,7 +115,7 @@ export function VisionMissionSection() {
             {CARDS_DATA.topRow.map((card) => (
               <div
                 key={card.id}
-                className="relative overflow-hidden bg-[#18232e]/75 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between hover:border-white/40 transition-all duration-300 group min-h-[200px] h-full"
+                className="relative overflow-hidden bg-[#18232e]/75 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between hover:border-white/40 transition-all duration-300 group min-h-[210px] h-full"
                 style={{
                   backdropFilter: "blur(30px)",
                   WebkitBackdropFilter: "blur(30px)",
@@ -125,14 +125,14 @@ export function VisionMissionSection() {
                 <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/20 pointer-events-none" />
 
                 <h4
-                  className="font-heading text-white tracking-tight relative z-10 font-normal text-[25px] leading-tight"
+                  className="font-heading text-white tracking-tight relative z-10 font-normal text-[25px] leading-tight mb-2.5"
                   style={{ fontSize: "25px", fontWeight: 400 }}
                 >
                   {card.title}
                 </h4>
                 <p
-                  className="font-body text-slate-200 leading-relaxed font-light line-clamp-2 mt-auto relative z-10 text-[17px]"
-                  style={{ fontSize: "17px", fontWeight: 300 }}
+                  className="font-body text-slate-200 leading-relaxed font-light mt-auto relative z-10 text-[15px] sm:text-[16px]"
+                  style={{ fontWeight: 300 }}
                 >
                   {card.description}
                 </p>
@@ -151,7 +151,7 @@ export function VisionMissionSection() {
             {CARDS_DATA.bottomRow.map((card) => (
               <div
                 key={card.id}
-                className="relative overflow-hidden bg-[#18232e]/75 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between hover:border-white/40 transition-all duration-300 group min-h-[200px] h-full"
+                className="relative overflow-hidden bg-[#18232e]/75 border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.4)] rounded-[10px] p-5 sm:p-6 flex flex-col justify-between hover:border-white/40 transition-all duration-300 group min-h-[210px] h-full"
                 style={{
                   backdropFilter: "blur(30px)",
                   WebkitBackdropFilter: "blur(30px)",
@@ -161,14 +161,14 @@ export function VisionMissionSection() {
                 <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-black/20 pointer-events-none" />
 
                 <h4
-                  className="font-heading text-white tracking-tight relative z-10 font-normal text-[25px] leading-tight"
+                  className="font-heading text-white tracking-tight relative z-10 font-normal text-[25px] leading-tight mb-2.5"
                   style={{ fontSize: "25px", fontWeight: 400 }}
                 >
                   {card.title}
                 </h4>
                 <p
-                  className="font-body text-slate-200 leading-relaxed font-light line-clamp-2 mt-auto relative z-10 text-[17px]"
-                  style={{ fontSize: "17px", fontWeight: 300 }}
+                  className="font-body text-slate-200 leading-relaxed font-light mt-auto relative z-10 text-[15px] sm:text-[16px]"
+                  style={{ fontWeight: 300 }}
                 >
                   {card.description}
                 </p>

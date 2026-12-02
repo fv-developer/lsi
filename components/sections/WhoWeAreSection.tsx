@@ -30,7 +30,7 @@ export function WhoWeAreSection() {
   };
 
   const headlineText =
-    "LSI offers industry-focused programmes in Nutrition and Dietetics, combining academic knowledge with practical training in nutrition, fitness, athletic performance, and allied health sciences. Through internships, industry collaborations, and hands-on learning, students gain real-world exposure and develop the skills needed for successful careers in health and wellness.";
+    "About Lifeness Science Institute (LSI). LSI promotes a holistic, integrative approach to nutrition — catering to the diverse nutritional needs of children, women, the elderly, and sportspeople, while developing entrepreneurial skills in its students. As one of India’s leading institutes partnering with universities and colleges to deliver nutrition and dietetics education, LSI builds a comprehensive understanding of the link between nutrition, fitness, athletic performance, and allied health sciences — backed by real, on-the-job training.";
 
   return (
     <section className="py-16 sm:py-24 bg-white text-zinc-900 overflow-hidden">

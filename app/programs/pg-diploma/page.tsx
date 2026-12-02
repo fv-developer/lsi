@@ -12,6 +12,7 @@ import {
   ProgramAdmissionsFeesSection,
   FaqSection,
 } from "@/components/sections";
+import { pgDiplomaCurriculumData } from "@/data/programCurriculumData";
 
 export const metadata: Metadata = {
   title: "PG Diploma in Holistic Lifestyle & Wellness Coaching | LSI",
@@ -120,10 +121,12 @@ export default function PgDiplomaPage() {
       <ProgramOverviewBar metrics={pgDiplomaMetrics} />
 
       {/* Program Overview Section */}
-      <ProgramOverviewSection />
+      <ProgramOverviewSection
+        leadHeadline="This one-year (hybrid) wellness coaching course empowers aspiring wellness coaches with comprehensive holistic health skills - personalised coaching techniques integrating nutrition, fitness, and wellness strategies for sustainable lifestyle change. The curriculum emphasises practical assessment, effective communication, and evidence-based practice."
+      />
 
       {/* Program Curriculum Section */}
-      <ProgramCurriculumSection />
+      <ProgramCurriculumSection terms={pgDiplomaCurriculumData} />
 
       {/* Program Experience Learning Section */}
       <ProgramExperienceLearningSection />

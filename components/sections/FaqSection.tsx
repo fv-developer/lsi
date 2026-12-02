@@ -44,21 +44,33 @@ const faqData: FaqItem[] = [
   },
 ];
 
-export function FaqSection() {
-  const [openId, setOpenId] = useState<string | null>("faq-1");
+export interface FaqSectionProps {
+  title?: string;
+  description?: string;
+  items?: FaqItem[];
+  id?: string;
+}
 
-  const toggleFaq = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
+export function FaqSection({
+  title = "FAQ's",
+  description = "Find quick answers to common questions about our programmes, Mumbai University affiliations, curriculum, faculty expertise, and admissions process.",
+  items = faqData,
+  id = "faqs",
+}: FaqSectionProps = {}) {
+  const [openId, setOpenId] = useState<string | null>(items[0]?.id || "faq-1");
+
+  const toggleFaq = (faqId: string) => {
+    setOpenId((prev) => (prev === faqId ? null : faqId));
   };
 
   return (
-    <section id="faqs" className="w-full relative py-16 sm:py-24 bg-white text-slate-900 border-t border-slate-200">
+    <section id={id} className="w-full relative py-16 sm:py-24 bg-white text-slate-900 border-t border-slate-200">
       <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Column: Heading & Subtext */}
           <div className="lg:col-span-5 flex flex-col items-start text-left sticky top-28">
             <SplitText
-              text="FAQ's"
+              text={title}
               tag="h2"
               splitType="chars"
               textAlign="left"
@@ -68,13 +80,13 @@ export function FaqSection() {
               className="text-4xl sm:text-5xl font-extrabold text-[#0b1428] tracking-tight font-heading leading-tight mb-6"
             />
             <p className="text-slate-600 text-base sm:text-lg leading-relaxed font-normal max-w-md">
-              Find quick answers to common questions about our programmes, Mumbai University affiliations, curriculum, faculty expertise, and admissions process.
+              {description}
             </p>
           </div>
 
           {/* Right Column: Interactive Accordion */}
           <div className="lg:col-span-7 w-full flex flex-col border-t border-slate-200">
-            {faqData.map((faq) => {
+            {items.map((faq) => {
               const isOpen = openId === faq.id;
               return (
                 <div

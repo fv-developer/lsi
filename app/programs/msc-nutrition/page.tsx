@@ -12,6 +12,8 @@ import {
   ProgramAdmissionsFeesSection,
   FaqSection,
 } from "@/components/sections";
+import { mscCurriculumData } from "@/data/programCurriculumData";
+import { mscFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "M.Sc. in Integrative Nutrition & Dietetics | LSI",
@@ -120,10 +122,12 @@ export default function MscNutritionPage() {
       <ProgramOverviewBar metrics={mscMetrics} />
 
       {/* Program Overview Section */}
-      <ProgramOverviewSection />
+      <ProgramOverviewSection
+        leadHeadline="This MSc in Integrative Nutrition and Dietetics, offered in collaboration with colleges affiliated to University of Mumbai, programme deepens your knowledge and expands your perspective on health, nutrition, and lifestyle. You’ll examine how nutrients and eating patterns affect health and disease, exploring disease prevention, health promotion, and the factors shaping both - building the confidence to stand out in a rapidly growing industry."
+      />
 
       {/* Program Curriculum Section */}
-      <ProgramCurriculumSection />
+      <ProgramCurriculumSection terms={mscCurriculumData} />
 
       {/* Program Experience Learning Section */}
       <ProgramExperienceLearningSection />
@@ -138,7 +142,7 @@ export default function MscNutritionPage() {
       <ProgramAdmissionsFeesSection />
 
       {/* FAQ's Section */}
-      <FaqSection />
+      <FaqSection items={mscFaqs} />
     </div>
   );
 }

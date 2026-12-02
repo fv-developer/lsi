@@ -6,7 +6,6 @@ import {
   ChevronLeft,
   ChevronRight,
   BookOpen,
-  Feather,
   ChevronDown,
 } from "lucide-react";
 
@@ -243,9 +242,17 @@ const dummyCurriculumData: TermData[] = [
   },
 ];
 
-export function ProgramCurriculumSection() {
+export interface ProgramCurriculumSectionProps {
+  terms?: TermData[];
+}
+
+export function ProgramCurriculumSection({
+  terms = dummyCurriculumData,
+}: ProgramCurriculumSectionProps) {
   const [activeTermIndex, setActiveTermIndex] = useState(0);
-  const [slideIndices, setSlideIndices] = useState<number[]>([0, 0, 0, 0]);
+  const [slideIndices, setSlideIndices] = useState<number[]>(() =>
+    terms.map(() => 0)
+  );
   const [mobileAccordionOpen, setMobileAccordionOpen] = useState(false);
 
   const termRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -254,7 +261,8 @@ export function ProgramCurriculumSection() {
   const handlePrevSlide = (termIdx: number, totalSlides: number) => {
     setSlideIndices((prev) => {
       const next = [...prev];
-      next[termIdx] = next[termIdx] === 0 ? totalSlides - 1 : next[termIdx] - 1;
+      const current = next[termIdx] ?? 0;
+      next[termIdx] = current === 0 ? totalSlides - 1 : current - 1;
       return next;
     });
   };
@@ -262,7 +270,8 @@ export function ProgramCurriculumSection() {
   const handleNextSlide = (termIdx: number, totalSlides: number) => {
     setSlideIndices((prev) => {
       const next = [...prev];
-      next[termIdx] = next[termIdx] >= totalSlides - 1 ? 0 : next[termIdx] + 1;
+      const current = next[termIdx] ?? 0;
+      next[termIdx] = current >= totalSlides - 1 ? 0 : current + 1;
       return next;
     });
   };
@@ -330,10 +339,10 @@ export function ProgramCurriculumSection() {
         >
           <div>
             <span className="text-xs font-semibold text-[#f59e0b] uppercase tracking-wider block">
-              {dummyCurriculumData[activeTermIndex].termNumber}
+              {terms[activeTermIndex]?.termNumber}
             </span>
             <span className="text-base font-bold text-white">
-              {dummyCurriculumData[activeTermIndex].termTitle}
+              {terms[activeTermIndex]?.termTitle}
             </span>
           </div>
           <ChevronDown
@@ -345,7 +354,7 @@ export function ProgramCurriculumSection() {
 
         {mobileAccordionOpen && (
           <div className="mt-2 p-2 rounded-xl bg-[#0e1326] border border-white/10 space-y-1">
-            {dummyCurriculumData.map((term, idx) => (
+            {terms.map((term, idx) => (
               <button
                 key={term.id}
                 type="button"
@@ -376,25 +385,25 @@ export function ProgramCurriculumSection() {
             className="hidden lg:block w-[260px] xl:w-[290px] shrink-0 z-20 self-start"
             style={{
               position: "sticky",
-              top: "125px",
+              top: "110px",
             }}
           >
-            <div className="flex flex-col space-y-3.5 pr-2">
-              {dummyCurriculumData.map((term, idx) => {
+            <div className="flex flex-col space-y-1 pr-2">
+              {terms.map((term, idx) => {
                 const isActive = idx === activeTermIndex;
                 return (
                   <button
                     key={term.id}
                     type="button"
                     onClick={() => scrollToTerm(idx)}
-                    className={`w-full text-left py-3.5 sm:py-4 pl-4 sm:pl-5 pr-4 rounded-r-2xl transition-all duration-300 relative cursor-pointer group ${
+                    className={`w-full text-left py-1.5 sm:py-2 pl-4 sm:pl-5 pr-4 rounded-r-xl transition-all duration-300 relative cursor-pointer group ${
                       isActive ? "text-zinc-950 font-semibold" : "text-slate-300 hover:text-white"
                     }`}
                   >
                     {/* Full-bleed background layer: ONLY for active tab */}
                     {isActive && (
                       <div
-                        className="absolute top-0 bottom-0 right-0 rounded-r-2xl -z-10 transition-all duration-300 pointer-events-none bg-[#f9d868] shadow-2xl shadow-amber-500/20"
+                        className="absolute top-0 bottom-0 right-0 rounded-r-xl -z-10 transition-all duration-300 pointer-events-none bg-[#f9d868] shadow-2xl shadow-amber-500/20"
                         style={{
                           left: "-100vw", // Stretches seamlessly to the left browser edge
                         }}
@@ -402,13 +411,13 @@ export function ProgramCurriculumSection() {
                     )}
 
                     <span
-                      className={`text-[11px] font-semibold tracking-wider uppercase block mb-1 ${
+                      className={`text-[10px] font-semibold tracking-wider uppercase block ${
                         isActive ? "text-amber-950/80 font-bold" : "text-slate-400 group-hover:text-slate-200"
                       }`}
                     >
                       {term.termNumber}
                     </span>
-                    <span className="text-sm xl:text-base font-bold block leading-snug">
+                    <span className="text-[14px] leading-[20px] font-semibold block">
                       {term.termTitle}
                     </span>
                   </button>
@@ -419,7 +428,7 @@ export function ProgramCurriculumSection() {
 
           {/* Right Column: All Terms Stream (When Term 1 finishes, Term 2 follows) */}
           <main className="flex-1 min-w-0 space-y-6 sm:space-y-8">
-          {dummyCurriculumData.map((term, termIdx) => {
+          {terms.map((term, termIdx) => {
             const currentSlide = slideIndices[termIdx] || 0;
             const totalSlides = term.learnCards.length;
 
@@ -527,7 +536,7 @@ export function ProgramCurriculumSection() {
                               </h5>
 
                               {/* Items List with Diamond Bullets */}
-                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-2.5">
+                              <div className="grid grid-cols-1 gap-y-2.5">
                                 {card.items.map((item, itemIdx) => (
                                   <div
                                     key={itemIdx}
@@ -565,59 +574,6 @@ export function ProgramCurriculumSection() {
                           </div>
                         </div>
                       ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Sub-Section 2: How you apply (Project Card) */}
-                <div className="relative pl-7 sm:pl-9 pt-5 border-l border-dashed border-amber-500/40">
-                  {/* Timeline Node Icon (Orange circular badge) */}
-                  <div className="absolute -left-3.5 sm:-left-4 top-5 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#f97316] text-white flex items-center justify-center shadow-md shadow-orange-500/30">
-                    <Feather className="w-3.5 h-3.5" />
-                  </div>
-
-                  {/* How you apply font size: 23px */}
-                  <h4
-                    className="font-semibold text-white tracking-tight mb-3.5"
-                    style={{ fontSize: "23px", lineHeight: "28px" }}
-                  >
-                    How you <span className="font-bold text-white">apply</span>
-                  </h4>
-
-                  {/* Full-Width Project Card */}
-                  <div
-                    className="w-full rounded-2xl border border-white/15 overflow-hidden shadow-xl grid grid-cols-1 md:grid-cols-12"
-                    style={{
-                      background:
-                        "linear-gradient(145deg, rgba(32, 45, 72, 0.95) 0%, rgba(35, 68, 12, 0.95) 100%)",
-                    }}
-                  >
-                    {/* Project Info (7 cols) */}
-                    <div className="md:col-span-7 p-5 sm:p-6 flex flex-col justify-center">
-                      <h5
-                        className="font-bold text-white mb-2"
-                        style={{ fontSize: "20px", lineHeight: "26px" }}
-                      >
-                        {term.applyProject.title}
-                      </h5>
-                      <p
-                        className="text-slate-300 leading-relaxed font-light !text-[15px]"
-                        style={{ fontSize: "15px", lineHeight: "24px" }}
-                      >
-                        {term.applyProject.description}
-                      </p>
-                    </div>
-
-                    {/* Project Photo (5 cols) */}
-                    <div className="md:col-span-5 relative min-h-[180px] md:min-h-full">
-                      <Image
-                        src={term.applyProject.image}
-                        alt={term.applyProject.title}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 35vw"
-                        className="object-cover object-center"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-[#202d48] via-transparent to-transparent" />
                     </div>
                   </div>
                 </div>

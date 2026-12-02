@@ -8,8 +8,9 @@ import {
   ClubsCommitteesSection,
   RecentActivitiesStackSection,
   ClassroomSessionsSection,
-  StudentLifeFaqSection,
+  FaqSection,
 } from "@/components/sections";
+import { studentLifeFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "Student Life | LSI - Leadership & Sustainability Institute",
@@ -99,8 +100,8 @@ export default function StudentLifePage() {
       {/* 7. Classroom Sessions (Teal-to-Plum Gradient Background, 01-04 Connected Module Bar) */}
       <ClassroomSessionsSection />
 
-      {/* 8. Frequently Asked Questions (White Background, 3 Pill Tabs on Left, Smooth Expandable Accordion on Right) */}
-      <StudentLifeFaqSection />
+      {/* 8. Frequently Asked Questions */}
+      <FaqSection items={studentLifeFaqs} />
     </div>
   );
 }

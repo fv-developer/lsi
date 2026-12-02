@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
-import { WhoWeAreSection, MeetOurMentorSection, MeetOurFacultySection, AboutBentoSection, VisionMissionSection } from "@/components/sections";
+import { WhoWeAreSection, MeetOurMentorSection, MeetOurFacultySection, AboutBentoSection, VisionMissionSection, FaqSection } from "@/components/sections";
+import { aboutUsFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "About Us | LSI - Leadership & Sustainability Institute",
@@ -70,7 +71,7 @@ export default function AboutUsPage() {
               </h1>
 
               <p className="font-body text-slate-200 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-light">
-                LSI takes a holistic approach to nutrition, health, and fitness, equipping students with specialised knowledge to address diverse nutritional needs.
+                LSI works closely with hospitals, wellness brands, and welfare organisations to give students the exposure and practical training that leads to real employability, not just a degree.
               </p>
             </div>
           </div>
@@ -91,6 +92,9 @@ export default function AboutUsPage() {
 
       {/* Vision, Mission, Values & Approach Section */}
       <VisionMissionSection />
+
+      {/* FAQ's Section */}
+      <FaqSection items={aboutUsFaqs} />
     </div>
   );
 }

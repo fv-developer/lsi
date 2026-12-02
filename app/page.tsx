@@ -10,6 +10,7 @@ import {
   TestimonialsSection,
   FaqSection,
 } from "@/components/sections";
+import { homeFaqs } from "@/data/faqData";
 
 export default function Home() {
   return (
@@ -23,7 +24,7 @@ export default function Home() {
       <RecentActivitySection />
       <StudentPlacementsSection />
       <TestimonialsSection />
-      <FaqSection />
+      <FaqSection items={homeFaqs} />
     </main>
   );
 }
