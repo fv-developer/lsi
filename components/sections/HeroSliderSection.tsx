@@ -322,14 +322,14 @@ export const HeroSliderSection: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12">
             
             {/* Left Side: Heading & Paragraph */}
-            <div className="max-w-4xl lg:max-w-[54rem] text-left space-y-4">
-              <h1 className="font-heading text-4xl sm:text-6xl lg:text-[64px] leading-tight lg:leading-[64px] tracking-tight text-white font-normal">
+            <div className="max-w-5xl lg:max-w-[62rem] text-left space-y-4">
+              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] tracking-tight text-white font-normal">
                 <span className="block">
                   <SplitText
                     key={`line1-${activeSlideIndex}`}
                     text={currentSlide.line1}
                     tag="span"
-                    className="font-heading text-4xl sm:text-6xl lg:text-[64px] leading-tight lg:leading-[64px] tracking-tight text-white font-normal inline"
+                    className="font-heading text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] tracking-tight text-white font-normal inline"
                     delay={30}
                     duration={0.8}
                     ease="power3.out"
@@ -344,7 +344,7 @@ export const HeroSliderSection: React.FC = () => {
                     key={`line2-${activeSlideIndex}`}
                     text={currentSlide.line2}
                     tag="span"
-                    className="font-heading text-4xl sm:text-6xl lg:text-[64px] leading-tight lg:leading-[64px] tracking-tight text-white font-normal inline"
+                    className="font-heading text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] tracking-tight text-white font-normal inline"
                     delay={35}
                     duration={0.8}
                     ease="power3.out"
@@ -357,7 +357,7 @@ export const HeroSliderSection: React.FC = () => {
                     key={`highlight-${activeSlideIndex}`}
                     text={currentSlide.highlightText}
                     tag="span"
-                    className="text-[#f9d868] inline-block font-normal text-4xl sm:text-6xl lg:text-[64px] leading-tight lg:leading-[64px] ml-2.5 sm:ml-3"
+                    className="text-[#f9d868] inline-block font-normal text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] ml-2.5 sm:ml-3"
                     delay={40}
                     duration={0.8}
                     ease="power3.out"
