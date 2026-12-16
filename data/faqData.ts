@@ -275,3 +275,69 @@ export const blogNewsFaqs: FaqItem[] = [
       "You can regularly visit the Blog, News & Events and Conferences sections of the LSI website and follow LSI's official social media channels for the latest updates. The current website also features an Instagram feed and newsletter/blog sections.",
   },
 ];
+
+export const contactFaqs: FaqItem[] = [
+  {
+    id: "contact-faq-1",
+    question: "What are LSI’s campus addresses?",
+    answer:
+      "See our full list on this page — Malad, Kalyan, Ghatkopar, and Santacruz, each with direct contact numbers and Google Maps directions.",
+  },
+  {
+    id: "contact-faq-2",
+    question: "What’s the fastest way to get a response?",
+    answer:
+      "Call your nearest campus directly, or use the enquiry form on this page.",
+  },
+  {
+    id: "contact-faq-3",
+    question: "Can I book a counselling session before applying?",
+    answer:
+      "Yes — use the enquiry form on this page to schedule a free counselling session with our admissions team (10 AM - 6 PM).",
+  },
+  {
+    id: "contact-faq-4",
+    question: "Is career counselling free?",
+    answer:
+      "Yes, free career counselling is available to all prospective students.",
+  },
+  {
+    id: "contact-faq-5",
+    question: "How do I request a callback?",
+    answer:
+      "Submit the enquiry form on this page with your phone number, and our admissions team will call you back.",
+  },
+];
+
+export const campusTourFaqs: FaqItem[] = [
+  {
+    id: "campus-tour-faq-1",
+    question: "How many campuses does LSI operate in Mumbai?",
+    answer:
+      "LSI operates across four University of Mumbai-affiliated autonomous college campuses in Mumbai: MKES Nagindas Khandwala College (Malad West), B.K. Birla College (Kalyan West), Laxmichand Golwala College / RAV Campus (Ghatkopar East), and Bombay College of Pharmacy (Kalina, Santacruz East).",
+  },
+  {
+    id: "campus-tour-faq-2",
+    question: "Can I visit an LSI campus in person before applying?",
+    answer:
+      "Yes. Prospective students and parents can schedule a guided campus tour Monday to Saturday between 10:00 AM and 6:00 PM to see our classrooms, nutrition and biochemistry laboratories, libraries, and student spaces.",
+  },
+  {
+    id: "campus-tour-faq-3",
+    question: "Are the same programmes offered at all four campuses?",
+    answer:
+      "Programme availability varies slightly by campus. Click 'Explore More' on any campus to view the exact undergraduate, postgraduate, and diploma programmes offered at that specific location.",
+  },
+  {
+    id: "campus-tour-faq-4",
+    question: "What practical facilities and laboratories are available on campus?",
+    answer:
+      "Depending on the campus, students have access to biochemistry and food science laboratories, dietary counselling suites, ICT-enabled smart classrooms, computer and nutrition informatics labs, extensive libraries, auditoriums, and student activity spaces.",
+  },
+  {
+    id: "campus-tour-faq-5",
+    question: "How do I book a guided campus visit or speak with a counsellor?",
+    answer:
+      "You can book a visit through our Contact Us page or call our admissions helpline directly at +91 86459 31111 for free career counselling and campus tour scheduling.",
+  },
+];

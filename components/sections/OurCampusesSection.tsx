@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SplitText } from "@/components/common/SplitText";
+import { campusesData } from "@/data/campusesData";
 
 export interface CampusItem {
   id: string;
@@ -19,92 +21,33 @@ export interface CampusItem {
   }[];
 }
 
-const campusData: CampusItem[] = [
-  {
-    id: "mkes-malad",
-    name: "MKES - Malad West",
-    locationTag: "MKES Nagindas Khandwala College (Empowered Autonomous)",
-    description:
-      "A premier academic center featuring modern biochemistry & nutrition diagnostic labs, research infrastructure, clinical simulation rooms, and vibrant student hub spaces in Malad West.",
-    knowMoreLink: "/campuses/mkes-malad",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=800&q=80",
-        alt: "MKES Campus Building",
-        rotation: "-rotate-6",
-        offset: "translate-x-0 translate-y-2 z-10",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80",
-        alt: "Biochemistry Research Lab",
-        rotation: "rotate-0",
-        offset: "translate-x-12 sm:translate-x-16 -translate-y-4 z-20",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=80",
-        alt: "Student Activity Center",
-        rotation: "rotate-6",
-        offset: "translate-x-24 sm:translate-x-32 translate-y-3 z-30",
-      },
-    ],
-  },
-  {
-    id: "rav-ghatkopar",
-    name: "RAV - Ghatkopar West",
-    locationTag: "RAV Campus (Ghatkopar West)",
-    description:
-      "Equipped with specialized clinical consultation suites, practical dietary counseling labs, interactive masterclass auditoriums, and dedicated sports & health performance centers.",
-    knowMoreLink: "/campuses/rav-ghatkopar",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
-        alt: "Clinical Suite",
-        rotation: "-rotate-6",
-        offset: "translate-x-0 translate-y-2 z-10",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1511556532299-8f662fc26c06?auto=format&fit=crop&w=800&q=80",
-        alt: "Auditorium & Events",
-        rotation: "rotate-0",
-        offset: "translate-x-12 sm:translate-x-16 -translate-y-4 z-20",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
-        alt: "Library & Study Wing",
-        rotation: "rotate-6",
-        offset: "translate-x-24 sm:translate-x-32 translate-y-3 z-30",
-      },
-    ],
-  },
-  {
-    id: "bkbc-kalyan",
-    name: "BKBC - Kalyan",
-    locationTag: "B.K. Birla College (Empowered Autonomous)",
-    description:
-      "Sprawling multi-acre campus offering advanced research infrastructure, food science laboratories, athletics facilities, and immersive integrative care learning environments.",
-    knowMoreLink: "/campuses/bkbc-kalyan",
-    images: [
-      {
-        url: "https://images.unsplash.com/photo-1541829070764-84a7d30dd3f3?auto=format&fit=crop&w=800&q=80",
-        alt: "B.K. Birla Campus Main Wing",
-        rotation: "-rotate-6",
-        offset: "translate-x-0 translate-y-2 z-10",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=800&q=80",
-        alt: "Sports & Fitness Complex",
-        rotation: "rotate-0",
-        offset: "translate-x-12 sm:translate-x-16 -translate-y-4 z-20",
-      },
-      {
-        url: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80",
-        alt: "Healthcare Expo Hall",
-        rotation: "rotate-6",
-        offset: "translate-x-24 sm:translate-x-32 translate-y-3 z-30",
-      },
-    ],
-  },
-];
+const campusData: CampusItem[] = campusesData.map((campus) => ({
+  id: campus.slug,
+  name: campus.shortName,
+  locationTag: campus.institutionName,
+  description: campus.shortIntro,
+  knowMoreLink: `/campuses/${campus.slug}`,
+  images: [
+    {
+      url: campus.heroImage,
+      alt: campus.heroImageAlt,
+      rotation: "-rotate-6",
+      offset: "translate-x-0 translate-y-2 z-10",
+    },
+    {
+      url: campus.secondaryImage,
+      alt: campus.secondaryImageAlt,
+      rotation: "rotate-0",
+      offset: "translate-x-12 sm:translate-x-16 -translate-y-4 z-20",
+    },
+    {
+      url: campus.facilities[campus.facilities.length - 1]?.image ?? campus.heroImage,
+      alt: campus.facilities[campus.facilities.length - 1]?.imageAlt ?? campus.heroImageAlt,
+      rotation: "rotate-6",
+      offset: "translate-x-24 sm:translate-x-32 translate-y-3 z-30",
+    },
+  ],
+}));
 
 export function OurCampusesSection() {
   const [activeCampusId, setActiveCampusId] = useState<string | null>(null);
@@ -129,7 +72,7 @@ export function OurCampusesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-10 sm:mb-14"
+          className="mb-10 sm:mb-14 flex flex-wrap items-end justify-between gap-4"
         >
           <SplitText
             text="Our Campuses"
@@ -141,6 +84,13 @@ export function OurCampusesSection() {
             duration={0.7}
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight uppercase font-heading leading-tight"
           />
+          <Link
+            href="/campus-tour"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-white text-sm font-medium hover:bg-white hover:text-[#181f3d] transition-all"
+          >
+            <span>Explore Campus Tour</span>
+            <ArrowUpRight className="w-4 h-4" />
+          </Link>
         </motion.div>
 
         {/* Accordion List Container */}
@@ -203,6 +153,15 @@ export function OurCampusesSection() {
                           <p className="text-gray-300 text-sm sm:text-base leading-relaxed font-normal line-clamp-2 max-w-xl">
                             {campus.description}
                           </p>
+
+                          <Link
+                            href={campus.knowMoreLink}
+                            onClick={(e) => e.stopPropagation()}
+                            className="mt-4 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#f78924] text-white text-xs sm:text-sm font-medium hover:bg-[#e57816] transition-all shadow-md"
+                          >
+                            <span>Explore More</span>
+                            <ArrowUpRight className="w-4 h-4" />
+                          </Link>
                         </div>
 
                         {/* Right Column: 3 Fanned Out Cards */}

@@ -102,6 +102,12 @@ export default function BscNutritionPage() {
       <ProgramOverviewSection
         leadHeadline="Designed for students exploring career options after 12th and NEET alternatives beyond MBBS, this BSc in Integrative Nutrition and Dietetics, offered in collaboration with colleges affiliated to University of Mumbai, programme provides in-depth knowledge of nutrition, wellness, and healthy diet planning through industry-focused learning."
         description="Developed in consultation with global dietitians and nutrition experts, it combines practical exposure, experiential learning, and internships - backed by strong placement support."
+        careerOpportunities={[
+          "Dietitian (Private Consultant / Hospitals)",
+          "Nutritionist (NGOs / Food / Hospitality Industry)",
+          "Nutrition Content Writer (Newspapers / Magazines)",
+          "Nutripreneur",
+        ]}
       />
 
       {/* Program Curriculum Section */}

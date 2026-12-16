@@ -123,6 +123,14 @@ export default function PgDiplomaPage() {
       {/* Program Overview Section */}
       <ProgramOverviewSection
         leadHeadline="This one-year (hybrid) wellness coaching course empowers aspiring wellness coaches with comprehensive holistic health skills - personalised coaching techniques integrating nutrition, fitness, and wellness strategies for sustainable lifestyle change. The curriculum emphasises practical assessment, effective communication, and evidence-based practice."
+        careerOpportunities={[
+          "Certified Holistic Wellness Coach",
+          "Nutrition Consultant",
+          "Nutrition Content Writer",
+          "Corporate Wellness Specialist",
+          "Digital Health Consultant",
+          "Health Educator and Trainer",
+        ]}
       />
 
       {/* Program Curriculum Section */}

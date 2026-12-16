@@ -271,7 +271,7 @@ export function ClubsCommitteesSection() {
         {/* Centered Heading with Character Reveal Animation */}
         <div className="w-full flex flex-col items-center text-center mb-14 sm:mb-16">
           <SplitText
-            text="CLUBS & COMMITTEES"
+            text="EXPERIENTIAL LEARNING"
             tag="h2"
             splitType="chars"
             textAlign="center"
@@ -286,20 +286,23 @@ export function ClubsCommitteesSection() {
             className="font-display font-medium text-[40px] sm:text-[56px] md:text-[70px] tracking-tight leading-tight text-white mb-0 uppercase"
           />
           <SplitText
-            text="@LSI"
+            text="We Believe in Learning by Doing"
             tag="div"
-            splitType="chars"
+            splitType="words"
             textAlign="center"
             useScrollTrigger={true}
             threshold={0.05}
             rootMargin="0px"
-            delay={35}
+            delay={45}
             duration={0.75}
             ease="power3.out"
             from={{ opacity: 0, y: 25 }}
             to={{ opacity: 1, y: 0, delay: 0.2 }}
-            className="text-[32px] sm:text-[46px] md:text-[56px] font-display font-normal text-[#f78924] tracking-tight -mt-1 sm:-mt-2 uppercase"
+            className="text-[24px] sm:text-[32px] md:text-[40px] font-display font-normal text-[#f78924] tracking-tight mt-1 sm:mt-2"
           />
+          <p className="max-w-3xl mx-auto mt-4 text-white/85 text-base sm:text-lg leading-relaxed font-light">
+            Students exploring careers after NEET or looking beyond MBBS need real practical exposure. At LSI, experiential nutrition learning includes workshops, live projects, internships, industry visits, and expert-led sessions that prepare students for real-world careers in healthcare and wellness.
+          </p>
         </div>
 
         {/* 2-Column Section Layout: Left Tabs Sidebar (reduced width) & Right Slider Track */}

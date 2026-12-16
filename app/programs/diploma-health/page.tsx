@@ -124,6 +124,14 @@ export default function DiplomaHealthPage() {
       {/* Program Overview Section */}
       <ProgramOverviewSection
         leadHeadline="This 6-month health and wellness diploma provides a comprehensive foundation in nutrition, healthy cooking, food safety, and integrative lifestyle practices - covering exercise, sleep science, stress, fasting techniques, and nutrition for immunity and mental well-being. It’s open to students, health & fitness enthusiasts, homemakers, and healthcare professionals alike."
+        careerOpportunitiesTitle="Key Learning Outcomes"
+        careerOpportunities={[
+          "Master Core Nutrition",
+          "Ensure Food Safety",
+          "Cook for Health",
+          "Integrate Healthy Habits",
+          "Promote Mindful Eating",
+        ]}
       />
 
       {/* Program Curriculum Section */}

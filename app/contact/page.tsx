@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ChevronRight } from "lucide-react";
+import { ContactPageContent } from "@/components/sections/contact/ContactPageContent";
+import { FaqSection } from "@/components/sections";
+import { contactFaqs } from "@/data/faqData";
 
 export const metadata: Metadata = {
   title: "Contact Us | LSI - Leadership & Sustainability Institute",
@@ -75,6 +78,12 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Contact Campuses, Interactive Map & Enquiry Form */}
+      <ContactPageContent />
+
+      {/* Contact Us FAQs Section */}
+      <FaqSection items={contactFaqs} />
     </div>
   );
 }

@@ -124,6 +124,14 @@ export default function MscNutritionPage() {
       {/* Program Overview Section */}
       <ProgramOverviewSection
         leadHeadline="This MSc in Integrative Nutrition and Dietetics, offered in collaboration with colleges affiliated to University of Mumbai, programme deepens your knowledge and expands your perspective on health, nutrition, and lifestyle. You’ll examine how nutrients and eating patterns affect health and disease, exploring disease prevention, health promotion, and the factors shaping both - building the confidence to stand out in a rapidly growing industry."
+        careerOpportunities={[
+          "Dietitian (Private Consultant / Hospitals)",
+          "Nutritionist (NGOs / Food / Hospitality Industry)",
+          "Nutrition Content Writer",
+          "Academician",
+          "Researcher",
+          "Nutripreneur",
+        ]}
       />
 
       {/* Program Curriculum Section */}

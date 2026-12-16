@@ -9,6 +9,8 @@ import { SplitText } from "@/components/common/SplitText";
 interface ProgramOverviewSectionProps {
   leadHeadline?: string;
   description?: string;
+  careerOpportunitiesTitle?: string;
+  careerOpportunities?: string[];
 }
 
 const DEFAULT_LEAD_HEADLINE =
@@ -20,6 +22,8 @@ const DEFAULT_DESCRIPTION =
 export function ProgramOverviewSection({
   leadHeadline = DEFAULT_LEAD_HEADLINE,
   description = DEFAULT_DESCRIPTION,
+  careerOpportunitiesTitle = "Career Opportunities",
+  careerOpportunities,
 }: ProgramOverviewSectionProps) {
 
   return (
@@ -63,20 +67,43 @@ export function ProgramOverviewSection({
             />
           </div>
 
-          {/* Right Column: Second Paragraph + Download Brochure Button (6 cols) */}
-          <div className="lg:col-span-6 flex flex-col justify-center space-y-6 sm:space-y-8">
+          {/* Right Column: Second Paragraph + Career Opportunities + Download Brochure Button (6 cols) */}
+          <div className="lg:col-span-6 flex flex-col justify-center space-y-5 sm:space-y-6">
             <p
-              className="text-zinc-700 !text-[20px] !leading-[30px] !font-light"
+              className="text-zinc-700 !text-[18px] !leading-[25px] !font-light"
               style={{
-                fontSize: "20px",
+                fontSize: "18px",
                 fontWeight: 300,
-                lineHeight: "30px",
+                lineHeight: "25px",
               }}
             >
               {description}
             </p>
 
-            <div className="pt-2">
+            {careerOpportunities && careerOpportunities.length > 0 && (
+              <div className="pt-4 border-t border-zinc-200/80">
+                <h5 className="font-heading text-[#314b83] mb-2">
+                  {careerOpportunitiesTitle}
+                </h5>
+                <p className="text-zinc-600 text-[15px] sm:text-base leading-relaxed font-normal">
+                  {careerOpportunities.map((role, index) => (
+                    <React.Fragment key={role}>
+                      {index > 0 && (
+                        <span
+                          className="mx-2 text-[#f78924] font-semibold"
+                          aria-hidden="true"
+                        >
+                          ·
+                        </span>
+                      )}
+                      <span>{role}</span>
+                    </React.Fragment>
+                  ))}
+                </p>
+              </div>
+            )}
+
+            <div className="pt-1">
               <Link
                 href="/admissions"
                 className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#334180] text-white text-sm sm:text-base font-medium hover:bg-[#273368] transition-all shadow-md hover:shadow-xl group"

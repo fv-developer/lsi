@@ -25,7 +25,7 @@ export const navItems: NavItem[] = [
     label: "About Us",
     href: "/about-us",
     subItems: [
-      { label: "Campus Tour", href: "/about-us#campus-tour" },
+      { label: "Campus Tour", href: "/campus-tour" },
       { label: "Our Faculty", href: "/about-us#our-faculty" },
     ],
   },
@@ -107,7 +107,7 @@ const searchableItems = [
   {
     title: "Campus Tour & Facilities",
     category: "About Us",
-    href: "/about#campus-tour",
+    href: "/campus-tour",
     description: "Explore state-of-the-art nutrition & clinical labs",
   },
   {

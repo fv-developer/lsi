@@ -330,59 +330,17 @@ export function VideoMaskedHeadingSection() {
         </div>
       </section>
 
-      {/* 3. COUNTER ROW (Directly After Checkerboard Card Section - Reduced Width, No Bottom Padding, 60px Font) */}
+      {/* 3. COUNTER ROW (Directly After Checkerboard Card Section - No Bottom Padding, 60px Font) */}
       <section className="w-full bg-white relative z-20 pt-6 sm:pt-10 pb-0 sm:pb-0 font-sans">
-        <div className="max-w-[850px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
-            {/* Stat 1: 1,000+ Participants */}
+        <div className="max-w-[1100px] mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-zinc-200">
+            {/* Stat 1: 20+ Industry Collaborations */}
             <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
               <div
                 className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
                 style={{ fontSize: "60px", lineHeight: "1" }}
               >
-                <AnimatedCounter end={1000} suffix="+" duration={2} />
-              </div>
-              <p
-                style={{
-                  textTransform: "uppercase",
-                  color: "#000000",
-                  fontSize: "15px",
-                  fontWeight: 300,
-                  letterSpacing: "0.08em",
-                }}
-              >
-                PARTICIPANTS
-              </p>
-            </div>
-
-            {/* Stat 2: 35 Events */}
-            <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
-              <div
-                className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
-                style={{ fontSize: "60px", lineHeight: "1" }}
-              >
-                <AnimatedCounter end={35} duration={1.8} />
-              </div>
-              <p
-                style={{
-                  textTransform: "uppercase",
-                  color: "#000000",
-                  fontSize: "15px",
-                  fontWeight: 300,
-                  letterSpacing: "0.08em",
-                }}
-              >
-                EVENTS
-              </p>
-            </div>
-
-            {/* Stat 3: 120+ Institutions Participated */}
-            <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
-              <div
-                className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
-                style={{ fontSize: "60px", lineHeight: "1" }}
-              >
-                <AnimatedCounter end={120} suffix="+" duration={2.2} />
+                <AnimatedCounter end={20} suffix="+" duration={1.8} />
               </div>
               <p
                 style={{
@@ -394,7 +352,73 @@ export function VideoMaskedHeadingSection() {
                   lineHeight: "1.35",
                 }}
               >
-                INSTITUTIONS<br />PARTICIPATED
+                INDUSTRY<br />COLLABORATIONS
+              </p>
+            </div>
+
+            {/* Stat 2: 15+ Industry Visits */}
+            <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
+              <div
+                className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
+                style={{ fontSize: "60px", lineHeight: "1" }}
+              >
+                <AnimatedCounter end={15} suffix="+" duration={1.8} />
+              </div>
+              <p
+                style={{
+                  textTransform: "uppercase",
+                  color: "#000000",
+                  fontSize: "15px",
+                  fontWeight: 300,
+                  letterSpacing: "0.08em",
+                  lineHeight: "1.35",
+                }}
+              >
+                INDUSTRY<br />VISITS
+              </p>
+            </div>
+
+            {/* Stat 3: 25+ Masterclasses */}
+            <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
+              <div
+                className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
+                style={{ fontSize: "60px", lineHeight: "1" }}
+              >
+                <AnimatedCounter end={25} suffix="+" duration={2} />
+              </div>
+              <p
+                style={{
+                  textTransform: "uppercase",
+                  color: "#000000",
+                  fontSize: "15px",
+                  fontWeight: 300,
+                  letterSpacing: "0.08em",
+                  lineHeight: "1.35",
+                }}
+              >
+                MASTERCLASSES
+              </p>
+            </div>
+
+            {/* Stat 4: 500+ Students Engaged */}
+            <div className="flex flex-col items-center justify-center text-center px-4 py-4 md:py-2">
+              <div
+                className="!text-[60px] font-normal tracking-tight text-zinc-950 font-display leading-none mb-2"
+                style={{ fontSize: "60px", lineHeight: "1" }}
+              >
+                <AnimatedCounter end={500} suffix="+" duration={2.2} />
+              </div>
+              <p
+                style={{
+                  textTransform: "uppercase",
+                  color: "#000000",
+                  fontSize: "15px",
+                  fontWeight: 300,
+                  letterSpacing: "0.08em",
+                  lineHeight: "1.35",
+                }}
+              >
+                STUDENTS<br />ENGAGED
               </p>
             </div>
           </div>
