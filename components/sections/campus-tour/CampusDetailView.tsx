@@ -561,13 +561,32 @@ export function CampusDetailView({
       {/* 6. Call to Action Section */}
       <section className="w-full py-20 sm:py-24 bg-white">
         <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12">
-          <div className="rounded-[24px] bg-[#181f3d] p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden">
+          <div
+            className="rounded-[24px] p-8 sm:p-12 lg:p-16 text-white relative overflow-hidden"
+            style={{
+              background:
+                "linear-gradient(145deg, rgb(50, 68, 108) 0%, rgb(55, 108, 16) 100%)",
+            }}
+          >
+            {/* Subtle Small Grid Overlay */}
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.045) 1px, transparent 1px)",
+                backgroundSize: "24px 24px",
+              }}
+            />
+
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
               <div className="lg:col-span-7 space-y-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f78924]">
                   Admissions &amp; Campus Visits
                 </p>
-                <h3 className="font-heading !text-[32px] sm:!text-[40px] !leading-[1.14] font-normal text-white tracking-tight">
+                <h3
+                  className="font-heading !text-[25px] !leading-[32px] font-normal text-white tracking-tight"
+                  style={{ fontSize: "25px", lineHeight: "32px" }}
+                >
                   Begin your journey at {campus.shortName}
                 </h3>
                 <p className="text-white/75 text-base sm:text-lg font-light max-w-2xl leading-relaxed">
@@ -584,14 +603,8 @@ export function CampusDetailView({
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#181f3d] text-sm sm:text-base font-medium hover:bg-zinc-100 transition-all"
-                >
-                  <span>Enquire Now</span>
-                </Link>
-                <Link
                   href="/programs"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/30 text-white text-sm sm:text-base font-medium hover:bg-white/10 transition-all"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white text-[#181f3d] text-sm sm:text-base font-medium hover:bg-zinc-100 transition-all"
                 >
                   <span>Explore Programs</span>
                 </Link>
