@@ -629,6 +629,17 @@ h2.lsi-section-badge.text-white * {
   scrollbar-width: none !important;
 }
 
+/* Footer Typography Specification */
+footer h4 {
+  font-size: 18px !important;
+  line-height: 24px !important;
+}
+
+footer p,
+footer a {
+  font-size: 16px !important;
+}
+
 
 
 
