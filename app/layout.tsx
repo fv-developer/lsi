@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Header, Footer, BackToTop, AdmissionModal, CookieConsent } from "@/components/common";
-import { SmoothScroll, CustomCursor } from "@/components/animations";
+import { AppShell } from "@/components/common/AppShell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -19,15 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col bg-white text-zinc-900" suppressHydrationWarning>
-        <CustomCursor />
-        <SmoothScroll>
-          <Header />
-          <main className="flex-1 flex flex-col">{children}</main>
-          <Footer />
-          <BackToTop />
-          <AdmissionModal />
-          <CookieConsent />
-        </SmoothScroll>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

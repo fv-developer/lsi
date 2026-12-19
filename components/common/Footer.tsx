@@ -114,6 +114,11 @@ export function Footer() {
                   Contact Us
                 </Link>
               </li>
+              <li>
+                <Link href="/ai-assistant" className="text-white/70 hover:text-white transition-colors">
+                  AI Assistant
+                </Link>
+              </li>
             </ul>
           </div>
 

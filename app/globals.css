@@ -674,6 +674,34 @@ footer span {
   animation: skeleton-shimmer 1.6s ease-in-out infinite;
 }
 
+/* Scoped Typography Resets for Dedicated AI Assistant Workspace */
+.ai-workspace p.ai-prose {
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+  font-weight: 400 !important;
+}
+.ai-workspace p.ai-disclaimer {
+  font-size: 11.5px !important;
+  line-height: 1.4 !important;
+  font-weight: 400 !important;
+}
+.ai-workspace h1.ai-welcome-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
+  line-height: 1.2 !important;
+  font-weight: 600 !important;
+}
+.ai-workspace h3.ai-heading,
+.ai-workspace h4.ai-heading {
+  font-size: inherit !important;
+  line-height: 1.35 !important;
+}
+.ai-workspace button {
+  font-size: inherit !important;
+  line-height: inherit !important;
+  font-weight: inherit !important;
+  letter-spacing: inherit !important;
+}
+
 
 
 
