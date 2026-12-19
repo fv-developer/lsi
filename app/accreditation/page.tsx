@@ -45,7 +45,7 @@ export default function AccreditationPage() {
               </div>
             </div>
             <p className="text-zinc-700 text-sm sm:text-base leading-relaxed">
-              Our B.Sc. (Hons) in Integrative Nutrition &amp; Dietetics is conducted in institutional partnership with premier colleges affiliated with the prestigious University of Mumbai, ensuring rigorous academic governance, degree recognition, and clinical standards.
+              Our B.Sc. (Hons)* in Integrative Nutrition &amp; Dietetics is conducted in institutional partnership with premier colleges affiliated with the prestigious University of Mumbai, ensuring rigorous academic governance, degree recognition, and clinical standards.
             </p>
           </div>
 

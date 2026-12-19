@@ -78,59 +78,62 @@ export interface CampusData {
 const PROGRAMS: Record<string, CampusProgram> = {
   bsc: {
     id: "bsc-nutrition",
-    title: "B.Sc. (Hons) in Integrative Nutrition & Dietetics",
-    shortTitle: "B.Sc. (Hons) Integrative Nutrition & Dietetics",
+    title: "B.Sc. (Hons)* in Integrative Nutrition & Dietetics",
+    shortTitle: "B.Sc. (Hons)* Integrative Nutrition & Dietetics",
     level: "Undergraduate",
-    duration: "3 Years (4 Years Hons)",
-    eligibility: "Class 12th Pass (Any Stream)",
+    duration: "3 years (Bachelor’s) / 4 years (Honours, as per NEP 2020)",
+    eligibility:
+      "10+2 Examination from any stream (Physics, Chemistry, Biology & related subjects are preferred)",
     intake: "July · AY 2026–27",
     affiliation: "University of Mumbai Affiliated",
     summary:
-      "Comprehensive undergraduate degree blending clinical nutrition, biochemistry, therapeutic dietetics, and integrative lifestyle medicine with hospital internships.",
+      "Comprehensive undergraduate degree blending clinical nutrition, biochemistry, therapeutic dietetics, and integrative lifestyle medicine with hospital internships. *(Hons) is awarded upon completion of the 4-year programme.",
     image: "/images/hero/banner-bg-2.webp",
-    href: "/programs/bsc-nutrition",
+    href: "/programs/bsc-integrative-nutrition-dietetics",
   },
   msc: {
     id: "msc-nutrition",
     title: "M.Sc. in Integrative Nutrition & Dietetics",
     shortTitle: "M.Sc. Integrative Nutrition & Dietetics",
     level: "Postgraduate",
-    duration: "2 Years Full-Time",
-    eligibility: "Bachelor's Degree in Science / Life Sciences",
+    duration: "2 years",
+    eligibility:
+      "Bachelor of Science with specialisation in fields of Foods, Nutrition & Dietetics, Home Science, Microbiology and related areas shall be preferred",
     intake: "July · AY 2026–27",
     affiliation: "University of Mumbai Affiliated",
     summary:
       "Advanced postgraduate specialization in metabolic health, clinical research, nutrigenetics, and evidence-based therapeutic nutrition.",
     image: "/images/verctical-slider/amul-industry-visit-banner.webp",
-    href: "/programs/msc-nutrition",
+    href: "/programs/msc-integrative-nutrition-dietetics",
   },
   pgDiploma: {
     id: "pg-diploma",
     title: "PG Diploma in Holistic Lifestyle & Wellness Coaching",
     shortTitle: "PG Diploma in Wellness Coaching",
     level: "PG Diploma",
-    duration: "1 Year (Hybrid)",
-    eligibility: "Graduates from Any Discipline",
+    duration: "1 year (Hybrid learning)",
+    eligibility:
+      "Graduate in any discipline (Bachelor of Science with specialisation in fields of Foods, Nutrition & Dietetics, Home Science, Microbiology and related areas shall be preferred)",
     intake: "Rolling Intake",
-    affiliation: "Industry-Recognised Specialist Diploma",
+    affiliation: "University of Mumbai Affiliated",
     summary:
       "Practical coaching credential combining personalised nutrition, sleep science, stress management, and behavioural wellness strategies.",
     image: "/images/about/about-card-1.jpg",
-    href: "/programs/pg-diploma",
+    href: "/programs/pg-diploma-holistic-lifestyle-wellness-coaching",
   },
   dhil: {
     id: "diploma-health",
-    title: "DHIL — Diploma in Health & Integrative Lifestyle",
+    title: "DHIL - Diploma in Health & Integrative Lifestyle",
     shortTitle: "Diploma in Health & Integrative Lifestyle (DHIL)",
     level: "Diploma",
-    duration: "6 Months (Intensive) / 12 Months (Extended)",
-    eligibility: "Open to All Graduates & Enthusiasts",
+    duration: "6 months",
+    eligibility: "(10+2) Students, Health & Lifestyle Enthusiasts",
     intake: "Jan · Apr · Jul · Oct",
-    affiliation: "Skill & Foundation Diploma",
+    affiliation: "University of Mumbai Affiliated",
     summary:
-      "Foundational diploma covering core nutrition, food safety, healthy culinary science, mindful eating, and daily integrative habits.",
+      "Foundational online diploma covering core nutrition, food safety, healthy culinary science, mindful eating, and daily integrative habits.",
     image: "/images/verctical-slider/green-banner.webp",
-    href: "/programs/diploma-health",
+    href: "/programs/diploma-health-integrative-lifestyle",
   },
 };
 
@@ -138,7 +141,7 @@ export const campusesData: CampusData[] = [
   {
     slug: "mkes-malad",
     index: "01",
-    shortName: "MKES — Malad West",
+    shortName: "MKES - Malad West",
     name: "MKES Nagindas Khandwala College",
     institutionName: "MKES Nagindas Khandwala College (Empowered Autonomous)",
     accreditation: "NAAC Re-accredited 'A' Grade · Empowered Autonomous",
@@ -239,7 +242,7 @@ export const campusesData: CampusData[] = [
         title: "Auditorium & Seminar Conference Halls",
         category: "Events & Masterclasses",
         description:
-          "Professional auditorium and seminar venues hosting guest masterclasses with Luke Coutinho, national nutrition symposia, clinical panels, and student research presentations.",
+          "Professional auditorium and seminar venues hosting guest masterclasses with industry leaders, national nutrition symposia, clinical panels, and student research presentations.",
         specs: [
           "Concert-Grade Acoustic Systems",
           "Live-Streaming & Recording Capability",
@@ -342,11 +345,11 @@ export const campusesData: CampusData[] = [
   {
     slug: "rav-ghatkopar",
     index: "02",
-    shortName: "RAV — Ghatkopar West",
-    name: "Laxmichand Golwala College (RAV Campus)",
+    shortName: "RAV - Ghatkopar West",
+    name: "Laxmichand Golwala College (Autonomous) - RAV Campus",
     institutionName:
-      "Ramji Assar Vidyalaya Wadi Trust's Laxmichand Golwala College of Commerce & Economics",
-    accreditation: "University of Mumbai Affiliated · Heritage Educational Trust",
+      "Ramji Assar Vidyalaya Wadi Trust's Laxmichand Golwala College of Commerce & Economics (Autonomous)",
+    accreditation: "Autonomous · University of Mumbai Affiliated · Heritage Educational Trust",
     location: "Ghatkopar West, Mumbai",
     area: "Ghatkopar West",
     city: "Mumbai, Maharashtra",
@@ -547,7 +550,7 @@ export const campusesData: CampusData[] = [
   {
     slug: "bkbc-kalyan",
     index: "03",
-    shortName: "BKBC — Kalyan",
+    shortName: "BKBC - Kalyan",
     name: "B.K. Birla College (Empowered Autonomous)",
     institutionName: "B.K. Birla College of Arts, Science & Commerce (Empowered Autonomous)",
     accreditation: "NAAC Re-accredited 'A++' Grade · College of Excellence (UGC)",
@@ -649,7 +652,7 @@ export const campusesData: CampusData[] = [
         title: "Sports Complex, Gymkhana & Athletics Ground",
         category: "Sports & Recreation",
         description:
-          "Expansive outdoor fields, athletics track, indoor gymkhana, and fitness facilities—ideal for hands-on sports nutrition fieldwork and student wellbeing.",
+          "Expansive outdoor fields, athletics track, indoor gymkhana, and fitness facilities-ideal for hands-on sports nutrition fieldwork and student wellbeing.",
         specs: [
           "Full-Size Outdoor Athletics Ground",
           "Indoor Sports & Fitness Gymkhana",
@@ -705,7 +708,7 @@ export const campusesData: CampusData[] = [
     experience: {
       headline: "Traditional Collegiate Scale, Contemporary Wellness Science",
       description:
-        "At B.K. Birla College, students experience the full vibrancy of a 20-acre multidisciplinary university campus—combining deep laboratory research, inter-collegiate sports, and rich community engagement.",
+        "At B.K. Birla College, students experience the full vibrancy of a 20-acre multidisciplinary university campus-combining deep laboratory research, inter-collegiate sports, and rich community engagement.",
       highlights: [
         {
           title: "Applied Sports & Athletics Ecosystem",
@@ -752,7 +755,7 @@ export const campusesData: CampusData[] = [
   {
     slug: "bcp-santacruz",
     index: "04",
-    shortName: "BCP — Kalina, Santacruz",
+    shortName: "BCP - Kalina, Santacruz",
     name: "Bombay College of Pharmacy (Autonomous)",
     institutionName: "The IPA-MSB's Bombay College of Pharmacy (Autonomous)",
     accreditation: "Autonomous · AICTE & PCI Approved · Premier Research Institution",
@@ -766,6 +769,7 @@ export const campusesData: CampusData[] = [
       "Located in Mumbai's Kalina academic enclave near BKC and the University of Mumbai campus, Bombay College of Pharmacy offers specialized research laboratories, instrumentation centres, and clinical science depth.",
     fullIntro:
       "Established by the Indian Pharmaceutical Association (Maharashtra State Branch), Bombay College of Pharmacy (Autonomous) is one of India's most respected health-sciences institutions. Partnering with LSI in Kalina, Santacruz East, it brings together pharmaceutical rigour, nutraceutical formulation labs, and evidence-based integrative nutrition education.",
+    partnerLogo: "/images/about-us/collaboration-partners/bombay.png",
     heroImage:
       "https://images.unsplash.com/photo-1582719471384-894fbb16e074?auto=format&fit=crop&w=1600&q=85",
     heroImageAlt: "Bombay College of Pharmacy Research & Clinical Science Campus, Kalina Santacruz",
@@ -940,7 +944,7 @@ export const campusesData: CampusData[] = [
       environmentPoints: [
         {
           label: "Academic Precinct",
-          detail: "Kalina, Santacruz East — beside University of Mumbai",
+          detail: "Kalina, Santacruz East - beside University of Mumbai",
         },
         {
           label: "Core Strength",

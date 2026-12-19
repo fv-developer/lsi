@@ -68,8 +68,8 @@ export function CustomCursor() {
       if (interactiveEl) {
         gsap.to(ring, {
           scale: 1.6,
-          backgroundColor: "rgba(51, 65, 128, 0.2)",
-          borderColor: "rgba(51, 65, 128, 0.4)",
+          backgroundColor: "rgba(247, 137, 36, 0.2)",
+          borderColor: "rgba(247, 137, 36, 0.4)",
           duration: 0.25,
           ease: "power2.out",
         });
@@ -128,10 +128,10 @@ export function CustomCursor() {
         className="fixed top-0 left-0 w-[44px] h-[44px] rounded-full bg-zinc-400/30 border border-zinc-400/40 pointer-events-none z-[99999] will-change-transform"
       />
 
-      {/* Inner Accent Dot (#334180 / 14px) */}
+      {/* Inner Accent Dot (#f78924 / 14px) */}
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 w-[14px] h-[14px] rounded-full bg-[#334180] pointer-events-none z-[99999] will-change-transform shadow-[0_0_8px_rgba(51,65,128,0.6)]"
+        className="fixed top-0 left-0 w-[14px] h-[14px] rounded-full bg-[#f78924] pointer-events-none z-[99999] will-change-transform shadow-[0_0_8px_rgba(247,137,36,0.6)]"
       />
     </>
   );

@@ -31,6 +31,7 @@ export interface ProgramCardData {
   eligibility: string;
   duration: string;
   accreditation: string;
+  footnote?: string;
   link: string;
 }
 
@@ -40,52 +41,56 @@ const programsData: ProgramCardData[] = [
     badge: "Bachelor",
     title: "B.Sc. (Hons)* in Integrative Nutrition & Dietetics",
     subtitle:
-      "India's premier undergraduate degree co-founded with Luke Coutinho. Comprehensive training combining clinical nutrition, biochemistry, and holistic patient care.",
+      "Your first step into nutritional health & wellness - a NEET alternative with real career depth.",
     image: "/images/hero/banner-bg-2.webp",
-    format: "On Campus (Mumbai)",
-    eligibility: "Class 12th Pass (Any Stream)",
-    duration: "3 Years (Incl. Clinical Internship)",
+    format: "On Campus & Food Labs",
+    eligibility:
+      "10+2 Examination from any stream (Physics, Chemistry, Biology & related subjects are preferred)",
+    duration: "3 years (Bachelor’s) / 4 years (Honours, as per NEP 2020)",
     accreditation: "University of Mumbai Affiliated",
-    link: "/programs/bsc-nutrition",
+    footnote: "*(Hons) is awarded upon completion of the 4-year programme.",
+    link: "/programs/bsc-integrative-nutrition-dietetics",
   },
   {
     id: "prog-2",
     badge: "Master",
     title: "M.Sc. in Integrative Nutrition & Dietetics",
     subtitle:
-      "Advanced postgraduate program specializing in gut microbiome therapeutics, metabolic health, lifestyle oncology, and evidence-based clinical protocols.",
+      "Deepen your expertise and step into leadership roles in health and wellness.",
     image: "/images/verctical-slider/amul-industry-visit-banner.webp",
-    format: "On Campus & Clinical Labs",
-    eligibility: "Bachelor's Degree in Science / Life Sciences",
-    duration: "2 Years (4 Semesters)",
-    accreditation: "World-Class Research Faculty",
-    link: "/programs/msc-nutrition",
+    format: "On Campus & Food Labs",
+    eligibility:
+      "Bachelor of Science with specialisation in fields of Foods, Nutrition & Dietetics, Home Science, Microbiology and related areas shall be preferred",
+    duration: "2 years",
+    accreditation: "University of Mumbai Affiliated",
+    link: "/programs/msc-integrative-nutrition-dietetics",
   },
   {
     id: "prog-3",
     badge: "Diploma",
     title: "Diploma in Health & Integrative Lifestyle",
     subtitle:
-      "Foundational professional diploma equipping healthcare enthusiasts with practical lifestyle medicine, preventative dietetics, and patient consulting skills.",
+      "A 6-month foundation in nutrition, healthy cooking, and lifestyle wellness - for anyone, not just aspiring professionals.",
     image: "/images/verctical-slider/green-banner.webp",
-    format: "Hybrid (Online + Interactive Workshops)",
-    eligibility: "Open to All Graduates & Enthusiasts",
-    duration: "1 Year (12 Months)",
-    accreditation: "LSI Certified Professional Credential",
-    link: "/programs/diploma-health",
+    format: "Online",
+    eligibility: "(10+2) Students, Health & Lifestyle Enthusiasts",
+    duration: "6 months",
+    accreditation: "University of Mumbai Affiliated",
+    link: "/programs/diploma-health-integrative-lifestyle",
   },
   {
     id: "prog-4",
     badge: "Post Diploma",
     title: "Post Graduate Diploma in Holistic Lifestyle & Wellness Coaching",
     subtitle:
-      "Intensive specialization equipping practitioners with evidence-based coaching protocols, psychological behavioral change, and client consultation mastery.",
+      "Become a certified wellness coach blending nutrition, fitness, and behaviour change.",
     image: "/images/about/about-card-1.jpg",
-    format: "Hybrid & Clinical Labs",
-    eligibility: "Graduates from any discipline",
-    duration: "11 Months Intensive",
-    accreditation: "Global Protocol Certification",
-    link: "/programs/pg-diploma",
+    format: "On Campus & Food Labs",
+    eligibility:
+      "Graduate in any discipline (Bachelor of Science with specialisation in fields of Foods, Nutrition & Dietetics, Home Science, Microbiology and related areas shall be preferred)",
+    duration: "1 year (Hybrid learning)",
+    accreditation: "University of Mumbai Affiliated",
+    link: "/programs/pg-diploma-holistic-lifestyle-wellness-coaching",
   },
 ];
 
@@ -293,6 +298,15 @@ export function StackedCardsSection() {
                         </div>
                       </div>
                     </div>
+
+                    {prog.footnote && (
+                      <p
+                        className="!text-[16px] text-[#f79236] italic -mt-3 mb-5"
+                        style={{ fontSize: "16px", color: "#f79236" }}
+                      >
+                        {prog.footnote}
+                      </p>
+                    )}
 
                     {/* CTA Button Group with Separate White Arrow Box */}
                     <div className="group flex items-center gap-2.5 cursor-pointer">

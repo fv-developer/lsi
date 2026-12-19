@@ -43,19 +43,19 @@ export default function NewsEventsPage() {
           <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12 relative z-10 w-full mb-1 sm:mb-3">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
-              <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-300">
+              <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
                 <li>
                   <Link
                     href="/"
-                    className="hover:text-[#f89031] transition-colors flex items-center gap-1"
+                    className="hover:opacity-80 transition-opacity flex items-center gap-1"
                   >
                     Home
                   </Link>
                 </li>
                 <li>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </li>
-                <li className="text-[#f78924] font-semibold" aria-current="page">
+                <li className="text-white font-semibold" aria-current="page">
                   News &amp; Events
                 </li>
               </ol>

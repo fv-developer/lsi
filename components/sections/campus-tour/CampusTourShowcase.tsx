@@ -25,7 +25,7 @@ export function CampusTourShowcase() {
 
             <div className="lg:col-span-9 space-y-10">
               <TextGradientScroll
-                text="LSI partners with four University of Mumbai-affiliated autonomous colleges across Mumbai—giving every student access to clinical laboratories, research libraries, auditoriums, and thriving campus communities close to home."
+                text="LSI partners with four University of Mumbai-affiliated autonomous colleges across Mumbai-giving every student access to Food Labs, research libraries, auditoriums, and thriving campus communities close to home."
                 type="letter"
                 textOpacity="soft"
                 className="text-2xl sm:text-3xl lg:text-[40px] font-normal tracking-tight leading-[1.28] text-zinc-900 text-left justify-start w-full"
@@ -105,7 +105,7 @@ export function CampusTourShowcase() {
 
                 {/* Main Asymmetric Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-                  {/* Visual Column (7 cols) — Asymmetric 2-Photo Editorial Composition with Curtain Reveal */}
+                  {/* Visual Column (7 cols) - Asymmetric 2-Photo Editorial Composition with Curtain Reveal */}
                   <div
                     className={`lg:col-span-7 flex flex-col ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
@@ -246,7 +246,7 @@ export function CampusTourShowcase() {
                       </p>
                     </div>
 
-                    {/* Key Infrastructure & Facilities — Clean Editorial List */}
+                    {/* Key Infrastructure & Facilities - Clean Editorial List */}
                     <div className="pt-5 border-t border-zinc-200">
                       <h5 className="font-heading !text-[15px] uppercase tracking-[0.14em] text-[#314b83] mb-3.5">
                         Key Infrastructure &amp; Facilities
@@ -272,7 +272,7 @@ export function CampusTourShowcase() {
                       <div className="group flex items-center gap-2.5 cursor-pointer">
                         <Link
                           href={`/campuses/${campus.slug}`}
-                          className="bg-[#f78924] hover:bg-[#f69740] text-white font-medium text-sm sm:text-base px-7 py-3 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
+                          className="bg-[#181f3d] hover:bg-[#0b1428] text-white font-medium text-sm sm:text-base px-7 py-3 rounded-[10px] transition-colors shadow-lg capitalize inline-flex items-center justify-center"
                         >
                           Explore More
                         </Link>
@@ -292,14 +292,6 @@ export function CampusTourShowcase() {
                           </span>
                         </Link>
                       </div>
-
-                      <Link
-                        href="/contact"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#314b83] hover:text-[#f78924] transition-colors px-2 py-2"
-                      >
-                        <span>Book a Campus Visit</span>
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
                     </div>
                   </motion.div>
                 </div>

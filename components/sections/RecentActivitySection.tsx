@@ -52,7 +52,7 @@ const recentActivities: GalleryItem[] = [
     },
   },
   {
-    common: "Luke Coutinho Masterclasses",
+    common: "Industry Expert Masterclasses",
     binomial: "Evidence-based Lifestyle Protocols",
     photo: {
       url: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80",

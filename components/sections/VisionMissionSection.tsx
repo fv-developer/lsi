@@ -90,7 +90,7 @@ export function VisionMissionSection() {
         <div className="w-full text-center mb-10 sm:mb-14 flex justify-center">
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 uppercase text-center">
             <SplitText
-              text="WHY CHOOSE LSI"
+              text="OUR VISION & PURPOSE"
               tag="span"
               splitType="chars"
               textAlign="center"

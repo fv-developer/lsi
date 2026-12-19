@@ -3,19 +3,22 @@ import type { TermData } from "@/components/sections/ProgramCurriculumSection";
 export const bscCurriculumData: TermData[] = [
   {
     id: "sem-1",
-    termNumber: "Sem 1",
-    termTitle: "Foundations of Nutrition & Physiology",
+    termNumber: "SEM I",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
         title: "Core & Elective Subjects",
         items: [
           { name: "Basic Nutrition - Energy and Macronutrients" },
-          { name: "Human Physiology - I" },
-          { name: "A: International Sports Management - I", sublabel: "Elective Option A" },
-          { name: "B: India Socio Political Economics System & Current Affairs", sublabel: "Elective Option B" },
-          { name: "A: World Cultures - I", sublabel: "Elective Option A" },
-          { name: "B: Business Mathematics & Statistics - I", sublabel: "Elective Option B" },
+          { name: "Physiology of cells and Cardiovascular System" },
+          {
+            name: "Basics of International Sports Management OR Indian Socio Political Economics System & Current Affairs",
+          },
+          {
+            name: "Basics of World Cultures OR Basics of Business Mathematics and Statistics",
+          },
+          { name: "Food Analysis" },
         ],
         image: "/images/about/about-card-1.jpg",
       },
@@ -23,39 +26,40 @@ export const bscCurriculumData: TermData[] = [
         type: "immersions",
         title: "Practicals & Foundation Courses",
         items: [
-          { name: "Food Analysis", sublabel: "Qualitative & quantitative macronutrient analysis" },
-          { name: "Physiology", sublabel: "CBC, haemoglobin, heart rate & BP assessment" },
-          { name: "Functional English - I" },
+          { name: "Physiology" },
+          { name: "Basics of Functional English" },
           { name: "Environmental Studies" },
-          { name: "Constitution of India & Human Rights" },
-          { name: "Basics of Yoga – I / NSS / NCC" },
+          { name: "Indian Knowledge System" },
+          { name: "Basics of Yoga / NSS/NCC/Sports/ Cultural" },
         ],
         image: "/images/campus-activity/industry-visit/National-Food-Laboratory-Visit.webp",
       },
     ],
     applyProject: {
-      title: "Food Analysis & Human Physiology Practicum",
+      title: "Food Analysis & Physiology",
       description:
-        "Apply foundational nutrition and physiology concepts in the lab through qualitative and quantitative food analysis for macronutrients, blood cell identification, CBC interpretation, haemoglobin estimation, and measuring exercise impact on heart rate and blood pressure.",
+        "Apply foundational nutrition and physiology concepts through Food Analysis and Physiology practicals.",
       image: "/images/campus-activity/club-activity/Club-Activities-4.webp",
     },
   },
   {
     id: "sem-2",
-    termNumber: "Sem 2",
-    termTitle: "Food Science, Micronutrients & Meal Planning",
+    termNumber: "SEM II",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
         title: "Core & Elective Subjects",
         items: [
           { name: "Food Science and Food Chemistry" },
-          { name: "Basic Nutrition - Micronutrients" },
+          { name: "Basic Nutrition - Micronutrients and Water" },
           { name: "Microbial Food Spoilage" },
-          { name: "International Sports Management - II" },
-          { name: "Indian Economy" },
-          { name: "World Cultures - II" },
-          { name: "Business Mathematics and Statistics – II" },
+          {
+            name: "Advances in International Sports Management OR Indian Economy",
+          },
+          {
+            name: "Advances in World Cultures OR Advances in Business Mathematics and Statistics",
+          },
         ],
         image: "/images/campus-activity/workshop/First-Aid.webp",
       },
@@ -63,37 +67,37 @@ export const bscCurriculumData: TermData[] = [
         type: "immersions",
         title: "Practicals & Skill Development",
         items: [
-          { name: "Meal Planning", sublabel: "Balanced diet planning & portion control" },
-          { name: "Food Science", sublabel: "Composition & properties of food groups" },
-          { name: "Functional English - II" },
+          { name: "Meal Planning" },
+          { name: "Food Science (Practical)" },
+          { name: "Advances in Functional English" },
           { name: "Personal Effectiveness at Workplace" },
-          { name: "Basics of Yoga – II / NSS / NCC / Sports / Cultural" },
+          { name: "Advances in Yoga NSS/NCC/Sports/ Cultural" },
         ],
         image: "/images/campus-activity/masterclass/Mindful-Eating-Masterclass.webp",
       },
     ],
     applyProject: {
-      title: "Applied Meal Planning & Food Science Lab",
+      title: "Meal Planning & Food Science (Practical)",
       description:
-        "Translate micronutrient and food chemistry principles into practical meal plans while studying food spoilage, preservation, and workplace effectiveness.",
+        "Translate micronutrient and food chemistry principles into practical meal planning and food science labs.",
       image: "/images/campus-activity/workshop/Meditation-and-Breathing-Techniques.jpg",
     },
   },
   {
     id: "sem-3",
-    termNumber: "Sem 3",
-    termTitle: "Lifecycle Nutrition & Lifestyle Pillars",
+    termNumber: "SEM III",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
-        title: "Core Subjects",
+        title: "Core & Elective Subjects",
         items: [
-          { name: "Lifecycle Nutrition - I" },
+          { name: "Perinatal and early Childhood Nutrition" },
           { name: "Food Processing" },
-          { name: "Human Physiology - II" },
-          { name: "Corporate Communication and Public Relations - I" },
-          { name: "Quantitative Techniques - I" },
-          { name: "Hindi - I" },
+          { name: "Human Physiology" },
+          {
+            name: "Basics of Corporate Communication and Public Relations OR Basics of Quantitative Techniques",
+          },
         ],
         image: "/images/campus-activity/industry-visit/Amul-Factory-Visit.webp",
       },
@@ -101,36 +105,37 @@ export const bscCurriculumData: TermData[] = [
         type: "immersions",
         title: "Practicals & Lifestyle Studies",
         items: [
-          { name: "Lifecycle Nutrition - I (Practical)" },
-          { name: "Healthy Cooking Practices (Practical)" },
-          { name: "Lifestyle Pillars - I", sublabel: "Integrative wellness & daily habits" },
+          { name: "Nutritious Diets for Perinatal Women, Infants and Toddlers" },
+          { name: "Basics of Hindi" },
+          { name: "Healthy Cooking Practices" },
+          { name: "Lifestyle Pillars - Nutrition and Exercise" },
         ],
         image: "/images/campus-activity/industry-visit/Go-Cheese.jpeg",
       },
     ],
     applyProject: {
-      title: "Healthy Cooking & Lifecycle Diet Practicals",
+      title: "Healthy Cooking Practices & Perinatal Diets",
       description:
-        "Design and prepare nutrient-preserving recipes through Healthy Cooking Practices (Practical) and apply Lifecycle Nutrition - I protocols across developmental stages.",
+        "Design nutritious diets for perinatal women, infants, and toddlers alongside Healthy Cooking Practices.",
       image: "/images/campus-activity/community-service/food-donation.webp",
     },
   },
   {
     id: "sem-4",
-    termNumber: "Sem 4",
-    termTitle: "Biochemistry & Community Nutrition",
+    termNumber: "SEM IV",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
-        title: "Core Subjects",
+        title: "Core & Elective Subjects",
         items: [
-          { name: "Lifecycle Nutrition - II" },
+          { name: "Lifespan Nutrition: Childhood to Old age" },
           { name: "Biochemistry" },
           { name: "Community Nutrition" },
           { name: "Nutritional and Clinical Biochemistry" },
-          { name: "Corporate Communication and Public Relations - II" },
-          { name: "Quantitative Techniques - II" },
-          { name: "Hindi - II" },
+          {
+            name: "Advances in Corporate Communication and Public Relations OR Advances in Quantitative Techniques",
+          },
         ],
         image: "/images/about/about-card-2.jpeg",
       },
@@ -138,26 +143,25 @@ export const bscCurriculumData: TermData[] = [
         type: "immersions",
         title: "Practicals & Lifestyle Studies",
         items: [
-          { name: "Lifecycle Nutrition - II (Practical)" },
-          {
-            name: "Awareness of Food Hygiene and Sanitation in the Community and Nutritional Assessment (Practical)",
-          },
-          { name: "Lifestyle Pillars - II", sublabel: "Holistic lifestyle integration" },
+          { name: "Nutritious diets for children, adults and elderly" },
+          { name: "Advances in Hindi" },
+          { name: "Assessment of Community Nutrition and Food Hygiene Practices" },
+          { name: "Lifestyle Pillars - Sleep and Stress" },
         ],
         image: "/images/about-us/who-we-are.webp",
       },
     ],
     applyProject: {
-      title: "Community Nutritional Assessment & Hygiene",
+      title: "Community Nutrition & Food Hygiene Practices",
       description:
-        "Conduct community-level nutritional assessments and food hygiene & sanitation audits alongside Lifecycle Nutrition - II practicals.",
+        "Conduct assessments of community nutrition and food hygiene practices while designing diets across life stages.",
       image: "/images/campus-activity/in-house-event/Samagra.webp",
     },
   },
   {
     id: "sem-5",
-    termNumber: "Sem 5",
-    termTitle: "Metabolic Disorders & Counselling",
+    termNumber: "SEM V",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
@@ -165,34 +169,35 @@ export const bscCurriculumData: TermData[] = [
         items: [
           { name: "Nutrition in Metabolic and Endocrine Disorders" },
           { name: "Nutritional Care Process and Special Feeding Techniques" },
-          { name: "A: Food preservation (Theory)", sublabel: "Elective Option A" },
-          { name: "B: Nutrition in Adverse Climatic Conditions", sublabel: "Elective Option B" },
+          {
+            name: "Food Preservation OR Nutrition in Adverse Climatic Conditions",
+          },
           { name: "Food Psychology" },
-          { name: "Nutritional Counselling (Theory)" },
+          { name: "Nutritional Counselling" },
         ],
         image: "/images/about-us/why-choose-bg.webp",
       },
       {
         type: "immersions",
-        title: "Therapeutics & Career Readiness",
+        title: "Practicals & Surveys",
         items: [
-          { name: "Diet Therapy - I", sublabel: "Clinical therapeutic diet planning" },
-          { name: "Holistic Skill Development for Career Readiness" },
+          { name: "Diet Therapy - I Practicals" },
+          { name: "Clinical Nutrition Surveys" },
         ],
         image: "/images/campus-activity/in-house-event/new-event.jpg",
       },
     ],
     applyProject: {
-      title: "Diet Therapy - I & Nutritional Counselling",
+      title: "Diet Therapy - I Practicals & Clinical Nutrition Surveys",
       description:
-        "Apply the Nutritional Care Process to metabolic and endocrine disorders, integrating food psychology and counselling techniques for patient adherence.",
+        "Apply the Nutritional Care Process and Diet Therapy - I practicals alongside Clinical Nutrition Surveys.",
       image: "/images/about-us/award/AWARD-2024-18.jpg",
     },
   },
   {
     id: "sem-6",
-    termNumber: "Sem 6",
-    termTitle: "Critical Care, Fitness & Internship I",
+    termNumber: "SEM VI",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
@@ -200,101 +205,91 @@ export const bscCurriculumData: TermData[] = [
         items: [
           { name: "Nutrition for Gastrointestinal and Renal Diseases" },
           { name: "Critical Care Nutrition" },
-          { name: "A: Food Product Development and Entrepreneurship", sublabel: "Elective Option A" },
-          { name: "B: Sports Psychology", sublabel: "Elective Option B" },
+          { name: "Therapeutic diets for Gut and Renal diseases (Practical)" },
+          {
+            name: "Food Product Development and Entrepreneurship OR Sports Psychology",
+          },
           { name: "Nutrition for Exercise and Fitness" },
         ],
         image: "/images/about/about-card-1.jpg",
       },
       {
         type: "immersions",
-        title: "Practicals & Internship",
-        items: [
-          { name: "Diet Therapy - II (Practical)" },
-          { name: "Internship / Project Work - I", sublabel: "Supervised industry or clinical placement" },
-        ],
+        title: "Internship & Project Work",
+        items: [{ name: "Internship/ Project Work" }],
         image: "/images/campus-activity/in-house-event/Sports-Day.jpg",
       },
     ],
     applyProject: {
-      title: "Diet Therapy - II & Internship / Project Work - I",
+      title: "Internship/ Project Work",
       description:
-        "Gain hands-on clinical and industry experience through Internship / Project Work - I while mastering therapeutic diets for gastrointestinal, renal, and critical care patients.",
+        "Gain hands-on clinical and industry experience through Internship/ Project Work alongside therapeutic diets for gut, renal, and critical care.",
       image: "/images/campus-activity/club-activity/Club-Activities-4.webp",
     },
   },
   {
     id: "sem-7",
-    termNumber: "Sem 7",
-    termTitle: "Honours Research & Advanced Nutrition",
+    termNumber: "SEM VII",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
-        title: "Advanced Core Subjects",
+        title: "Core & Elective Subjects",
         items: [
           { name: "Metabolic Adaptations" },
           { name: "Nutrition Across Lifespan" },
           { name: "Principles of Food Science and Preservation" },
           { name: "Dietary Management through Lifecycle" },
-          { name: "Contemporary Issues and Advances in Human Nutrition" },
+          {
+            name: "Contemporary Issues and Advances in Human Nutrition OR Instrumentation",
+          },
         ],
         image: "/images/campus-activity/industry-visit/National-Food-Laboratory-Visit.webp",
       },
       {
         type: "tools",
-        title: "Instrumentation & Research",
-        items: [
-          {
-            name: "Instrumentation (Theory)",
-            sublabel: "Colorimetry, spectrophotometry, chromatography, electrophoresis & analysers",
-          },
-          {
-            name: "Quantitative Research Methodology",
-            sublabel: "Research design, sampling, data collection & scientific writing",
-          },
-        ],
+        title: "Research Methodology",
+        items: [{ name: "Quantitative Research Methodology" }],
         image: "/images/about-us/who-we-are.webp",
       },
     ],
     applyProject: {
-      title: "Quantitative Research & Instrumentation",
+      title: "Quantitative Research Methodology",
       description:
-        "Design quantitative nutrition research studies using validated sampling and measurement tools while understanding analytical instrumentation including chromatography and spectrophotometry.",
+        "Design quantitative nutrition research studies while studying metabolic adaptations and advanced food science.",
       image: "/images/campus-activity/masterclass/Mindful-Eating-Masterclass.webp",
     },
   },
   {
     id: "sem-8",
-    termNumber: "Sem 8",
-    termTitle: "Public Health, Practicum & Internship II",
+    termNumber: "SEM VIII",
+    termTitle: "Bachelors in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
-        title: "Core Honours Subjects",
+        title: "Core & Elective Subjects",
         items: [
-          { name: "Public Health Nutrition (Theory)" },
-          { name: "Qualitative Research strategies in Nutrition and dietetics" },
-          { name: "Nutrition Care in Degenerative and Gastrointestinal Diseases" },
-          { name: "Food Quality Control and Shelf Life Studies" },
-          { name: "Food Service Management" },
+          { name: "Qualitative Research Strategies in Nutrition and Dietetics" },
+          { name: "Holistic Nutrition for Chronic Diseases and Gut Health" },
+          { name: "Therapeutic Dietetics Practical" },
+          { name: "Nutritional Status and Fitness Assessment" },
+          {
+            name: "Food Quality Control and Shelf Life Studies OR Food Service Management",
+          },
         ],
         image: "/images/campus-activity/workshop/First-Aid.webp",
       },
       {
         type: "immersions",
-        title: "Clinical Practicum & Internship II",
-        items: [
-          { name: "Applied Clinical Nutrition Practicum (Practical)" },
-          { name: "Nutritional Status and Fitness Assessment" },
-          { name: "Internship - II", sublabel: "Final clinical / industry residency" },
-        ],
+        title: "Internship & Project Work",
+        items: [{ name: "Internship/Project Work" }],
         image: "/images/campus-activity/in-house-event/Samagra.webp",
       },
     ],
     applyProject: {
-      title: "Applied Clinical Practicum & Internship - II",
+      title: "Internship/Project Work",
       description:
-        "Complete the final Applied Clinical Nutrition Practicum, Nutritional Status and Fitness Assessment, and Internship - II to transition into professional dietetics, research, or wellness practice.",
+        "Complete Therapeutic Dietetics Practical, Nutritional Status and Fitness Assessment, and final Internship/Project Work.",
       image: "/images/about-us/award/AWARD-2024-18.jpg",
     },
   },

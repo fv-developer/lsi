@@ -3,14 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle2,
-  Award,
-} from "lucide-react";
+import { ArrowUpRight, Award } from "lucide-react";
 
 export function Footer() {
   return (
@@ -27,16 +20,16 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <Image
                 src="/images/logo/LSI-white-logo.png"
-                alt="LSI - Leadership & Sustainability Institute"
+                alt="LSI - Lifeness Science Institute"
                 width={180}
                 height={55}
                 className="h-12 w-auto object-contain"
               />
             </Link>
             <p className="text-white/70 text-sm leading-relaxed max-w-md">
-              India&apos;s premier specialist institute for Integrative Nutrition &amp; Dietetics. 
-              Co-founded with Luke Coutinho, offering University of Mumbai affiliated degrees 
-              and 100% clinical placement support.
+              India&apos;s premier specialist institute for Integrative Nutrition &amp; Dietetics.
+              Offering University of Mumbai affiliated degrees
+              and clinical placement support.
             </p>
             <div className="flex items-center gap-3 pt-2">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-xs text-white/80">
@@ -46,15 +39,20 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Institute Links */}
           <div>
             <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
               Institute
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
+                <Link href="/" className="text-white/70 hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
                 <Link href="/about-us" className="text-white/70 hover:text-white transition-colors">
-                  About LSI
+                  About Us
                 </Link>
               </li>
               <li>
@@ -69,17 +67,51 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/admissions" className="text-white/70 hover:text-white transition-colors">
-                  Admissions 2026
+                  Admissions
                 </Link>
               </li>
               <li>
+                <Link href="/apply" className="text-white/70 hover:text-white transition-colors">
+                  Apply Now
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Campus Life & Updates */}
+          <div>
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
+              Explore
+            </h4>
+            <ul className="space-y-2.5 text-sm">
+              <li>
                 <Link href="/student-life" className="text-white/70 hover:text-white transition-colors">
-                  Student Life &amp; Placements
+                  Student Life
+                </Link>
+              </li>
+              <li>
+                <Link href="/internship-placements" className="text-white/70 hover:text-white transition-colors">
+                  Internship &amp; Placements
                 </Link>
               </li>
               <li>
                 <Link href="/conferences" className="text-white/70 hover:text-white transition-colors">
-                  Conferences &amp; Events
+                  Conferences
+                </Link>
+              </li>
+              <li>
+                <Link href="/newsletter" className="text-white/70 hover:text-white transition-colors">
+                  Newsletter
+                </Link>
+              </li>
+              <li>
+                <Link href="/news-events" className="text-white/70 hover:text-white transition-colors">
+                  News &amp; Events
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact-us" className="text-white/70 hover:text-white transition-colors">
+                  Contact Us
                 </Link>
               </li>
             </ul>
@@ -92,23 +124,23 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link href="/programs/bsc-nutrition" className="text-white/70 hover:text-white transition-colors">
-                  B.Sc. Integrative Nutrition
+                <Link href="/programs/bsc-integrative-nutrition-dietetics" className="text-white/70 hover:text-white transition-colors">
+                  B.Sc. (Hons)* Integrative Nutrition
                 </Link>
               </li>
               <li>
-                <Link href="/programs/msc-nutrition" className="text-white/70 hover:text-white transition-colors">
+                <Link href="/programs/msc-integrative-nutrition-dietetics" className="text-white/70 hover:text-white transition-colors">
                   M.Sc. Integrative Nutrition
                 </Link>
               </li>
               <li>
-                <Link href="/programs/pg-diploma" className="text-white/70 hover:text-white transition-colors">
+                <Link href="/programs/pg-diploma-holistic-lifestyle-wellness-coaching" className="text-white/70 hover:text-white transition-colors">
                   PG Diploma in Wellness Coaching
                 </Link>
               </li>
               <li>
-                <Link href="/programs/diploma-health" className="text-white/70 hover:text-white transition-colors">
-                  DHIL — Diploma in Health
+                <Link href="/programs/diploma-health-integrative-lifestyle" className="text-white/70 hover:text-white transition-colors">
+                  DHIL - Diploma in Health
                 </Link>
               </li>
               <li>
@@ -116,31 +148,6 @@ export function Footer() {
                   <span>View All Programs</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Contact Details */}
-          <div>
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-4">
-              Contact Us
-            </h4>
-            <ul className="space-y-3 text-sm text-white/70">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                <span>LSI Mumbai Campus, Maharashtra, India</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href="mailto:admissions@lsi-edu.in" className="hover:text-white transition-colors">
-                  admissions@lsi-edu.in
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-amber-400 shrink-0" />
-                <a href="tel:+918001234567" className="hover:text-white transition-colors">
-                  +91 (800) 123-4567
-                </a>
               </li>
             </ul>
           </div>

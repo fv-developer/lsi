@@ -22,7 +22,7 @@ const faqData: Record<FaqCategoryKey, { label: string; items: FaqItem[] }> = {
       },
       {
         q: "Who conducts masterclasses?",
-        a: "Masterclasses feature renowned healthcare founders, clinical specialists, integrative medicine pioneers including Luke Coutinho, sports nutritionists, and leading corporate wellness executives.",
+        a: "Masterclasses feature renowned healthcare founders, clinical specialists, integrative medicine pioneers, sports nutritionists, and leading corporate wellness executives.",
       },
       {
         q: "What do students gain from masterclasses?",

@@ -36,25 +36,24 @@ export const navItems: NavItem[] = [
     allLinkText: "ALL PROGRAMMES →",
     subItems: [
       {
-        label: "B.Sc. (Hons) in Integrative Nutrition & Dietetics",
+        label: "B.Sc. (Hons)* in Integrative Nutrition & Dietetics",
         subtitle: "3 years (4 years Hons) · July · AY 2026-27 · Undergraduate",
-        href: "/programs/bsc-nutrition",
+        href: "/programs/bsc-integrative-nutrition-dietetics",
       },
       {
         label: "M.Sc. in Integrative Nutrition & Dietetics",
         subtitle: "2 years · July · AY 2026-27 · Postgraduate",
-        href: "/programs/msc-nutrition",
+        href: "/programs/msc-integrative-nutrition-dietetics",
       },
       {
         label: "PG Diploma in Holistic Lifestyle & Wellness Coaching",
-        subtitle: "1 year · Rolling intake · Diploma",
-        href: "/programs/pg-diploma",
+        subtitle: "1 year (Hybrid learning) · Rolling intake · Diploma",
+        href: "/programs/pg-diploma-holistic-lifestyle-wellness-coaching",
       },
       {
-        label: "DHIL — Diploma in Health & Integrative Lifestyle",
-        subtitle:
-          "6 months (intensive) · 12 months (extended) · Quarterly intakes — Jan · Apr · Jul · Oct · Diploma",
-        href: "/programs/diploma-health",
+        label: "DHIL - Diploma in Health & Integrative Lifestyle",
+        subtitle: "6 months · Quarterly intakes",
+        href: "/programs/diploma-health-integrative-lifestyle",
       },
     ],
   },
@@ -63,7 +62,7 @@ export const navItems: NavItem[] = [
     href: "/student-life",
     subItems: [
       { label: "Experiential Learning", href: "/student-life#experiential-learning" },
-      { label: "Industry Placement", href: "/industry-placement" },
+      { label: "Internship & Placements", href: "/internship-placements" },
     ],
   },
   { label: "Admissions", href: "/admissions" },
@@ -76,39 +75,39 @@ export const navItems: NavItem[] = [
       { label: "News & Events", href: "/news-events" },
     ],
   },
-  { label: "Contact Us", href: "/contact" },
+  { label: "Contact Us", href: "/contact-us" },
 ];
 
 const searchableItems = [
   {
-    title: "B.Sc. (Hons) in Integrative Nutrition & Dietetics",
+    title: "B.Sc. (Hons)* in Integrative Nutrition & Dietetics",
     category: "Undergraduate Program",
-    href: "/programs/bsc-nutrition",
+    href: "/programs/bsc-integrative-nutrition-dietetics",
     description: "3 years (4 years Hons) · July intake · AY 2026-27",
   },
   {
     title: "M.Sc. in Integrative Nutrition & Dietetics",
     category: "Postgraduate Program",
-    href: "/programs/msc-nutrition",
+    href: "/programs/msc-integrative-nutrition-dietetics",
     description: "2 years · July intake · AY 2026-27",
   },
   {
     title: "PG Diploma in Holistic Lifestyle & Wellness Coaching",
     category: "Diploma Program",
-    href: "/programs/pg-diploma",
-    description: "1 year · Rolling intake · Diploma",
+    href: "/programs/pg-diploma-holistic-lifestyle-wellness-coaching",
+    description: "1 year (Hybrid learning) · Rolling intake · Diploma",
   },
   {
-    title: "DHIL — Diploma in Health & Integrative Lifestyle",
+    title: "DHIL - Diploma in Health & Integrative Lifestyle",
     category: "Diploma Program",
-    href: "/programs/diploma-health",
-    description: "6 months (intensive) · 12 months (extended)",
+    href: "/programs/diploma-health-integrative-lifestyle",
+    description: "6 months · Quarterly intakes",
   },
   {
     title: "Campus Tour & Facilities",
     category: "About Us",
     href: "/campus-tour",
-    description: "Explore state-of-the-art nutrition & clinical labs",
+    description: "Explore state-of-the-art nutrition & food labs",
   },
   {
     title: "Our Distinguished Faculty",
@@ -123,9 +122,9 @@ const searchableItems = [
     description: "Hands-on clinical internships and community health projects",
   },
   {
-    title: "Industry Placement & Careers",
+    title: "Internship & Placements",
     category: "Career Support",
-    href: "/industry-placement",
+    href: "/internship-placements",
     description: "Top healthcare & wellness organization partnerships",
   },
   {

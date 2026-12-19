@@ -12,7 +12,7 @@ const experienceItems: InfinitePerspectiveSliderItem[] = [
     src: "/images/campus-activity/masterclass/Millet-Masterclass-with-Priyanka-Vithlani.webp",
     tag: "Masterclass",
     campus: "Malad Campus",
-    title: "Luke Coutinho & Industry Masterclasses",
+    title: "Industry & Clinical Masterclasses",
     desc: "Interactive clinical protocols, cellular nutrition & practical case briefings.",
   },
   {
@@ -92,7 +92,7 @@ export function ProgramExperienceLearningSection() {
             />
           </h2>
           <p className="text-[#314b83]/80 text-lg sm:text-xl font-normal max-w-2xl leading-relaxed">
-            Immerse yourself in real-world clinical rotations, masterclasses by Luke Coutinho and industry leaders, practical labs, and active campus experiences.
+            Immerse yourself in real-world clinical rotations, masterclasses by industry leaders, practical labs, and active campus experiences.
           </p>
         </div>
 

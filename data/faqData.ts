@@ -5,7 +5,7 @@ export const homeFaqs: FaqItem[] = [
     id: "home-faq-1",
     question: "What programmes does LSI offer?",
     answer:
-      "LSI offers a University of Mumbai-recognised B.Sc. (Hons) and M.Sc. in Integrative Nutrition & Dietetics, a Diploma in Health & Integrative Lifestyle, and a Post Graduate Diploma in Holistic Lifestyle & Wellness Coaching.",
+      "LSI offers a University of Mumbai-recognised B.Sc. (Hons)* and M.Sc. in Integrative Nutrition & Dietetics, a Diploma in Health & Integrative Lifestyle, and a Post Graduate Diploma in Holistic Lifestyle & Wellness Coaching.",
   },
   {
     id: "home-faq-2",
@@ -30,6 +30,16 @@ export const homeFaqs: FaqItem[] = [
     question: "How do I apply for admission?",
     answer:
       "You can apply directly through the Apply Now button on this site, or visit our Admissions page for the full step-by-step process or you can even get in touch with us on +91 86459 31111/ 86459 81111",
+  },
+  {
+    id: "home-faq-6",
+    question: "Does LSI offer placement support?",
+    answer:
+      "Yes. LSI has an active network of 20+ hospital, clinic, and wellness industry partners for internships and placements.",
+    link: {
+      label: "Explore Internship & Placements",
+      href: "/internship-placements",
+    },
   },
 ];
 
@@ -63,6 +73,78 @@ export const aboutUsFaqs: FaqItem[] = [
     question: "What facilities are available on campus?",
     answer:
       "All LSI campuses offer air-conditioned classrooms with LED projectors, Wi-Fi, well-equipped laboratories and food labs, libraries, and partnered student accommodation nearby.",
+  },
+  {
+    id: "about-faq-6",
+    question: "Who are the faculty members at LSI?",
+    answer:
+      "LSI's faculty and mentors bring academic knowledge, practical experience and subject expertise across areas related to Nutrition, Dietetics, Health, Wellness and Lifestyle Science.",
+  },
+  {
+    id: "about-faq-7",
+    question: "What qualifications do LSI faculty members have?",
+    answer:
+      "Faculty members come from relevant academic and professional backgrounds. Their expertise supports students in understanding both the scientific foundations and practical applications of nutrition and wellness.",
+  },
+  {
+    id: "about-faq-8",
+    question: "Do students learn from industry experts?",
+    answer:
+      "Yes. Along with regular faculty, LSI provides opportunities to learn from industry professionals, guest faculty and subject-matter specialists through workshops, masterclasses, conferences and expert sessions.",
+  },
+  {
+    id: "about-faq-9",
+    question: "Can students interact directly with faculty and mentors?",
+    answer:
+      "Yes. Students have opportunities to interact with faculty and mentors during academic sessions, practical learning, discussions, projects, workshops and other learning activities.",
+  },
+  {
+    id: "about-faq-10",
+    question: "What role do mentors play in a student's learning journey?",
+    answer:
+      "Mentors can help students understand concepts, develop professional skills, explore career possibilities and gain guidance as they progress through their academic journey.",
+  },
+  {
+    id: "about-faq-11",
+    question: "Do LSI faculty provide practical guidance?",
+    answer:
+      "Yes. LSI's learning approach combines academic concepts with practical and experiential learning, helping students understand how nutrition and dietetics knowledge can be applied in real-world settings.",
+  },
+  {
+    id: "about-faq-12",
+    question: "Do faculty members conduct workshops and masterclasses?",
+    answer:
+      "Yes. Faculty members, along with invited experts and industry professionals, may conduct workshops, masterclasses, seminars and knowledge sessions covering contemporary topics in nutrition, dietetics, health and wellness.",
+  },
+  {
+    id: "about-faq-13",
+    question: "Can students get career guidance from mentors?",
+    answer:
+      "Yes. Students can receive guidance related to career pathways, internships, higher education, professional development and opportunities within the nutrition and wellness sector.",
+  },
+  {
+    id: "about-faq-14",
+    question: "How does LSI's faculty support industry-oriented learning?",
+    answer:
+      "Faculty and mentors connect academic learning with practical applications through case discussions, experiential activities, industry interactions, expert sessions and real-world examples.",
+  },
+  {
+    id: "about-faq-15",
+    question: "Can I learn from professionals outside my regular curriculum?",
+    answer:
+      "Yes. LSI's workshops, conferences and masterclasses provide additional opportunities to interact with professionals and specialists and gain perspectives beyond the core curriculum.",
+  },
+  {
+    id: "about-faq-16",
+    question: "Where can I see LSI faculty profiles?",
+    answer:
+      "Individual faculty profiles can be showcased on the Faculty / Mentors section of the website, including their designation, qualifications, areas of expertise and professional experience.",
+  },
+  {
+    id: "about-faq-17",
+    question: "How can I know which faculty members teach my programme?",
+    answer:
+      "Programme-specific faculty information can be provided by the LSI academic or admissions team. Students can contact LSI for the latest faculty details for their selected programme.",
   },
 ];
 
@@ -192,6 +274,41 @@ export const diplomaHealthFaqs: FaqItem[] = [
   },
 ];
 
+export const pgDiplomaFaqs: FaqItem[] = [
+  {
+    id: "pg-diploma-faq-1",
+    question: "Who is eligible for this programme?",
+    answer:
+      "Graduates in any discipline who want to become certified wellness coaches - particularly those with a background in Foods, Nutrition & Dietetics, Home Science, or Microbiology.",
+  },
+  {
+    id: "pg-diploma-faq-2",
+    question: "How long is the programme, and is it in-person?",
+    answer:
+      "Programme duration is 1 year, delivered as hybrid learning (a mix of in-person and online components).",
+  },
+  {
+    id: "pg-diploma-faq-3",
+    question: "What career paths does this lead to?",
+    answer:
+      "Holistic Wellness Consultant, Wellness Coach, Nutrition Content Writer, or Community Wellness Consultant.",
+  },
+  {
+    id: "pg-diploma-faq-4",
+    question:
+      "Does this programme cover business/entrepreneurship skills, or only coaching techniques?",
+    answer:
+      "Both - the curriculum includes a dedicated “Professional Skills & Business Plans” module covering branding and entrepreneurship fundamentals for the wellness industry, alongside personalised coaching technique training.",
+  },
+  {
+    id: "pg-diploma-faq-5",
+    question:
+      "Who can benefit from a PG Diploma in Holistic Lifestyle & Wellness Coaching?",
+    answer:
+      "The programme can be relevant for graduates and professionals looking to develop knowledge and skills in wellness, lifestyle and nutrition-related coaching.",
+  },
+];
+
 export const studentLifeFaqs: FaqItem[] = [
   {
     id: "student-life-faq-1",
@@ -281,7 +398,7 @@ export const contactFaqs: FaqItem[] = [
     id: "contact-faq-1",
     question: "What are LSI’s campus addresses?",
     answer:
-      "See our full list on this page — Malad, Kalyan, Ghatkopar, and Santacruz, each with direct contact numbers and Google Maps directions.",
+      "See our full list under Campus Life - Malad, Kalyan, Ghatkopar, and Santacruz, each with direct contact numbers.",
   },
   {
     id: "contact-faq-2",
@@ -293,7 +410,7 @@ export const contactFaqs: FaqItem[] = [
     id: "contact-faq-3",
     question: "Can I book a counselling session before applying?",
     answer:
-      "Yes — use the enquiry form on this page to schedule a free counselling session with our admissions team (10 AM - 6 PM).",
+      "Yes - use the Book Counselling option on this page to schedule a free session with our admissions team (10 AM - 6 PM).",
   },
   {
     id: "contact-faq-4",
@@ -312,32 +429,183 @@ export const contactFaqs: FaqItem[] = [
 export const campusTourFaqs: FaqItem[] = [
   {
     id: "campus-tour-faq-1",
-    question: "How many campuses does LSI operate in Mumbai?",
+    question: "How many campuses does LSI have, and where?",
     answer:
-      "LSI operates across four University of Mumbai-affiliated autonomous college campuses in Mumbai: MKES Nagindas Khandwala College (Malad West), B.K. Birla College (Kalyan West), Laxmichand Golwala College / RAV Campus (Ghatkopar East), and Bombay College of Pharmacy (Kalina, Santacruz East).",
+      "Four campuses in Mumbai: Malad, Kalyan (B.K. Birla College), Ghatkopar (Laxmichand Golwala College), and Santacruz (Bombay College of Pharmacy).",
   },
   {
     id: "campus-tour-faq-2",
-    question: "Can I visit an LSI campus in person before applying?",
+    question: "What is student life like at LSI?",
     answer:
-      "Yes. Prospective students and parents can schedule a guided campus tour Monday to Saturday between 10:00 AM and 6:00 PM to see our classrooms, nutrition and biochemistry laboratories, libraries, and student spaces.",
+      "LSI's student experience combines academic learning with events, activities, masterclasses, industry visits, experiential learning and practical exposure.",
   },
   {
     id: "campus-tour-faq-3",
-    question: "Are the same programmes offered at all four campuses?",
+    question: "Does LSI organise student events?",
     answer:
-      "Programme availability varies slightly by campus. Click 'Explore More' on any campus to view the exact undergraduate, postgraduate, and diploma programmes offered at that specific location.",
+      "Yes. Students have opportunities to participate in conferences, seminars, masterclasses, industry visits and other activities.",
   },
   {
     id: "campus-tour-faq-4",
-    question: "What practical facilities and laboratories are available on campus?",
+    question: "Does LSI organise industry visits?",
     answer:
-      "Depending on the campus, students have access to biochemistry and food science laboratories, dietary counselling suites, ICT-enabled smart classrooms, computer and nutrition informatics labs, extensive libraries, auditoriums, and student activity spaces.",
+      "Yes. Industry visits are part of LSI's experiential learning approach, giving students opportunities to understand real-world professional environments.",
   },
   {
     id: "campus-tour-faq-5",
-    question: "How do I book a guided campus visit or speak with a counsellor?",
+    question: "Can students participate in conferences?",
     answer:
-      "You can book a visit through our Contact Us page or call our admissions helpline directly at +91 86459 31111 for free career counselling and campus tour scheduling.",
+      "Yes. Students can participate in and, in some cases, support the organisation of LSI conferences and academic events.",
+  },
+  {
+    id: "campus-tour-faq-6",
+    question: "Is accommodation available for outstation students?",
+    answer:
+      "Yes - LSI has a partnership with Hello Student for accommodation near its campuses.",
+  },
+  {
+    id: "campus-tour-faq-7",
+    question: "What lab facilities are available for practical training?",
+    answer:
+      "Each campus has well-equipped laboratories and food labs for hands-on food preparation, nutrition analysis, and clinical practical sessions.",
+  },
+];
+
+export const industryPlacementFaqs: FaqItem[] = [
+  {
+    id: "industry-placement-faq-1",
+    question: "Does LSI provide internship opportunities to students?",
+    answer:
+      "Yes, LSI focuses on practical exposure and provides students with opportunities to gain industry experience through internships and experiential learning.",
+  },
+  {
+    id: "industry-placement-faq-2",
+    question: "Why are internships important for Nutrition & Dietetics students?",
+    answer:
+      "Internships help students apply classroom knowledge in real-world settings, develop professional skills, understand workplace practices and gain practical experience.",
+  },
+  {
+    id: "industry-placement-faq-3",
+    question: "What kind of organisations can students gain exposure to?",
+    answer:
+      "Depending on the programme and available opportunities, students may gain exposure to areas such as healthcare, nutrition and wellness, food and nutrition, sports nutrition, lifestyle management, research and related sectors.",
+  },
+  {
+    id: "industry-placement-faq-4",
+    question: "Does LSI provide placement assistance after graduation?",
+    answer:
+      "LSI provides placement assistance and career guidance to help students explore suitable opportunities aligned with their education, skills and career interests.",
+  },
+  {
+    id: "industry-placement-faq-5",
+    question:
+      "What career opportunities are available after completing an LSI programme?",
+    answer:
+      "Students can explore career paths such as Integrative Nutritionist, Dietitian, Health Coach, Sports Nutritionist, Clinical Dietitian, Corporate Dietitian, Public Health Nutritionist, Nutrition Researcher, Food Product Developer and other emerging nutrition and wellness roles.",
+  },
+  {
+    id: "industry-placement-faq-6",
+    question: "Can students pursue entrepreneurship after studying at LSI?",
+    answer:
+      "Yes. LSI's learning approach also encourages entrepreneurial thinking, allowing students to explore opportunities such as nutrition consulting, wellness services, health coaching and other nutrition-focused ventures.",
+  },
+  {
+    id: "industry-placement-faq-7",
+    question: "Does LSI help students prepare for careers?",
+    answer:
+      "Yes. Along with academic learning, students can develop practical knowledge, communication, professional and industry-oriented skills that support their transition into the workplace.",
+  },
+  {
+    id: "industry-placement-faq-8",
+    question: "Are internships and placements guaranteed for every student?",
+    answer:
+      "Internship and placement opportunities depend on factors such as programme, eligibility, student performance, available organisations and prevailing opportunities. Students should connect with the LSI admissions or placement team for the latest details.",
+  },
+];
+
+export const admissionsFaqs: FaqItem[] = [
+  {
+    id: "admissions-faq-1",
+    question: "When are admissions open at LSI?",
+    answer:
+      "LSI's admissions are open for the current academic cycle. Students are encouraged to check the latest admission notification or contact the Admissions Team for programme-specific dates and availability.",
+  },
+  {
+    id: "admissions-faq-2",
+    question: "Who can apply for undergraduate programmes at LSI?",
+    answer:
+      "Students who have completed 10+2 from any stream can apply for the undergraduate programme. Subjects such as Physics, Chemistry, Biology and related subjects are preferred.",
+  },
+  {
+    id: "admissions-faq-3",
+    question: "Who can apply for postgraduate programmes?",
+    answer:
+      "Candidates who have completed graduation in any discipline can apply. Backgrounds in Foods, Nutrition & Dietetics, Home Science, Biochemistry, Biotechnology, Life Science, Microbiology and other Biological Sciences are preferred.",
+  },
+  {
+    id: "admissions-faq-4",
+    question: "What is the admission process at LSI?",
+    answer:
+      "The process generally includes checking eligibility, submitting the application and required documents, completing the evaluation/interview process, and confirming admission through the applicable fee payment.",
+  },
+  {
+    id: "admissions-faq-5",
+    question: "What documents are required for admission?",
+    answer:
+      "Applicants may need to submit academic marksheets and certificates, photographs, applicable graduation documents, Aapar ID. Candidates awaiting results may submit their examination hall ticket/admit card as applicable. Detailed documentation can be understood by connecting with the admission counsellor.",
+  },
+  {
+    id: "admissions-faq-6",
+    question: "Is there an entrance test for admission?",
+    answer:
+      "The admission evaluation for undergraduate and postgraduate programmes may include an interview, or test depending on the programme and applicable admission requirements.",
+  },
+  {
+    id: "admissions-faq-7",
+    question: "Is an interview part of the admission process?",
+    answer:
+      "Shortlisted applicants may be called for a personal interview, while outstation applicants may be offered an online interview. The evaluation considers areas such as academic background, personality, goals and self-awareness.",
+  },
+  {
+    id: "admissions-faq-8",
+    question: "Can I apply if my final results are awaited?",
+    answer:
+      "Yes. Candidates whose results are awaited can submit their exam hall ticket/admit card as part of the application process, subject to the applicable admission requirements.",
+  },
+  {
+    id: "admissions-faq-9",
+    question: "How do I apply to LSI?",
+    answer:
+      "You can begin your application through the Apply Now / Admission Form option on the LSI website. For assistance with programme selection or the application process, you can also connect with the Admissions Team.",
+  },
+  {
+    id: "admissions-faq-10",
+    question: "How is the admission selection communicated?",
+    answer:
+      "Selected applicants are informed through phone or email regarding their selection and the next steps for fee payment.",
+  },
+  {
+    id: "admissions-faq-11",
+    question: "When do I need to pay the admission fee?",
+    answer:
+      "For undergraduate programmes, the first instalment is payable along with the application form. For selected postgraduate applicants, the first instalment is currently required within 7 days of the selection announcement, subject to applicable terms.",
+  },
+  {
+    id: "admissions-faq-12",
+    question: "Can I get counselling before applying?",
+    answer:
+      "Yes. Students can connect with the LSI Admissions Team for guidance on programme selection, eligibility, admission requirements and career pathways before submitting their application.",
+  },
+  {
+    id: "admissions-faq-13",
+    question: "Can I apply to LSI if I am from a non-science background?",
+    answer:
+      "For the current undergraduate admission criteria, 10+2 from any stream is accepted, although relevant science subjects are preferred. For postgraduate programmes, graduation in any discipline is accepted, with relevant academic backgrounds preferred.",
+  },
+  {
+    id: "admissions-faq-14",
+    question: "Where can I get help if I have questions about my application?",
+    answer:
+      "You can contact the LSI Admissions Team through the enquiry/contact options on the website. The team can guide you regarding eligibility, documentation, application, evaluation and admission confirmation.",
   },
 ];

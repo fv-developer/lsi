@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SplitText } from "@/components/common/SplitText";
 
@@ -9,6 +10,10 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+  link?: {
+    label: string;
+    href: string;
+  };
 }
 
 const faqData: FaqItem[] = [
@@ -122,12 +127,21 @@ export function FaqSection({
                         transition={{ duration: 0.35, ease: [0.25, 1, 0.5, 1] }}
                         className="overflow-hidden"
                       >
-                        <p 
+                        <div
                           style={{ letterSpacing: "0px" }}
-                          className="text-slate-600 text-base leading-relaxed font-normal pt-1 pb-6 pr-6"
+                          className="text-slate-600 text-base leading-relaxed font-normal pt-1 pb-6 pr-6 space-y-2"
                         >
-                          {faq.answer}
-                        </p>
+                          <p>{faq.answer}</p>
+                          {faq.link && (
+                            <Link
+                              href={faq.link.href}
+                              className="inline-flex items-center gap-1 text-sm font-semibold text-[#0b1428] hover:text-black underline underline-offset-4 transition-colors"
+                            >
+                              {faq.link.label}
+                              <ArrowUpRight className="w-4 h-4" />
+                            </Link>
+                          )}
+                        </div>
                       </motion.div>
                     )}
                   </AnimatePresence>

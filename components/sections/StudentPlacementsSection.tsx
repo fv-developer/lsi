@@ -20,7 +20,7 @@ const placementRecords: PlacementRecord[] = [
     photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80",
     ctc: "₹14.5 LPA",
     designation: "Clinical Specialist",
-    company: "Luke Coutinho Healing",
+    company: "Integrative Wellness Clinic",
   },
   {
     id: "p2",
@@ -84,7 +84,7 @@ const placementRecords: PlacementRecord[] = [
     photo: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
     ctc: "₹15.5 LPA",
     designation: "Integrative Care Lead",
-    company: "Luke Coutinho Healing",
+    company: "Integrative Wellness Clinic",
   },
   {
     id: "p10",

@@ -252,7 +252,7 @@ const defaultImages: InfinitePerspectiveSliderItem[] = [
     src: "/images/campus-activity/masterclass/Millet-Masterclass-with-Priyanka-Vithlani.webp",
     tag: "Masterclass",
     campus: "Malad Campus",
-    title: "Luke Coutinho & Industry Masterclasses",
+    title: "Industry & Clinical Masterclasses",
     desc: "Interactive clinical protocols, cellular nutrition & practical case briefings.",
   },
   {

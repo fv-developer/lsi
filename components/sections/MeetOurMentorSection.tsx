@@ -6,19 +6,6 @@ import { CalendlyCarousel, CarouselItem } from "@/components/ui/connected-carous
 
 const MENTOR_CAROUSEL_ITEMS: CarouselItem[] = [
   {
-    id: "luke-coutinho",
-    stat: "Luke Coutinho",
-    quote:
-      "Global wellness visionary and co-founder of LSI. Luke pioneers integrative lifestyle medicine protocols combining clinical nutrition, cellular wellness, and evidence-based patient care.",
-    author: "CO-FOUNDER & CHIEF MENTOR",
-    role: "Holistic Health, Clinical Nutrition & Integrative Medicine",
-    defaultImage:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80",
-    selectedImage:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=80",
-    alt: "Luke Coutinho - Co-Founder & Chief Mentor",
-  },
-  {
     id: "ananya-sharma",
     stat: "Dr. Ananya Sharma",
     quote:
@@ -103,7 +90,7 @@ export function MeetOurMentorSection() {
             />
           </h2>
           <p className="font-body text-slate-200 text-sm sm:text-base lg:text-lg font-light leading-relaxed text-center max-w-3xl sm:max-w-4xl px-4">
-            India stands at a turning point. We&apos;re on a path to becoming the world&apos;s diabetes capital, and yet awareness around prediabetes &mdash; the stage where real prevention is still possible &mdash; remains dangerously low. This is exactly why nutrition and dietetics education cannot stay theoretical. It has to be lived, practised, and tested against real patients, real hospitals, and real outcomes.
+            India stands at a turning point. We&apos;re on a path to becoming the world&apos;s diabetes capital, and yet awareness around prediabetes - the stage where real prevention is still possible - remains dangerously low. This is exactly why nutrition and dietetics education cannot stay theoretical. It has to be lived, practised, and tested against real patients, real hospitals, and real outcomes.
           </p>
         </div>
 

@@ -12,6 +12,8 @@ if (typeof window !== 'undefined') {
 
 export interface SplitTextProps {
   text: string;
+  highlightPhrase?: string;
+  highlightClassName?: string;
   className?: string;
   delay?: number; // delay between letters/words in ms
   duration?: number; // duration of animation in seconds
@@ -29,6 +31,8 @@ export interface SplitTextProps {
 
 export const SplitText: React.FC<SplitTextProps> = ({
   text,
+  highlightPhrase,
+  highlightClassName = '',
   className = '',
   delay = 50,
   duration = 1.25,
@@ -72,41 +76,91 @@ export const SplitText: React.FC<SplitTextProps> = ({
   const splitContent = useMemo(() => {
     if (!text) return null;
 
+    const matchStart = highlightPhrase ? text.indexOf(highlightPhrase) : -1;
+    const matchEnd =
+      matchStart !== -1 && highlightPhrase
+        ? matchStart + highlightPhrase.length
+        : -1;
+
+    const getWordHighlight = (word: string, cursor: number) => {
+      if (matchStart === -1) return false;
+      const wordEnd = cursor + word.length;
+      return cursor >= matchStart && wordEnd <= matchEnd;
+    };
+
     if (splitType.includes('chars')) {
-      const words = text.split(' ');
-      return words.map((word, wordIdx) => (
-        <span
-          key={`word-${wordIdx}-${word}`}
-          className="split-word inline-block whitespace-nowrap"
-        >
-          {word.split('').map((char, charIdx) => (
+      const lines = text.split('\n');
+      let cursor = 0;
+      return lines.map((line, lineIdx) => {
+        const words = line.split(' ');
+        const lineNodes = words.map((word, wordIdx) => {
+          const isHighlighted = getWordHighlight(word, cursor);
+          cursor += word.length + (wordIdx < words.length - 1 ? 1 : 0);
+          return (
             <span
-              key={`char-${wordIdx}-${charIdx}-${char}`}
-              className="split-char inline-block will-change-transform"
+              key={`word-${lineIdx}-${wordIdx}-${word}`}
+              className={`split-word inline-block whitespace-nowrap ${
+                isHighlighted ? highlightClassName : ''
+              }`}
             >
-              {char}
+              {word.split('').map((char, charIdx) => (
+                <span
+                  key={`char-${lineIdx}-${wordIdx}-${charIdx}-${char}`}
+                  className="split-char inline-block will-change-transform"
+                >
+                  {char}
+                </span>
+              ))}
+              {wordIdx < words.length - 1 && (
+                <span className="inline-block">&nbsp;</span>
+              )}
             </span>
-          ))}
-          {wordIdx < words.length - 1 && (
-            <span className="inline-block">&nbsp;</span>
-          )}
-        </span>
-      ));
+          );
+        });
+        if (lineIdx < lines.length - 1) {
+          cursor += 1;
+        }
+        return (
+          <React.Fragment key={`line-${lineIdx}`}>
+            {lineNodes}
+            {lineIdx < lines.length - 1 && <br />}
+          </React.Fragment>
+        );
+      });
     }
 
     if (splitType.includes('words')) {
-      const words = text.split(' ');
-      return words.map((word, wordIdx) => (
-        <span
-          key={`word-${wordIdx}-${word}`}
-          className="split-word inline-block whitespace-nowrap will-change-transform"
-        >
-          {word}
-          {wordIdx < words.length - 1 && (
-            <span className="inline-block">&nbsp;</span>
-          )}
-        </span>
-      ));
+      const lines = text.split('\n');
+      let cursor = 0;
+      return lines.map((line, lineIdx) => {
+        const words = line.split(' ');
+        const lineNodes = words.map((word, wordIdx) => {
+          const isHighlighted = getWordHighlight(word, cursor);
+          cursor += word.length + (wordIdx < words.length - 1 ? 1 : 0);
+          return (
+            <span
+              key={`word-${lineIdx}-${wordIdx}-${word}`}
+              className={`split-word inline-block whitespace-nowrap will-change-transform ${
+                isHighlighted ? highlightClassName : ''
+              }`}
+            >
+              {word}
+              {wordIdx < words.length - 1 && (
+                <span className="inline-block">&nbsp;</span>
+              )}
+            </span>
+          );
+        });
+        if (lineIdx < lines.length - 1) {
+          cursor += 1;
+        }
+        return (
+          <React.Fragment key={`line-${lineIdx}`}>
+            {lineNodes}
+            {lineIdx < lines.length - 1 && <br />}
+          </React.Fragment>
+        );
+      });
     }
 
     // Default or lines
@@ -115,7 +169,7 @@ export const SplitText: React.FC<SplitTextProps> = ({
         {text}
       </span>
     );
-  }, [text, splitType]);
+  }, [text, splitType, highlightPhrase, highlightClassName]);
 
   useGSAP(
     () => {

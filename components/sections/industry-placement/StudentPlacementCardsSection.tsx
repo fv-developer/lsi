@@ -24,7 +24,7 @@ export const defaultPlacements: StudentPlacement[] = [
     name: "Ananya Sharma",
     ctc: "CTC: ₹14.5 LPA",
     role: "Clinical Specialist",
-    company: "Luke Coutinho Healing",
+    company: "Integrative Wellness Clinic",
     image: "/images/placements/ananya.jpg",
     category: "wellness",
     borderColor: "border-[#f97316]/70",

@@ -11,7 +11,7 @@ export function AboutBentoSection() {
   const collaborationPartners = [
     {
       id: 1,
-      name: "Ramji Assar Vidyalaya Wadi Trust's Laxmichand Golwala College of Commerce and Economics",
+      name: "Ramji Assar Vidyalaya Wadi Trust's Laxmichand Golwala College of Commerce and Economics (Autonomous)",
       image: "/images/about-us/collaboration-partners/rav.webp",
     },
     {
@@ -23,6 +23,11 @@ export function AboutBentoSection() {
       id: 3,
       name: "MKES Khandwala College",
       image: "/images/about-us/collaboration-partners/mkes.webp",
+    },
+    {
+      id: 4,
+      name: "Bombay College of Pharmacy (Autonomous)",
+      image: "/images/about-us/collaboration-partners/bombay.png",
     },
   ];
 
@@ -141,7 +146,7 @@ export function AboutBentoSection() {
               >
                 <div>
                   <span className="font-heading text-3xl sm:text-4xl font-bold text-white block leading-none mb-4">
-                    20+
+                    30+
                   </span>
                   <h5 className="font-heading text-base sm:text-lg font-bold text-white tracking-tight mb-2">
                     Team members
@@ -258,7 +263,7 @@ export function AboutBentoSection() {
                 >
                   <div>
                     <span className="font-heading text-3xl sm:text-4xl font-bold text-zinc-900 block leading-none mb-2">
-                      2
+                      6+
                     </span>
                     <h5 className="font-heading text-sm sm:text-base font-bold text-zinc-900 tracking-tight mb-1">
                       Global Campuses

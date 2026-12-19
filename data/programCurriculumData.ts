@@ -3,8 +3,8 @@ import type { TermData } from "@/components/sections/ProgramCurriculumSection";
 export const mscCurriculumData: TermData[] = [
   {
     id: "msc-sem-1",
-    termNumber: "Sem 1",
-    termTitle: "Metabolic & Lifecycle Foundations",
+    termNumber: "SEM I",
+    termTitle: "Masters in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
@@ -15,25 +15,20 @@ export const mscCurriculumData: TermData[] = [
           { name: "Principles of Food Science and Preservation" },
           { name: "Dietary Management through Lifecycle" },
           {
-            name: "A: Contemporary Issues and Advances in Human Nutrition",
-            sublabel: "Elective Option A",
+            name: "Contemporary Issues and Advances in Human Nutrition OR Instrumentation",
           },
-          { name: "B: Instrumentation", sublabel: "Elective Option B" },
         ],
         image: "/images/about/about-card-1.jpg",
       },
       {
         type: "tools",
-        title: "Research & Analytical Methods",
-        items: [
-          { name: "Quantitative Research Methodology" },
-          { name: "Instrumentation & Analytical Techniques" },
-        ],
+        title: "Research Methodology",
+        items: [{ name: "Quantitative Research Methodology" }],
         image: "/images/campus-activity/industry-visit/National-Food-Laboratory-Visit.webp",
       },
     ],
     applyProject: {
-      title: "Quantitative Research & Lifecycle Nutrition",
+      title: "Quantitative Research Methodology",
       description:
         "Apply quantitative research methodology and metabolic nutrition principles across lifespan stages.",
       image: "/images/campus-activity/club-activity/Club-Activities-4.webp",
@@ -41,80 +36,74 @@ export const mscCurriculumData: TermData[] = [
   },
   {
     id: "msc-sem-2",
-    termNumber: "Sem 2",
-    termTitle: "Clinical Care, Quality & Internship",
+    termNumber: "SEM II",
+    termTitle: "Masters in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
         title: "Core & Elective Subjects",
         items: [
-          { name: "Qualitative Research strategies in Nutrition and dietetics" },
-          { name: "Nutrition Care in Degenerative and Gastrointestinal Diseases" },
+          { name: "Qualitative Research Strategies in Nutrition and Dietetics" },
+          { name: "Holistic Nutrition for Chronic diseases and Gut health" },
+          { name: "Therapeutic Dietetics" },
           { name: "Nutritional Status and Fitness Assessment" },
           {
-            name: "A: Food Quality Control and Shelf Life Studies",
-            sublabel: "Elective Option A",
+            name: "Food Quality Control and Shelf Life Studies OR Food Service Management",
           },
-          { name: "B: Food Service Management", sublabel: "Elective Option B" },
         ],
         image: "/images/campus-activity/workshop/First-Aid.webp",
       },
       {
         type: "immersions",
-        title: "Practicum & Internship",
-        items: [
-          { name: "Applied Clinical Nutrition Practicum (Practical)" },
-          { name: "Internship - II" },
-        ],
+        title: "Internship & Industrial Training",
+        items: [{ name: "Internship & Industrial Training" }],
         image: "/images/campus-activity/masterclass/Mindful-Eating-Masterclass.webp",
       },
     ],
     applyProject: {
-      title: "Applied Clinical Practicum & Internship II",
+      title: "Internship & Industrial Training",
       description:
-        "Complete clinical nutrition practicums, fitness assessments, and supervised internship training.",
+        "Complete therapeutic dietetics, fitness assessments, and supervised internship & industrial training.",
       image: "/images/campus-activity/workshop/Meditation-and-Breathing-Techniques.jpg",
     },
   },
   {
     id: "msc-sem-3",
-    termNumber: "Sem 3",
-    termTitle: "Nutrigenetics, Critical Care & Research",
+    termNumber: "SEM III",
+    termTitle: "Masters in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
         title: "Core & Elective Subjects",
         items: [
-          { name: "Entrepreneurship in Nutrition & Dietetics" },
+          { name: "Entrepreneurship in Nutrition and Dietetics" },
           { name: "Nutrigenetics and Personalised Nutrition" },
-          { name: "Nutritional Care in Neurological and Critical Disorders" },
+          { name: "Nutritional care in Neurological and Critical Disorders" },
           { name: "Applied Dietetics" },
           {
-            name: "A: Biostatistics and Documentation of Research",
-            sublabel: "Elective Option A",
+            name: "Biostatistics and Documentation of Research OR Applied Nutrition",
           },
-          { name: "B: Applied Nutrition", sublabel: "Elective Option B" },
         ],
         image: "/images/campus-activity/industry-visit/Amul-Factory-Visit.webp",
       },
       {
         type: "tools",
-        title: "Research Dissertation",
-        items: [{ name: "Research Project - I" }],
+        title: "Research Project",
+        items: [{ name: "Research Project" }],
         image: "/images/about-us/who-we-are.webp",
       },
     ],
     applyProject: {
-      title: "Research Project - I & Applied Dietetics",
+      title: "Research Project",
       description:
-        "Conduct original research in nutrigenetics, critical care nutrition, and personalised dietetics.",
+        "Conduct original research in nutrigenetics, critical care nutrition, and applied dietetics.",
       image: "/images/campus-activity/in-house-event/Samagra.webp",
     },
   },
   {
     id: "msc-sem-4",
-    termNumber: "Sem 4",
-    termTitle: "Sports, Public Health & Research II",
+    termNumber: "SEM IV",
+    termTitle: "Masters in Integrative Nutrition and Dietetics",
     learnCards: [
       {
         type: "courses",
@@ -124,24 +113,22 @@ export const mscCurriculumData: TermData[] = [
           { name: "Dietary Guidelines and Meal Planning for Sports Persons" },
           { name: "Public Health Nutrition" },
           {
-            name: "A: Mindful Eating and Nutritional Counselling",
-            sublabel: "Elective Option A",
+            name: "Mindful Eating and Nutritional Counselling or Food Packaging and Labelling",
           },
-          { name: "B: Food Packaging and Labeling", sublabel: "Elective Option B" },
         ],
         image: "/images/about/about-card-2.jpeg",
       },
       {
         type: "immersions",
-        title: "Capstone Research",
-        items: [{ name: "Research Project - II" }],
+        title: "Research Project",
+        items: [{ name: "Research Project" }],
         image: "/images/about-us/award/AWARD-2024-18.jpg",
       },
     ],
     applyProject: {
-      title: "Research Project - II",
+      title: "Research Project",
       description:
-        "Complete and defend the final postgraduate research dissertation.",
+        "Complete and defend the final postgraduate research project.",
       image: "/images/campus-activity/in-house-event/Sports-Day.jpg",
     },
   },
@@ -150,14 +137,14 @@ export const mscCurriculumData: TermData[] = [
 export const pgDiplomaCurriculumData: TermData[] = [
   {
     id: "pgd-sem-1",
-    termNumber: "Sem 1",
-    termTitle: "Physiology, Nutrition & Lifestyle",
+    termNumber: "Semester I",
+    termTitle: "Post Graduate Diploma in Holistic Lifestyle & Wellness Coaching",
     learnCards: [
       {
         type: "courses",
         title: "Core Subjects",
         items: [
-          { name: "Basics of Human Physiology & Anatomy" },
+          { name: "Basics of Human Physiology and Anatomy" },
           { name: "Pillars of Lifestyle and Fitness" },
           { name: "Principles of Human Nutrition" },
           { name: "Lifecycle Nutrition" },
@@ -169,34 +156,34 @@ export const pgDiplomaCurriculumData: TermData[] = [
         type: "immersions",
         title: "Assessment & Digital Dietetics",
         items: [
-          { name: "Dietary Guidelines for Weight Management & Diabetes" },
-          { name: "Assessment of Fitness and Nutritional Status" },
-          { name: "Basics of Meal Planning and Capstone Project in Digital Dietetics" },
+          { name: "Dietary Guidelines for Weight Management and Diabetes" },
+          { name: "Assessment of Nutritional Status and Fitness" },
+          { name: "Basics of Diet Planning and Capstone Project in digital dietetics" },
         ],
         image: "/images/campus-activity/masterclass/Mindful-Eating-Masterclass.webp",
       },
     ],
     applyProject: {
-      title: "Capstone Project in Digital Dietetics",
+      title: "Basics of Diet Planning and Capstone Project in digital dietetics",
       description:
-        "Apply meal planning and nutritional assessment skills in a digital dietetics capstone project.",
+        "Apply diet planning and nutritional status assessment skills in a digital dietetics capstone project.",
       image: "/images/campus-activity/club-activity/Club-Activities-4.webp",
     },
   },
   {
     id: "pgd-sem-2",
-    termNumber: "Sem 2",
-    termTitle: "Clinical Strategies & Wellness Coaching",
+    termNumber: "Semester II",
+    termTitle: "Post Graduate Diploma in Holistic Lifestyle & Wellness Coaching",
     learnCards: [
       {
         type: "courses",
         title: "Clinical & Coaching Subjects",
         items: [
           { name: "Preventive Nutritional Strategies in Gastrointestinal and Neurological Diseases" },
-          { name: "Principles of Cardiorespiratory and Renal Nutrition" },
+          { name: "Principles of Cardiorespiratory and Renal nutrition" },
           { name: "Dietary Principles in Cancer and Burns" },
           { name: "Psychology of Behaviour Change" },
-          { name: "Personalised Health and Nutrition Coaching Techniques" },
+          { name: "Professional Skills & Business Plans" },
         ],
         image: "/images/campus-activity/workshop/First-Aid.webp",
       },
@@ -204,7 +191,7 @@ export const pgDiplomaCurriculumData: TermData[] = [
         type: "immersions",
         title: "Practice & Capstone",
         items: [
-          { name: "Professional Skills & Business Plans" },
+          { name: "Personalised Health and Nutrition Coaching Techniques" },
           { name: "Applied Dietetics" },
           { name: "Capstone Project" },
         ],
@@ -212,7 +199,7 @@ export const pgDiplomaCurriculumData: TermData[] = [
       },
     ],
     applyProject: {
-      title: "Holistic Coaching Capstone Project",
+      title: "Capstone Project",
       description:
         "Integrate behaviour change psychology, applied dietetics, and business planning into a final coaching capstone.",
       image: "/images/about-us/award/AWARD-2024-18.jpg",
@@ -223,8 +210,8 @@ export const pgDiplomaCurriculumData: TermData[] = [
 export const diplomaHealthCurriculumData: TermData[] = [
   {
     id: "dhil-sem-1",
-    termNumber: "Sem 1",
-    termTitle: "Health & Integrative Lifestyle",
+    termNumber: "SEM I",
+    termTitle: "Diploma in Health & Integrative Lifestyle",
     learnCards: [
       {
         type: "courses",
@@ -232,7 +219,7 @@ export const diplomaHealthCurriculumData: TermData[] = [
         items: [
           { name: "Fundamentals of Nutrition" },
           { name: "Nutritional composition, Processing and labelling of foods" },
-          { name: "Balanced Diet and Dietary Guidelines" },
+          { name: "Dietary Guidelines and Balanced Diet" },
           { name: "Food Safety" },
         ],
         image: "/images/about/about-card-1.jpg",

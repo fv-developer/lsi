@@ -14,7 +14,7 @@ interface ProgramOverviewSectionProps {
 }
 
 const DEFAULT_LEAD_HEADLINE =
-  "Our B.Sc./B.Sc. (Hons) in Integrative Nutrition and Dietetics is designed for students looking for career options after 12th and NEET alternatives beyond MBBS. The programme provides in-depth knowledge of nutrition, wellness, and healthy diet planning through industry-focused learning.";
+  "Our B.Sc./B.Sc. (Hons)* in Integrative Nutrition and Dietetics is designed for students looking for career options after 12th and NEET alternatives beyond MBBS. The programme provides in-depth knowledge of nutrition, wellness, and healthy diet planning through industry-focused learning.";
 
 const DEFAULT_DESCRIPTION =
   "Developed with global dietitians and nutrition experts, the curriculum combines practical exposure, experiential learning, and internships. With strong placement support, students are prepared for rewarding careers in healthcare, nutrition, and wellness industries.";

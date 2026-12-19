@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   MapPin,
@@ -9,9 +9,11 @@ import {
   Clock,
   ArrowUpRight,
   ArrowRight,
+  Calendar,
   CheckCircle2,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface ContactCampus {
   id: string;
@@ -75,7 +77,7 @@ const CONTACT_CAMPUSES: ContactCampus[] = [
     badge: "Ghatkopar (East)",
     tabLabel: "Ghatkopar (East)",
     code: "RAV CAMPUS",
-    name: "Laxmichand Golwala College (RAV Campus)",
+    name: "Laxmichand Golwala College (Autonomous)",
     address:
       "LSI - Ramji Assar Vidyalaya Wadi Trust's Laxmichand Golwala College, M. G. Road, Ghatkopar (E), Mumbai - 400077",
     email: "lsi.rav@futurevarsity.edu.in",
@@ -112,7 +114,7 @@ const PROGRAMMES_LIST = [
   "B.Sc. (Hons) in Integrative Nutrition & Dietetics",
   "M.Sc. in Integrative Nutrition & Dietetics",
   "PG Diploma in Holistic Lifestyle & Wellness Coaching",
-  "DHIL — Diploma in Health & Integrative Lifestyle",
+  "DHIL - Diploma in Health & Integrative Lifestyle",
 ];
 
 const ENQUIRY_TYPES = [
@@ -123,10 +125,27 @@ const ENQUIRY_TYPES = [
   "General Enquiry",
 ];
 
+const CALENDLY_URL =
+  "https://calendly.com/ravindra-pal-futurevarsity/30min?hide_gdpr_banner=1&hide_event_type_details=1&primary_color=334180&text_color=0b1428";
+
+declare global {
+  interface Window {
+    Calendly?: {
+      initInlineWidget: (options: {
+        url: string;
+        parentElement: HTMLElement;
+      }) => void;
+    };
+  }
+}
+
 export function ContactPageContent() {
   const [selectedMapCampusId, setSelectedMapCampusId] = useState<string>(
     CONTACT_CAMPUSES[0].id
   );
+  const [activeRightPanel, setActiveRightPanel] = useState<
+    "enquiry" | "calendly"
+  >("enquiry");
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
@@ -137,6 +156,66 @@ export function ContactPageContent() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [calendlyLoading, setCalendlyLoading] = useState(true);
+  const calendlyContainerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (activeRightPanel !== "calendly") return;
+
+    const container = calendlyContainerRef.current;
+    setCalendlyLoading(true);
+
+    const initWidget = () => {
+      if (!container || !window.Calendly?.initInlineWidget) return;
+      container.innerHTML = "";
+      window.Calendly.initInlineWidget({
+        url: CALENDLY_URL,
+        parentElement: container,
+      });
+      const iframe = container.querySelector("iframe");
+      if (iframe) {
+        iframe.addEventListener("load", () => setCalendlyLoading(false), {
+          once: true,
+        });
+      }
+      // Fallback timeout in case iframe load event fires before listener attaches
+      setTimeout(() => setCalendlyLoading(false), 1800);
+    };
+
+    const cleanupContainer = () => {
+      if (container) {
+        container.innerHTML = "";
+      }
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      'script[src="https://assets.calendly.com/assets/external/widget.js"]'
+    );
+
+    if (window.Calendly?.initInlineWidget) {
+      initWidget();
+      return cleanupContainer;
+    }
+
+    if (existingScript) {
+      existingScript.addEventListener("load", initWidget);
+      return () => {
+        existingScript.removeEventListener("load", initWidget);
+        cleanupContainer();
+      };
+    }
+
+    const script = document.createElement("script");
+    script.src = "https://assets.calendly.com/assets/external/widget.js";
+    script.async = true;
+    script.addEventListener("load", initWidget);
+    document.body.appendChild(script);
+
+    return () => {
+      script.removeEventListener("load", initWidget);
+      cleanupContainer();
+    };
+  }, [activeRightPanel]);
 
   const activeMapCampus =
     CONTACT_CAMPUSES.find((c) => c.id === selectedMapCampusId) ??
@@ -145,10 +224,15 @@ export function ContactPageContent() {
   const handleEnquireForCampus = (campus: ContactCampus) => {
     setFormData((prev) => ({ ...prev, preferredCampus: campus.badge }));
     setSubmitted(false);
+    setActiveRightPanel("enquiry");
     const formEl = document.getElementById("enquiry-form-section");
     if (formEl) {
       formEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+  };
+
+  const handleOpenCalendly = () => {
+    setActiveRightPanel("calendly");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -159,23 +243,20 @@ export function ContactPageContent() {
   return (
     <div className="w-full bg-white text-zinc-900">
       {/* ================================================================
-          1. OUR MUMBAI CAMPUSES — 2x2 CAMPUS CARDS GRID
+          1. OUR MUMBAI CAMPUSES - 2x2 CAMPUS CARDS GRID
          ================================================================ */}
       <section className="w-full py-16 sm:py-24 bg-white">
         <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12">
           {/* Section Header */}
-          <div className="max-w-2xl mb-12 sm:mb-14">
+          <div className="mb-12 sm:mb-14">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#314b83] mb-3">
-              Mumbai Presence
+              Visit LSI
             </p>
-            <h2 className="font-heading !text-[36px] sm:!text-[48px] !leading-[1.1] font-normal text-zinc-950 tracking-tight">
-              Our Mumbai{" "}
-              <span className="text-[#314b83] italic font-normal">
-                Campuses
-              </span>
+            <h2 className="font-heading !text-[32px] sm:!text-[42px] lg:!text-[46px] !leading-[1.15] font-normal text-zinc-950 tracking-tight lg:whitespace-nowrap">
+              Find the LSI Campus Closest to You
             </h2>
-            <p className="text-zinc-600 text-[16px] sm:text-[17px] leading-[26px] font-light mt-3.5">
-              Visit any of our four University of Mumbai-affiliated campuses for one-on-one programme counselling, fee structure walkthroughs, or a guided tour of our nutrition laboratories and classrooms.
+            <p className="text-zinc-600 text-[16px] sm:text-[17px] leading-[26px] font-light mt-3.5 max-w-2xl">
+              Connect with us in person and speak with our admissions team about programmes, eligibility, learning opportunities and career pathways.
             </p>
           </div>
 
@@ -301,7 +382,7 @@ export function ContactPageContent() {
       </section>
 
       {/* ================================================================
-          2. CAMPUS MAP & DIRECTIONS — INTERACTIVE DARK SPLIT PANEL
+          2. CAMPUS MAP & DIRECTIONS - INTERACTIVE DARK SPLIT PANEL
          ================================================================ */}
       <section className="w-full pb-16 sm:pb-24 bg-white">
         <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12">
@@ -405,7 +486,7 @@ export function ContactPageContent() {
       </section>
 
       {/* ================================================================
-          3. START A CONVERSATION — FULL-WIDTH DARK BAND + ENQUIRY FORM
+          3. START A CONVERSATION - FULL-WIDTH DARK BAND + ENQUIRY FORM
          ================================================================ */}
       <section
         id="enquiry-form-section"
@@ -426,100 +507,175 @@ export function ContactPageContent() {
         />
 
         <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-            {/* Left Column: Start a Conversation + 3 Steps + Direct Bar */}
-            <div className="lg:col-span-7 space-y-8">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#f78924] mb-3">
-                  Admissions &amp; Counselling
-                </p>
-                <h2 className="font-heading !text-[38px] sm:!text-[52px] !leading-[1.08] font-normal text-white tracking-tight">
-                  Start a{" "}
-                  <span className="text-[#f78924] italic font-normal">
-                    Conversation
-                  </span>
-                </h2>
-                <p className="text-white/80 text-base sm:text-lg leading-relaxed font-light mt-4 max-w-xl">
-                  Whether you are exploring undergraduate degrees, postgraduate programmes, professional diplomas, fee structures, or a guided campus visit, our admissions team is here to assist.
-                </p>
-              </div>
+          {/* Top Mode Switcher: Enquiry Form | Book Counselling */}
+          <div className="mb-10 sm:mb-12 flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center p-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => setActiveRightPanel("enquiry")}
+                className={`px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  activeRightPanel === "enquiry"
+                    ? "bg-white text-[#181f3d] shadow-md"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                Enquiry Form
+              </button>
+              <button
+                type="button"
+                onClick={handleOpenCalendly}
+                className={`inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
+                  activeRightPanel === "calendly"
+                    ? "bg-[#f78924] text-white shadow-md"
+                    : "text-white/80 hover:text-white"
+                }`}
+              >
+                <Calendar className="w-4 h-4" />
+                <span>Book Counselling</span>
+              </button>
+            </div>
+          </div>
 
-              {/* 3-Step Process */}
-              <div className="pt-8 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-                <div>
-                  <span className="text-xs font-mono font-semibold text-[#f78924] block mb-2">
-                    01
+          {activeRightPanel === "calendly" ? (
+            /* Left Content + Compact Fit Calendly Layout */
+            <div
+              key="panel-calendly"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+            >
+              {/* Left 5 Columns: Counselling Content */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-3">
+                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.18em] text-[#f78924]">
+                    Free Career Counselling Available
                   </span>
-                  <h6 className="font-heading !text-[16px] font-medium text-white mb-1.5">
-                    Share Your Details
-                  </h6>
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light">
-                    Select your preferred Mumbai campus and integrative nutrition programme of interest.
-                  </p>
+                  <h2 className="font-heading !text-[34px] sm:!text-[44px] !leading-[1.12] font-normal text-white tracking-tight">
+                    We&rsquo;re Here to{" "}
+                    <span className="text-[#f78924] italic font-normal">
+                      Help!
+                    </span>
+                  </h2>
+                  <div className="pt-2 space-y-1.5">
+                    <h3 className="font-heading !text-[18px] sm:!text-[20px] font-medium text-white">
+                      Online Counselling
+                    </h3>
+                    <p className="text-white/80 text-sm sm:text-base leading-relaxed font-light">
+                      Book a free session with our counselling team, available 10 AM - 6 PM.
+                    </p>
+                  </div>
                 </div>
 
-                <div>
-                  <span className="text-xs font-mono font-semibold text-[#f78924] block mb-2">
-                    02
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white bg-white/10 border border-white/15 px-4 py-2.5 rounded-full">
+                    <Clock className="w-4 h-4 text-[#f78924]" />
+                    <span>Mon - Sat · 10 AM - 6 PM</span>
                   </span>
-                  <h6 className="font-heading !text-[16px] font-medium text-white mb-1.5">
-                    Personalised Counselling
-                  </h6>
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light">
-                    An LSI admissions advisor connects with you within one working day.
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-xs font-mono font-semibold text-[#f78924] block mb-2">
-                    03
-                  </span>
-                  <h6 className="font-heading !text-[16px] font-medium text-white mb-1.5">
-                    Guided Campus Visit
-                  </h6>
-                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed font-light">
-                    Tour our classrooms, biochemistry &amp; nutrition labs, and meet faculty in person.
-                  </p>
-                </div>
-              </div>
-
-              {/* Direct Contact Pill Strip */}
-              <div className="rounded-2xl border border-white/20 bg-white/[0.04] backdrop-blur-sm px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-                <span className="text-xs sm:text-sm text-white/75">
-                  Prefer speaking directly?
-                </span>
-                <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-medium text-white">
                   <a
                     href="tel:+918645931111"
-                    className="inline-flex items-center gap-2 hover:text-[#f78924] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-white bg-white/10 hover:bg-white/15 border border-white/15 px-4 py-2.5 rounded-full transition-colors"
                   >
                     <Phone className="w-4 h-4 text-[#f78924]" />
                     <span>+91 86459 31111</span>
                   </a>
-                  <a
-                    href="mailto:info.lsi@futurevarsity.edu.in"
-                    className="inline-flex items-center gap-2 hover:text-[#f78924] transition-colors"
-                  >
-                    <Mail className="w-4 h-4 text-[#f78924]" />
-                    <span>info.lsi@futurevarsity.edu.in</span>
-                  </a>
+                </div>
+              </div>
+
+              {/* Right 7 Columns: Tight-Fit Calendly Inline Widget Card */}
+              <div className="lg:col-span-7 flex lg:justify-end">
+                <div className="relative w-full max-w-[600px] bg-white text-zinc-900 rounded-[22px] shadow-2xl overflow-hidden">
+                  {calendlyLoading && (
+                    <div className="absolute inset-0 z-10 bg-white p-8 flex flex-col justify-between">
+                      <div className="space-y-4">
+                        <Skeleton className="h-6 w-40 mx-auto rounded-lg" />
+                        <Skeleton className="h-4 w-52 mx-auto rounded-full" />
+                      </div>
+                      <div className="grid grid-cols-7 gap-3 my-6">
+                        {Array.from({ length: 28 }).map((_, i) => (
+                          <Skeleton
+                            key={i}
+                            className="aspect-square w-full rounded-full"
+                          />
+                        ))}
+                      </div>
+                      <div className="space-y-2">
+                        <Skeleton className="h-3.5 w-28 rounded-full" />
+                        <Skeleton className="h-4 w-56 rounded-full" />
+                      </div>
+                    </div>
+                  )}
+                  <div
+                    ref={calendlyContainerRef}
+                    className="calendly-inline-widget w-full"
+                    data-url={CALENDLY_URL}
+                    style={{ minWidth: "320px", height: "540px" }}
+                  />
                 </div>
               </div>
             </div>
-
-            {/* Right Column: White Floating Enquiry Form Card */}
-            <div className="lg:col-span-5">
-              <div className="bg-white text-zinc-900 rounded-[22px] p-6 sm:p-8 shadow-2xl">
-                <div className="pb-5 mb-6 border-b border-zinc-200">
-                  <h4 className="font-heading !text-[24px] !leading-[1.2] font-normal text-zinc-950">
-                    Enquiry Form
-                  </h4>
-                  <p className="text-sm text-zinc-500 mt-1 font-light">
-                    Get a callback from our admissions team.
-                  </p>
+          ) : (
+            /* Default 2-Column Enquiry Form Layout */
+            <div
+              key="panel-enquiry"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center"
+            >
+              {/* Left Column: Heading + Description + Direct Bar */}
+              <div className="lg:col-span-7 space-y-8">
+                <div>
+                  <h2 className="font-heading !text-[34px] sm:!text-[46px] !leading-[1.12] font-normal text-white tracking-tight">
+                    Let&rsquo;s Start Your Journey in{" "}
+                    <span className="text-[#f78924] italic font-normal">
+                      Nutrition &amp; Dietetics
+                    </span>
+                  </h2>
+                  <div className="text-white/80 text-sm sm:text-base leading-relaxed font-light mt-4 max-w-2xl space-y-3">
+                    <p>
+                      Have questions about courses, eligibility, admissions, career opportunities or life at LSI?
+                    </p>
+                    <p>
+                      Our admissions team is here to help you make an informed decision about your future in Integrative Nutrition &amp; Dietetics.
+                    </p>
+                    <p>
+                      Whether you are a student exploring your first career option, or a graduate looking to specialise, or someone planning a career transition into health and wellness, connect with us for personalised guidance.
+                    </p>
+                  </div>
                 </div>
 
-                {submitted ? (
+                {/* Direct Contact Pill Strip */}
+                <div className="rounded-2xl border border-white/20 bg-white/[0.04] backdrop-blur-sm px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+                  <span className="text-xs sm:text-sm text-white/75">
+                    Prefer speaking directly?
+                  </span>
+                  <div className="flex flex-wrap items-center gap-5 text-xs sm:text-sm font-medium text-white">
+                    <a
+                      href="tel:+918645931111"
+                      className="inline-flex items-center gap-2 hover:text-[#f78924] transition-colors"
+                    >
+                      <Phone className="w-4 h-4 text-[#f78924]" />
+                      <span>+91 86459 31111</span>
+                    </a>
+                    <a
+                      href="mailto:info.lsi@futurevarsity.edu.in"
+                      className="inline-flex items-center gap-2 hover:text-[#f78924] transition-colors"
+                    >
+                      <Mail className="w-4 h-4 text-[#f78924]" />
+                      <span>info.lsi@futurevarsity.edu.in</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Column: White Floating Enquiry Form Card */}
+              <div className="lg:col-span-5">
+                <div className="bg-white text-zinc-900 rounded-[22px] p-6 sm:p-8 shadow-2xl">
+                  <div className="pb-5 mb-6 border-b border-zinc-200">
+                    <h4 className="font-heading !text-[24px] !leading-[1.2] font-normal text-zinc-950">
+                      Enquiry Form
+                    </h4>
+                    <p className="text-sm text-zinc-500 mt-1 font-light">
+                      Get a callback from our admissions team.
+                    </p>
+                  </div>
+
+                  {submitted ? (
                   <div className="py-10 text-center space-y-4">
                     <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
                       <CheckCircle2 className="w-6 h-6" />
@@ -720,10 +876,11 @@ export function ContactPageContent() {
                       <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
                     </button>
                   </form>
-                )}
+                  )}
+                </div>
               </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
     </div>

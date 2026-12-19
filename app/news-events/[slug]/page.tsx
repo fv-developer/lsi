@@ -315,7 +315,7 @@ export default async function NewsEventDetailPage({ params }: PageProps) {
                 Study Integrative Nutrition &amp; Dietetics
               </h4>
               <p className="text-xs text-slate-200 mb-5 leading-relaxed">
-                B.Sc., M.Sc., and Postgraduate Diplomas affiliated with leading universities and mentored by Luke Coutinho.
+                B.Sc., M.Sc., and Postgraduate Diplomas affiliated with leading universities and mentored by industry experts.
               </p>
               <Link
                 href="/admissions"

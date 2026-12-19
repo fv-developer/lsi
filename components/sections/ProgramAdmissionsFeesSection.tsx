@@ -349,7 +349,7 @@ export function ProgramAdmissionsFeesSection() {
                         Affiliated to University of Mumbai
                       </span>
                       <h5 className="text-xl sm:text-2xl font-bold text-zinc-900 font-heading mt-1">
-                        B.Sc. (Hons) in Integrative Nutrition &amp; Dietetics
+                        B.Sc. (Hons)* in Integrative Nutrition &amp; Dietetics
                       </h5>
                     </div>
                     <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-semibold border border-emerald-200 shrink-0">
@@ -414,7 +414,7 @@ export function ProgramAdmissionsFeesSection() {
                       </div>
                       <div className="flex items-center gap-2" style={{ fontSize: "15px" }}>
                         <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Biochemistry &amp; Clinical Kitchen lab charges</span>
+                        <span>Biochemistry &amp; Food Lab charges</span>
                       </div>
                       <div className="flex items-center gap-2" style={{ fontSize: "15px" }}>
                         <Check className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -422,7 +422,7 @@ export function ProgramAdmissionsFeesSection() {
                       </div>
                       <div className="flex items-center gap-2" style={{ fontSize: "15px" }}>
                         <Check className="w-4 h-4 text-emerald-600 shrink-0" />
-                        <span>Luke Coutinho Masterclasses &amp; industry briefs</span>
+                        <span>Industry Expert Masterclasses &amp; clinical briefs</span>
                       </div>
                       <div className="flex items-center gap-2" style={{ fontSize: "15px" }}>
                         <Check className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -484,7 +484,7 @@ export function ProgramAdmissionsFeesSection() {
 
                 <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
                   <Link
-                    href="/contact"
+                    href="/contact-us"
                     className="w-full text-center py-3.5 px-4 rounded-[12px] bg-[#f78924] text-white font-bold text-sm hover:bg-[#f69740] transition-colors shadow-md flex items-center justify-center gap-2"
                   >
                     <Phone className="w-4 h-4" />

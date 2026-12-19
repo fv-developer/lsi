@@ -13,23 +13,23 @@ export interface ProgramMetricItem {
 const defaultProgramMetrics: ProgramMetricItem[] = [
   {
     label: "STUDY MODE",
-    value: "On Campus",
+    value: "On Campus & Food Labs",
     subtext: "Full-time interactive learning",
   },
   {
     label: "ELIGIBILITY",
-    value: "10+2 Passouts",
-    subtext: "Any stream from recognized board",
+    value: "10+2 Examination from any stream",
+    subtext: "Physics, Chemistry, Biology & related subjects are preferred",
   },
   {
     label: "PROGRAM LEVEL",
     value: "Undergraduate",
-    subtext: "NEP 2020 Aligned 4-Year Structure",
+    subtext: "University of Mumbai Affiliated",
   },
   {
     label: "DURATION",
-    value: "3 years (Bachelor’s)",
-    subtext: "4 years (Honours, as per NEP 2020)",
+    value: "3 years (Bachelor’s) / 4 years (Honours)",
+    subtext: "Honours, as per NEP 2020",
   },
 ];
 

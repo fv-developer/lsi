@@ -134,16 +134,16 @@ export default function StyleGuidePage() {
           <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none opacity-50" />
           <div className="max-w-[87rem] mx-auto w-full relative z-10">
             <nav aria-label="Breadcrumb" className="mb-4">
-              <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-slate-200">
+              <ol className="flex items-center gap-2 text-xs sm:text-sm font-medium text-white">
                 <li>
-                  <Link href="/" className="hover:text-[#f89031] transition-colors">
+                  <Link href="/" className="hover:opacity-80 transition-opacity">
                     Home
                   </Link>
                 </li>
                 <li>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-300" />
+                  <ChevronRight className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </li>
-                <li className="text-[#f78924] font-semibold" aria-current="page">
+                <li className="text-white font-semibold" aria-current="page">
                   Style Guide Prototype
                 </li>
               </ol>
@@ -417,7 +417,7 @@ export default function StyleGuidePage() {
                   </span>
                 </div>
                 <p className="text-zinc-700">
-                  Developed in consultation with global dietitians and nutrition experts, it combines practical exposure, experiential learning, and internships — backed by strong placement support across hospitals, wellness clinics, and food industries.
+                  Developed in consultation with global dietitians and nutrition experts, it combines practical exposure, experiential learning, and internships - backed by strong placement support across hospitals, wellness clinics, and food industries.
                 </p>
               </div>
             </div>

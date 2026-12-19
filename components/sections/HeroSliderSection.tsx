@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,6 +14,7 @@ import {
   HeartPulse,
   Flame,
   Award,
+  Hand,
 } from "lucide-react";
 import { Button } from "../common/Button";
 import SplitText from "../common/SplitText";
@@ -25,6 +26,7 @@ interface SlideTrack {
   line2: string;
   highlightText: string;
   description: string;
+  descriptionHighlight?: string;
   primaryCta: { label: string; href: string };
   secondaryCta: { label: string; href: string };
   affiliationsTag: string;
@@ -42,11 +44,12 @@ const slides: SlideTrack[] = [
     line2: "Dietetics",
     highlightText: "Institute.",
     description:
-      "University of Mumbai-recognised degree and diploma programmes in Integrative Nutrition & Dietetics, built for real careers in health and wellness.",
+      "University of Mumbai-recognised\nDegree and diploma programmes in Integrative Nutrition & Dietetics, built for real careers in health and wellness.",
+    descriptionHighlight: "University of Mumbai-recognised",
     primaryCta: { label: "Apply Now", href: "/apply" },
     secondaryCta: { label: "Explore Programmes", href: "/programs" },
     affiliationsTag:
-      "✦ UNIVERSITY OF MUMBAI · NAAC-ACCREDITED PARTNERS · CO-FOUNDED WITH LUKE COUTINHO",
+      "✦ UNIVERSITY OF MUMBAI · NAAC-ACCREDITED PARTNERS · INTEGRATIVE NUTRITION & DIETETICS",
     featurePills: [
       { label: "Clinical Dietetics", icon: Stethoscope },
       { label: "Functional Foods", icon: Utensils },
@@ -241,40 +244,168 @@ const slideImages = [
   },
 ];
 
+const DRAG_THRESHOLD = 60;
+
 export const HeroSliderSection: React.FC = () => {
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isAutoPlaying] = useState(true);
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragOffset, setDragOffset] = useState(0);
+
+  const dragStartXRef = useRef<number | null>(null);
+  const dragStartYRef = useRef<number | null>(null);
+  const activePointerIdRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
 
   const currentSlide = slides[activeSlideIndex];
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     setActiveSlideIndex((prev) => (prev + 1) % slides.length);
-  };
+  }, []);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
     setActiveSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  };
+  }, []);
 
-  // Auto-play interval for left slider
+  // Auto-play interval (pauses while dragging and resets after manual slide change)
   useEffect(() => {
-    if (!isAutoPlaying) return;
+    if (!isAutoPlaying || isDragging) return;
     const timer = setInterval(() => {
       setActiveSlideIndex((prev) => (prev + 1) % slides.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, [isAutoPlaying]);
+  }, [isAutoPlaying, isDragging, activeSlideIndex]);
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Only respond to primary mouse button or touch/pen
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    // Don't start dragging when clicking interactive controls (links/buttons)
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("a, button, input, select, textarea")) return;
+
+    dragStartXRef.current = e.clientX;
+    dragStartYRef.current = e.clientY;
+    activePointerIdRef.current = e.pointerId;
+    didDragRef.current = false;
+    setIsDragging(true);
+    setDragOffset(0);
+
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore if pointer capture is unavailable
+    }
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      !isDragging ||
+      dragStartXRef.current === null ||
+      activePointerIdRef.current !== e.pointerId
+    ) {
+      return;
+    }
+
+    const deltaX = e.clientX - dragStartXRef.current;
+    const deltaY =
+      dragStartYRef.current !== null ? e.clientY - dragStartYRef.current : 0;
+
+    // If user is scrolling vertically on touch, cancel horizontal drag
+    if (
+      e.pointerType !== "mouse" &&
+      !didDragRef.current &&
+      Math.abs(deltaY) > Math.abs(deltaX) &&
+      Math.abs(deltaY) > 10
+    ) {
+      finishDrag(e.currentTarget, e.pointerId, 0);
+      return;
+    }
+
+    if (Math.abs(deltaX) > 6) {
+      didDragRef.current = true;
+    }
+
+    // Clamp visual offset so the drag feedback feels taut and smooth
+    const clampedOffset = Math.max(-180, Math.min(180, deltaX));
+    setDragOffset(clampedOffset);
+  };
+
+  const finishDrag = (
+    element: HTMLDivElement,
+    pointerId: number,
+    finalDeltaX: number
+  ) => {
+    if (activePointerIdRef.current !== pointerId) return;
+
+    try {
+      if (element.hasPointerCapture(pointerId)) {
+        element.releasePointerCapture(pointerId);
+      }
+    } catch {
+      // Ignore release errors
+    }
+
+    if (finalDeltaX <= -DRAG_THRESHOLD) {
+      handleNext();
+    } else if (finalDeltaX >= DRAG_THRESHOLD) {
+      handlePrev();
+    }
+
+    dragStartXRef.current = null;
+    dragStartYRef.current = null;
+    activePointerIdRef.current = null;
+    setIsDragging(false);
+    setDragOffset(0);
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging || dragStartXRef.current === null) return;
+    const deltaX = e.clientX - dragStartXRef.current;
+    finishDrag(e.currentTarget, e.pointerId, deltaX);
+  };
+
+  const handlePointerCancel = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    finishDrag(e.currentTarget, e.pointerId, 0);
+  };
+
+  const handleClickCapture = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (didDragRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      didDragRef.current = false;
+    }
+  };
 
   return (
     <section className="w-full min-h-screen p-3 sm:p-4 lg:p-4 bg-white flex flex-col justify-between">
       <div
-        className="relative w-full h-[calc(100vh-28px)] min-h-[640px] max-h-[920px] text-white overflow-hidden rounded-[20px] flex flex-col justify-between pt-20 pb-8 sm:pb-12 lg:pb-14 border border-white/10 shadow-2xl"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onClickCapture={handleClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        className={`relative w-full h-[calc(100vh-28px)] min-h-[640px] max-h-[920px] text-white overflow-hidden rounded-[20px] flex flex-col justify-between pt-20 pb-8 sm:pb-12 lg:pb-14 border border-white/10 shadow-2xl select-none touch-pan-y ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
         style={{
           background:
             "linear-gradient(93deg, rgba(5, 92, 2, 1) 0%, rgba(54, 73, 158, 1) 100%)",
         }}
       >
         {/* Background Banner Images with Cross-Fade Transition */}
-        <div className="absolute inset-0 z-0">
+        <div
+          className={`absolute inset-0 z-0 ${
+            isDragging ? "" : "transition-transform duration-500 ease-out"
+          }`}
+          style={{
+            transform: `translate3d(${dragOffset * 0.2}px, 0, 0) scale(${
+              isDragging ? 1.03 : 1
+            })`,
+          }}
+        >
           {slides.map((slide, idx) => (
             <div
               key={slide.id}
@@ -290,7 +421,8 @@ export const HeroSliderSection: React.FC = () => {
                 fill
                 priority={idx === 0}
                 sizes="100vw"
-                className="object-cover object-center brightness-95 contrast-105"
+                draggable={false}
+                className="object-cover object-center brightness-95 contrast-105 pointer-events-none"
               />
             </div>
           ))}
@@ -322,7 +454,14 @@ export const HeroSliderSection: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-12">
             
             {/* Left Side: Heading & Paragraph */}
-            <div className="max-w-5xl lg:max-w-[62rem] text-left space-y-4">
+            <div
+              className={`max-w-5xl lg:max-w-[62rem] text-left space-y-4 ${
+                isDragging ? "" : "transition-transform duration-300 ease-out"
+              }`}
+              style={{
+                transform: `translate3d(${dragOffset * 0.35}px, 0, 0)`,
+              }}
+            >
               <h1 className="font-heading text-4xl sm:text-5xl lg:text-[54px] xl:text-[62px] leading-tight lg:leading-[1.1] tracking-tight text-white font-normal">
                 <span className="block">
                   <SplitText
@@ -372,6 +511,8 @@ export const HeroSliderSection: React.FC = () => {
               <SplitText
                 key={`desc-${activeSlideIndex}`}
                 text={currentSlide.description}
+                highlightPhrase={currentSlide.descriptionHighlight}
+                highlightClassName="font-bold italic text-[#f78924]"
                 tag="p"
                 className="font-body text-slate-200 text-sm sm:text-base max-w-xl leading-relaxed font-light"
                 delay={15}
@@ -412,21 +553,27 @@ export const HeroSliderSection: React.FC = () => {
                 </Link>
               </div>
 
-              {/* Slide Navigation Dots */}
-              <div className="flex items-center gap-2.5">
-                {slides.map((slide, idx) => (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    onClick={() => setActiveSlideIndex(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      activeSlideIndex === idx
-                        ? "w-7 bg-[#f78924]"
-                        : "w-2 bg-white/30 hover:bg-white/60"
-                    }`}
-                    aria-label={`Go to slide ${idx + 1}`}
-                  />
-                ))}
+              {/* Slide Navigation Dots & Hand Drag Hint */}
+              <div className="flex items-center gap-4">
+                <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest text-white/60 pointer-events-none">
+                  <Hand className="w-3.5 h-3.5 text-[#f78924]" />
+                  Drag
+                </span>
+                <div className="flex items-center gap-2.5">
+                  {slides.map((slide, idx) => (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveSlideIndex(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                        activeSlideIndex === idx
+                          ? "w-7 bg-[#f78924]"
+                          : "w-2 bg-white/30 hover:bg-white/60"
+                      }`}
+                      aria-label={`Go to slide ${idx + 1}`}
+                    />
+                  ))}
+                </div>
               </div>
             </div>
 

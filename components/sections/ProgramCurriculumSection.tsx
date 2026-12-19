@@ -58,7 +58,7 @@ const dummyCurriculumData: TermData[] = [
         items: [
           { name: "Clinical Case Assessment", sublabel: "Mentor from Tata Memorial Hospital" },
           { name: "Food Composition Analysis", sublabel: "Mentor from FSSAI Accredited Labs" },
-          { name: "Metabolic Health Foundations", sublabel: "Mentor from Luke Coutinho Care" },
+          { name: "Metabolic Health Foundations", sublabel: "Senior Clinical & Industry Mentors" },
           { name: "Preventive Healthcare Systems", sublabel: "Mentor from Apollo Healthcare" },
         ],
         image: "/images/campus-activity/industry-visit/National-Food-Laboratory-Visit.webp",
@@ -109,7 +109,7 @@ const dummyCurriculumData: TermData[] = [
         title: "Hospital & Wellness Immersions",
         items: [
           { name: "ICU & Inpatient Care Rounds", sublabel: "Mentor from Fortis Hospital" },
-          { name: "Gut Healing Protocols", sublabel: "Mentor from Luke Coutinho Care Network" },
+          { name: "Gut Healing Protocols", sublabel: "Senior Clinical & Industry Mentors" },
           { name: "Diabetes Reversal Science", sublabel: "Mentor from Dr. Mohan's Diabetes Center" },
           { name: "Sports Nutrition Masterclass", sublabel: "Mentor from Olympic Training Academies" },
         ],
@@ -213,7 +213,7 @@ const dummyCurriculumData: TermData[] = [
         title: "Final Placement & Hospital Residency",
         items: [
           { name: "Multi-Specialty Hospital Residency", sublabel: "Mentor from Max Healthcare" },
-          { name: "Holistic Clinical Practice Residency", sublabel: "Mentor from Luke Coutinho Wellness" },
+          { name: "Holistic Clinical Practice Residency", sublabel: "Senior Clinical & Industry Mentors" },
           { name: "Wellness Corporate Advisory", sublabel: "Mentor from Corporate Health Centers" },
           { name: "Clinical Nutrition Publishing", sublabel: "Mentor from Research Journals" },
         ],
@@ -244,10 +244,12 @@ const dummyCurriculumData: TermData[] = [
 
 export interface ProgramCurriculumSectionProps {
   terms?: TermData[];
+  description?: string;
 }
 
 export function ProgramCurriculumSection({
   terms = dummyCurriculumData,
+  description,
 }: ProgramCurriculumSectionProps) {
   const [activeTermIndex, setActiveTermIndex] = useState(0);
   const [slideIndices, setSlideIndices] = useState<number[]>(() =>
@@ -324,10 +326,15 @@ export function ProgramCurriculumSection({
       </div>
 
       {/* Top Header Centered */}
-      <div className="max-w-4xl mx-auto px-6 text-center mb-8 sm:mb-12 relative z-10">
+      <div className="max-w-[87rem] mx-auto px-4 sm:px-6 lg:px-12 text-center mb-8 sm:mb-12 relative z-10">
         <h2 className="text-3xl sm:text-5xl lg:text-[54px] font-heading font-bold text-white tracking-tight uppercase">
           CURRICULUM
         </h2>
+        {description && (
+          <p className="mt-4 sm:mt-5 text-slate-200/90 leading-relaxed mx-auto">
+            {description}
+          </p>
+        )}
       </div>
 
       {/* Mobile Term Dropdown Accordion */}

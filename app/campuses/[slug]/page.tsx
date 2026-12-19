@@ -9,6 +9,8 @@ import {
   getCampusBySlug,
 } from "@/data/campusesData";
 import { CampusDetailView } from "@/components/sections/campus-tour/CampusDetailView";
+import { FaqSection } from "@/components/sections";
+import { campusTourFaqs } from "@/data/faqData";
 
 interface CampusPageProps {
   params: Promise<{ slug: string }>;
@@ -51,7 +53,7 @@ export default async function IndividualCampusPage({ params }: CampusPageProps) 
       {/* A. Campus Hero Section (LSI Signature Framed Hero) */}
       <section className="w-full p-3 sm:p-4 lg:p-4 bg-white flex flex-col justify-between">
         <div
-          className="relative w-full min-h-[540px] sm:min-h-[580px] lg:min-h-[620px] text-white overflow-hidden rounded-[20px] flex flex-col justify-between pt-28 pb-8 sm:pb-12 border border-white/10 shadow-2xl"
+          className="relative w-full min-h-[460px] sm:min-h-[500px] lg:min-h-[540px] text-white overflow-hidden rounded-[20px] flex flex-col justify-between pt-24 pb-10 sm:pb-14 border border-white/10 shadow-2xl"
           style={{
             background:
               "linear-gradient(93deg, rgba(5, 92, 2, 1) 0%, rgba(54, 73, 158, 1) 100%)",
@@ -76,84 +78,50 @@ export default async function IndividualCampusPage({ params }: CampusPageProps) 
           <div className="max-w-[87rem] mx-auto px-6 sm:px-10 lg:px-12 relative z-10 w-full">
             {/* Breadcrumb Navigation */}
             <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
-              <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-slate-300">
+              <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-white">
                 <li>
                   <Link
                     href="/"
-                    className="hover:text-[#f89031] transition-colors"
+                    className="hover:opacity-80 transition-opacity"
                   >
                     Home
                   </Link>
                 </li>
                 <li>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </li>
                 <li>
                   <Link
                     href="/campus-tour"
-                    className="hover:text-[#f89031] transition-colors"
+                    className="hover:opacity-80 transition-opacity"
                   >
                     Campus Tour
                   </Link>
                 </li>
                 <li>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                  <ChevronRight className="w-3.5 h-3.5 text-white/70 shrink-0" />
                 </li>
-                <li className="text-[#f78924] font-semibold" aria-current="page">
+                <li className="text-white font-semibold" aria-current="page">
                   {campus.shortName}
                 </li>
               </ol>
             </nav>
 
-            {/* Campus Heading & Intro */}
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-              <div className="max-w-4xl space-y-3.5">
-                <p className="text-xs sm:text-sm uppercase tracking-[0.16em] text-white/80 font-medium">
-                  {campus.accreditation}
-                </p>
-                <h1 className="breadcrumb-heading font-heading !text-[42px] sm:!text-[48px] !leading-[48px] tracking-tight font-normal text-white">
-                  {campus.name}
-                  <span className="block text-[#f78924] mt-1 font-normal">
-                    {campus.location}
-                  </span>
-                </h1>
-                <p className="font-body text-slate-200 text-sm sm:text-base lg:text-lg max-w-2xl leading-relaxed font-light pt-1">
-                  {campus.shortIntro}
-                </p>
-              </div>
-
-              {campus.partnerLogo && (
-                <div className="relative h-14 w-36 sm:h-16 sm:w-44 bg-white/95 rounded-xl px-3 py-2 shrink-0 shadow-lg">
-                  <Image
-                    src={campus.partnerLogo}
-                    alt={campus.institutionName}
-                    fill
-                    sizes="180px"
-                    className="object-contain p-2"
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* Integrated Bottom Quick Metadata Strip */}
-            <div className="mt-8 sm:mt-10 pt-6 border-t border-white/15 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-              {campus.quickMetrics.map((metric) => (
-                <div key={metric.label}>
-                  <span className="text-[11px] uppercase tracking-[0.16em] text-white/60 block">
-                    {metric.label}
-                  </span>
-                  <span className="text-sm sm:text-base font-medium text-white mt-1 block">
-                    {metric.value}
-                  </span>
-                </div>
-              ))}
+            {/* College Name */}
+            <div className="max-w-4xl">
+              <h1 className="breadcrumb-heading font-heading !text-[42px] sm:!text-[48px] !leading-[48px] tracking-tight font-normal text-white">
+                {campus.name}
+              </h1>
             </div>
           </div>
         </div>
       </section>
 
-      {/* B–G. Campus Detail Interactive Sections */}
+      {/* Campus Detail Interactive Sections */}
       <CampusDetailView campus={campus} otherCampuses={otherCampuses} />
+
+      {/* Campus FAQs Section */}
+      <FaqSection items={campusTourFaqs} />
     </div>
   );
 }

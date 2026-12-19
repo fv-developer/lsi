@@ -11,7 +11,7 @@ export default function ApplyPage() {
     name: "",
     email: "",
     phone: "",
-    program: "B.Sc. (Hons) in Integrative Nutrition & Dietetics",
+    program: "B.Sc. (Hons)* in Integrative Nutrition & Dietetics",
     city: "",
     message: "",
   });
@@ -155,8 +155,8 @@ export default function ApplyPage() {
                   onChange={(e) => setFormData({ ...formData, program: e.target.value })}
                   className="w-full px-4 py-3 rounded-xl border border-zinc-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#36499E] focus:border-transparent text-zinc-900 bg-white"
                 >
-                  <option value="B.Sc. (Hons) in Integrative Nutrition & Dietetics">
-                    B.Sc. (Hons) in Integrative Nutrition & Dietetics (3-4 Years)
+                  <option value="B.Sc. (Hons)* in Integrative Nutrition & Dietetics">
+                    B.Sc. (Hons)* in Integrative Nutrition & Dietetics (3-4 Years)
                   </option>
                   <option value="M.Sc. in Integrative Nutrition & Dietetics">
                     M.Sc. in Integrative Nutrition & Dietetics (2 Years)
@@ -164,8 +164,8 @@ export default function ApplyPage() {
                   <option value="PG Diploma in Holistic Lifestyle & Wellness Coaching">
                     PG Diploma in Holistic Lifestyle & Wellness Coaching (1 Year)
                   </option>
-                  <option value="DHIL — Diploma in Health & Integrative Lifestyle">
-                    DHIL — Diploma in Health & Integrative Lifestyle (6-12 Months)
+                  <option value="DHIL - Diploma in Health & Integrative Lifestyle">
+                    DHIL - Diploma in Health & Integrative Lifestyle (6-12 Months)
                   </option>
                 </select>
               </div>

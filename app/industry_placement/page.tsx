@@ -1,1 +1,5 @@
-export { default, metadata } from "../industry-placement/page";
+import { redirect } from "next/navigation";
+
+export default function IndustryPlacementUnderscoreRedirect() {
+  redirect("/internship-placements");
+}

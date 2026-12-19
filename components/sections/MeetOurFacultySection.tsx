@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BgradientAnim } from "@/components/ui/soft-gradient-background-animation";
 import { SplitText } from "@/components/common/SplitText";
@@ -12,8 +12,16 @@ export interface FacultyMember {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  image?: string;
   category: ("Academic Council" | "Academicians")[];
+}
+
+function getInitials(name: string): string {
+  const cleaned = name.replace(/^(MS\.|MRS\.|MR\.|DR\.|RD)\s+/i, "").trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "LSI";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
 const FACULTY_DATA: FacultyMember[] = [
@@ -53,170 +61,52 @@ const FACULTY_DATA: FacultyMember[] = [
     image: "/images/faculty/Nishita-Nalwaya-1.jpg",
     category: ["Academic Council", "Academicians"],
   },
-
-  // 5. Dr. Chanda Gokhale
-  {
-    id: "dr-chanda-gokhale",
-    name: "DR. CHANDA GOKHALE",
-    role: "Academic Chair & Senior Advisor",
-    bio: "PhD in Food Science & Nutrition | 25+ Years Academic Leadership",
-    image: "/images/faculty/Dr.-Chanda-Gokhale.jpg",
-    category: ["Academicians"],
-  },
-  // 6. Yamini D. Suvarna
-  {
-    id: "yamini-suvarna",
-    name: "DR. YAMINI D. SUVARNA",
-    role: "Academic Director & Research Fellow",
-    bio: "PhD, Coventry University, UK | Masters in Social Work, Mumbai University",
-    image: "/images/faculty/Yamini-Dharmapal-Suvarna.jpg",
-    category: ["Academicians"],
-  },
-  // 7. Dr. Rishita Bochia Joshi
-  {
-    id: "dr-rishita-joshi",
-    name: "DR. RISHITA BOCHIA JOSHI",
-    role: "Clinical Sciences Advisor",
-    bio: "BDS | MSCDFSM | Certified Applied Clinical Nutritionist",
-    image: "/images/faculty/Dr-Rishita-Bochia-Joshi.jpg",
-    category: ["Academicians"],
-  },
-  // 8. RD Tanvi Patwari
+  // 5. RD Tanvi Patwari (Updated from Google Sheet)
   {
     id: "rd-tanvi-patwari",
     name: "RD TANVI PATWARI",
-    role: "Senior Clinical Faculty",
-    bio: "Registered Dietitian | M.Sc in Clinical Nutrition & Dietetics",
+    role: "Senior Clinical Faculty · 11 Years Experience",
+    bio: "Registered Dietitian (AIR 2, IDA) | M.Sc. Clinical Nutrition & Dietetics (4th Univ. Ranker) | Certified Diabetes Educator",
     image: "/images/faculty/RD-Tanvi-Patwari.jpg",
     category: ["Academicians"],
   },
-  // 9. Ms. Farheen Khan
+  // 6. Ms. Farheen Khan
   {
     id: "farheen-khan",
     name: "MS. FARHEEN KHAN",
     role: "Founding Faculty & Dept Lead",
-    bio: "PhD Scholar | MSc (Foods & Dietetics) | Certified Diabetes Educator",
+    bio: "PhD Scholar | M.Sc. (Foods & Dietetics) | Certified Diabetes Educator",
     image: "/images/faculty/Farheen-Khan.jpg",
     category: ["Academicians"],
   },
-  // 10. Shraddha Patil
-  {
-    id: "shraddha-patil",
-    name: "MS. SHRADDHA PATIL",
-    role: "Healthcare Management Lead",
-    bio: "M.Sc. in Nutrition and Dietetics | PGDM in Healthcare Management",
-    image: "/images/faculty/Shraddha-Patil.jpg",
-    category: ["Academicians"],
-  },
-  // 11. Snehal Kale
-  {
-    id: "snehal-kale",
-    name: "MS. SNEHAL KALE",
-    role: "Assistant Professor - Food Tech",
-    bio: "M.Tech in Food and Fermentation Technology | PhD Scholar",
-    image: "/images/faculty/Snehal-Kale.jpg",
-    category: ["Academicians"],
-  },
-  // 12. Riddhi Dashora
-  {
-    id: "riddhi-dashora",
-    name: "MS. RIDDHI DASHORA",
-    role: "Clinical Biochemistry Faculty",
-    bio: "M.Sc. in Clinical Nutrition and Biochemistry",
-    image: "/images/faculty/Riddhi-Dashora.jpg",
-    category: ["Academicians"],
-  },
-  // 13. Pooja Boddu
-  {
-    id: "pooja-boddu",
-    name: "MS. POOJA BODDU",
-    role: "Clinical Nutritionist",
-    bio: "M.Sc. in Clinical Nutrition",
-    image: "/images/faculty/Pooja-Boddu.jpg",
-    category: ["Academicians"],
-  },
-  // 14. Mona Desai
+  // 7. Mona Desai (Updated from Google Sheet)
   {
     id: "mona-desai",
     name: "MS. MONA DESAI",
-    role: "Biochemistry Faculty",
-    bio: "M.Sc. Biochemistry",
+    role: "Biochemistry Faculty · 16 Years Experience",
+    bio: "M.Sc. Biochemistry | Food Science & Quality Control",
     image: "/images/faculty/Mona-Desai.jpg",
     category: ["Academicians"],
   },
-  // 15. Zufa Fangari
-  {
-    id: "zufa-fangari",
-    name: "MS. ZUFA FANGARI",
-    role: "Clinical Nutrition & Sports Science",
-    bio: "M.Sc. Clinical Nutrition and Dietetics | PG Diploma Sports Science",
-    image: "/images/faculty/Zufa-Fangari.jpg",
-    category: ["Academicians"],
-  },
-  // 16. Gayatri Barve
+  // 8. Gayatri Barve (Updated from Google Sheet)
   {
     id: "gayatri-barve",
-    name: "MS. GAYATRI BARVE",
-    role: "Public Health Specialist",
-    bio: "M.Sc. Foods Nutrition & Dietetics | M.Sc. Public Health & Nutrition",
+    name: "MRS. GAYATRI BARVE",
+    role: "Nutrition Consultant & Faculty · 30 Years Experience",
+    bio: "M.Sc. Foods, Nutrition & Dietetics | Contributor to The Times Health Book",
     image: "/images/faculty/Gayatri-Barve.jpg",
     category: ["Academicians"],
   },
-  // 17. Neha Mistry
-  {
-    id: "neha-mistry",
-    name: "MS. NEHA MISTRY",
-    role: "Clinical Nutrition & Dietetics",
-    bio: "Postgraduate in Clinical Nutrition & Dietetics",
-    image: "/images/faculty/Neha-Mistry.jpg",
-    category: ["Academicians"],
-  },
-  // 18. Bhuvana Parasuraman
-  {
-    id: "bhuvana-parasuraman",
-    name: "MS. BHUVANA PARASURAMAN",
-    role: "Nutritional Sciences Faculty",
-    bio: "M.Sc. NET Qualified",
-    image: "/images/faculty/Bhuvana-Parasuraman.jpg",
-    category: ["Academicians"],
-  },
-  // 19. Ruheen Fatima Qureshi
-  {
-    id: "ruheen-qureshi",
-    name: "MS. RUHEEN FATIMA QURESHI",
-    role: "Biostatistics Specialist",
-    bio: "M.Sc. in Statistics",
-    image: "/images/faculty/Ruheen-Qureshi02.jpg",
-    category: ["Academicians"],
-  },
-  // 20. Anu Hebbar
+  // 9. Anu Hebbar (Updated from Google Sheet)
   {
     id: "anu-hebbar",
     name: "MS. ANU HEBBAR",
-    role: "Microbiology & Bio-Research",
-    bio: "B.Sc. Biochemistry | M.Sc. Microbiology | Cambridge Certified Educator",
+    role: "Microbiology & Nutrition Faculty · 20 Years Experience",
+    bio: "M.Sc. Medical Microbiology | B.Sc. Biochemistry | PG Diploma Nutrition & Dietetics | Cambridge Certified Teacher",
     image: "/images/faculty/Anu-Hebbar.jpg",
     category: ["Academicians"],
   },
-  // 21. Pallavi Vilas Sawant
-  {
-    id: "pallavi-sawant",
-    name: "MS. PALLAVI V. SAWANT",
-    role: "Sports Nutrition Specialist",
-    bio: "M.Sc. Dietetics | PG Sports Nutrition | ACSM Advance Sports | IOC Scholar",
-    image: "/images/faculty/Pallavi-Vilas-Sawan.jpg",
-    category: ["Academicians"],
-  },
-  // 22. Sweety Parekh
-  {
-    id: "sweety-parekh",
-    name: "MS. SWEETY PAREKH",
-    role: "Lab Diagnostics Specialist",
-    bio: "DMLT | B.Sc. (Zoology) | M.Sc. (MLT)",
-    image: "/images/faculty/Sweety-Parekh.jpg",
-    category: ["Academicians"],
-  },
-  // 23. Shalmalee Potdar
+  // 10. Shalmalee Potdar
   {
     id: "shalmalee-potdar",
     name: "MS. SHALMALEE POTDAR",
@@ -225,18 +115,51 @@ const FACULTY_DATA: FacultyMember[] = [
     image: "/images/faculty/Shalmalee.jpg",
     category: ["Academicians"],
   },
+  // 11. Anushka Saran (New from Google Sheet)
+  {
+    id: "anushka-saran",
+    name: "MS. ANUSHKA SARAN",
+    role: "Assistant Professor & Senior Research Fellow · 9 Years Experience",
+    bio: "PhD Scholar (SRF) | M.Sc. Foods, Nutrition & Dietetics | UGC NET Qualified | Certified Diabetes Educator",
+    category: ["Academicians"],
+  },
+  // 12. Merlyn Mascarenhas (New from Google Sheet)
+  {
+    id: "merlyn-mascarenhas",
+    name: "MS. MERLYN MASCARENHAS",
+    role: "Food Processing & Nutrition Faculty · 3.5 Years Experience",
+    bio: "M.Sc. Food Processing & Preservation | B.Sc. Foods, Nutrition & Dietetics | UGC NET Qualified | Dr. K.U. Naram Awardee",
+    category: ["Academicians"],
+  },
+  // 13. Bushra Qureshi (New from Google Sheet)
+  {
+    id: "bushra-qureshi",
+    name: "MS. BUSHRA QURESHI",
+    role: "Nutritionist & Visiting Faculty · 9 Years Experience",
+    bio: "M.Sc. DFSM | PG Diploma AND | Certified Diabetes Educator & Onco Nutrition | Co-author of Nutribrush",
+    category: ["Academicians"],
+  },
+  // 14. Riya Mandalia (New from Google Sheet - deduplicated)
+  {
+    id: "riya-mandalia",
+    name: "MS. RIYA MANDALIA",
+    role: "Clinical Nutrition & Dietetics Faculty · 5 Years Experience",
+    bio: "Masters in Clinical Nutrition and Dietetics",
+    category: ["Academicians"],
+  },
+  // 15. Muskaan Agrawal
+  {
+    id: "muskaan-agrawal",
+    name: "MS. MUSKAAN AGRAWAL",
+    role: "Specialized Dietetics & Nutritional Counselling Faculty",
+    bio: "M.Sc. Specialized Dietetics | Certified Diabetes Educator | Diet Therapy, Meal Planning, Metabolic & Critical Care Nutrition",
+    image: "/images/faculty/Muskaan-Agrawal.jpg",
+    category: ["Academicians"],
+  },
 ];
 
-const CATEGORIES = ["Academic Council", "Academicians"] as const;
-
 export function MeetOurFacultySection() {
-  const [activeTab, setActiveTab] =
-    useState<(typeof CATEGORIES)[number]>("Academic Council");
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-
-  const filteredFaculty = FACULTY_DATA.filter((member) =>
-    member.category.includes(activeTab)
-  );
 
   const handleScroll = (direction: "left" | "right") => {
     if (scrollContainerRef.current) {
@@ -271,67 +194,37 @@ export function MeetOurFacultySection() {
             />
           </h2>
 
-          {/* 2 Category Filter Tabs + Navigation Arrows Row */}
-          <div className="flex items-center gap-4 flex-wrap justify-between md:justify-end">
-            {/* Filter Tabs */}
-            <div className="flex items-center gap-2">
-              {CATEGORIES.map((tab) => {
-                const isActive = activeTab === tab;
-                return (
-                  <button
-                    key={tab}
-                    type="button"
-                    onClick={() => setActiveTab(tab)}
-                    className={`px-5 py-2.5 sm:px-6 sm:py-3 rounded-[14px] text-xs sm:text-sm font-bold tracking-tight transition-all duration-300 cursor-pointer ${
-                      isActive
-                        ? "bg-[#334180] text-white shadow-md scale-105"
-                        : "bg-white hover:bg-slate-200 text-zinc-700 shadow-sm border border-slate-200/80"
-                    }`}
-                  >
-                    {tab}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Slider Navigation Arrows */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleScroll("left")}
-                aria-label="Scroll left"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 text-zinc-700 flex items-center justify-center shadow-sm hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer active:scale-95"
-              >
-                <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleScroll("right")}
-                aria-label="Scroll right"
-                className="w-10 h-10 rounded-full bg-white border border-slate-200 text-zinc-700 flex items-center justify-center shadow-sm hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer active:scale-95"
-              >
-                <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-              </button>
-            </div>
+          {/* Slider Navigation Arrows */}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleScroll("left")}
+              aria-label="Scroll left"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-zinc-700 flex items-center justify-center shadow-sm hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer active:scale-95"
+            >
+              <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleScroll("right")}
+              aria-label="Scroll right"
+              className="w-10 h-10 rounded-full bg-white border border-slate-200 text-zinc-700 flex items-center justify-center shadow-sm hover:bg-slate-100 hover:border-slate-300 transition-all cursor-pointer active:scale-95"
+            >
+              <ChevronRight className="w-5 h-5 stroke-[2.5]" />
+            </button>
           </div>
         </div>
 
-        {/* Faculty Slider / Grid Container with Completely Hidden Scrollbar */}
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -25 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            ref={scrollContainerRef}
-            className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 -mx-2 px-2"
-            style={{
-              scrollbarWidth: "none",
-              msOverflowStyle: "none",
-            }}
-          >
-            {filteredFaculty.map((member, index) => (
+        {/* Faculty Slider Container with Completely Hidden Scrollbar */}
+        <div
+          ref={scrollContainerRef}
+          className="flex gap-4 sm:gap-5 overflow-x-auto no-scrollbar scroll-smooth py-2 -mx-2 px-2"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
+        >
+          {FACULTY_DATA.map((member, index) => (
               <motion.div
                 key={member.id}
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -341,13 +234,27 @@ export function MeetOurFacultySection() {
               >
                 {/* Image Card Container */}
                 <div className="relative aspect-[3/4] w-full rounded-[20px] overflow-hidden bg-slate-900 shadow-sm border border-slate-200/60">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="300px"
-                    className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
-                  />
+                  {member.image ? (
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      sizes="300px"
+                      className="object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                    />
+                  ) : (
+                    <div
+                      className="absolute inset-0 flex items-center justify-center"
+                      style={{
+                        background:
+                          "linear-gradient(145deg, rgb(24, 31, 61) 0%, rgb(49, 75, 131) 60%, rgb(24, 66, 22) 100%)",
+                      }}
+                    >
+                      <span className="font-heading text-4xl sm:text-5xl font-normal text-white/85 tracking-wider">
+                        {getInitials(member.name)}
+                      </span>
+                    </div>
+                  )}
                   {/* Bottom Gradient Shadow */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent pointer-events-none" />
 
@@ -369,9 +276,8 @@ export function MeetOurFacultySection() {
                   </span>
                 </div>
               </motion.div>
-            ))}
-          </motion.div>
-        </AnimatePresence>
+          ))}
+        </div>
       </div>
     </section>
   );

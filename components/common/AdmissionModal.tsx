@@ -182,7 +182,7 @@ export const AdmissionModal: React.FC = () => {
                         <option value="bsc">B.Sc. Cellular Nutrition & Food Science</option>
                         <option value="msc">M.Sc. Integrative Nutrition & Dietetics</option>
                         <option value="pgd">PG Diploma in Holistic Lifestyle & Wellness Coaching</option>
-                        <option value="dhil">DHIL — Diploma in Health & Integrative Lifestyle</option>
+                        <option value="dhil">DHIL - Diploma in Health & Integrative Lifestyle</option>
                       </select>
                       <ChevronDown className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
